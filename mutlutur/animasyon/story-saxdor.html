@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mutlutur Saxdor Story</title>
+<style>
+  @font-face { font-family:OswaldL; src:url(../fontlar/Oswald-700-latin.woff2) format("woff2"); font-weight:200 700; }
+  @font-face { font-family:MontL; src:url(../fontlar/Montserrat-700-latin.woff2) format("woff2"); font-weight:100 900; }
+  @font-face { font-family:MontX; src:url(../fontlar/Montserrat-700-latin-ext.woff2) format("woff2"); font-weight:100 900; }
+  :root { --kirmizi:#c7161c; --lacivert:#1e1e66; --gece:#071427; --beyaz:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--gece); }
+  body { font-family:MontL, MontX, sans-serif; color:var(--beyaz); }
+  .bas { font-family:OswaldL, sans-serif; text-transform:uppercase; }
+  .kat { position:absolute; inset:0; overflow:hidden; }
+  .abs { position:absolute; }
+  .orta { left:0; right:0; text-align:center; }
+  img.kapla { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .maske { overflow:hidden; display:block; }
+  .maske > span { display:block; }
+
+  /* Giriş */
+  .kelime { top:50%; margin-top:-60px; font-size:96px; font-weight:200; letter-spacing:34px; padding-left:34px;
+    text-transform:uppercase; text-shadow:0 4px 40px rgba(0,0,0,.45); }
+  .flas { background:#fff; }
+  #girisLogo { position:absolute; left:50%; top:600px; width:560px; margin-left:-280px; }
+
+  /* Sahne A */
+  .altGolge { position:absolute; left:0; right:0; bottom:0; height:820px;
+    background:linear-gradient(to bottom, rgba(7,20,39,0), rgba(7,20,39,.88)); }
+  .ustGolge { position:absolute; left:0; right:0; top:0; height:420px;
+    background:linear-gradient(to bottom, rgba(7,20,39,.6), rgba(7,20,39,0)); }
+  .kLogo { position:absolute; top:80px; left:64px; width:300px; }
+  .rozet { top:110px; right:70px; font-size:24px; font-weight:500; letter-spacing:12px; display:flex; align-items:center;
+    text-shadow:0 2px 12px rgba(0,0,0,.5); }
+  .rozet::before { content:""; width:70px; height:3px; background:var(--kirmizi); margin-right:22px; }
+  .isim { left:76px; bottom:300px; font-size:140px; font-weight:500; letter-spacing:8px; line-height:1; white-space:nowrap; }
+  .isimCizgi { position:absolute; left:80px; bottom:280px; height:3px; background:var(--kirmizi); }
+  .tur { left:80px; bottom:220px; font-size:26px; font-weight:400; letter-spacing:9px; color:#dfe3f3; }
+
+  /* Sahne B */
+  img.arka { position:absolute; inset:-80px; width:calc(100% + 160px); height:calc(100% + 160px); object-fit:cover;
+    filter:blur(60px) brightness(.5) saturate(.9); }
+  .tonla { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(7,20,39,.88), rgba(7,20,39,.55) 35%,
+    rgba(7,20,39,.55) 65%, rgba(7,20,39,.92)); }
+  .serit { position:absolute; left:0; width:1080px; top:560px; height:760px; overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+            mask-image:linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
+  .serit img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .bIsim { top:150px; font-size:58px; font-weight:500; letter-spacing:14px; padding-left:14px; }
+  .bCizgi { position:absolute; top:238px; left:50%; height:2px; background:var(--kirmizi); }
+  .bTur { top:262px; font-size:22px; letter-spacing:8px; color:#aab1d3; font-weight:500; }
+  .ozSatir { position:absolute; left:60px; right:60px; display:flex; }
+  .oz { flex:1; text-align:center; border-left:1px solid rgba(255,255,255,.22); padding:4px 0; }
+  .oz:first-child { border-left:none; }
+  .oz .e { font-size:17px; font-weight:500; letter-spacing:3px; white-space:nowrap; color:#aab1d3; }
+  .oz .d { font-size:42px; font-weight:300; margin-top:12px; white-space:nowrap; letter-spacing:1px; }
+  .fiyatE { top:1420px; font-size:20px; font-weight:500; letter-spacing:14px; padding-left:14px; color:#aab1d3; }
+  .fiyat { top:1460px; font-size:110px; font-weight:300; letter-spacing:4px; }
+  .mail { top:1660px; font-size:28px; font-weight:400; letter-spacing:2px; color:#dfe3f3; }
+  .mail i { font-style:normal; display:block; font-size:18px; letter-spacing:8px; color:#8f97c0; margin-bottom:14px; }
+
+  /* Perde */
+  .perde { position:absolute; top:-200px; height:2320px; width:1700px; transform:skewX(-10deg); }
+
+  /* Kapanış */
+  .kart { position:absolute; left:70px; right:70px; top:150px; height:700px; overflow:hidden; border-radius:6px; }
+  .kart img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cta { left:50%; border:1.5px solid rgba(255,255,255,.85); padding:26px 46px; font-size:30px; font-weight:400;
+    letter-spacing:3px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="sahne" class="kat"></div>
+<script>
+/* ======================= İLAN ======================= */
+const T = {
+  ad:"SAXDOR 400", tur:"12.40M PERFORMANCE CRUISER · 2024", fiyat:420000,
+  foto1:"../fotograflar/saxdor-1.jpg", foto2:"../fotograflar/saxdor-2.jpg",
+  oz1:[["LENGTH","12.40 M"],["BEAM","3.55 M"],["ENGINES","2×400 HP"],["CABINS · GUESTS","2 · 4"]],
+  oz2:[["CRUISE","30 KN"],["MAX SPEED","48 KN"],["CAPACITY","12 PAX"],["LYING","S. TURKEY"]],
+};
+const MAIL = "brokerage@mutluturyachting.com", LOGO = "../marka/mutlutur-logo-seffaf.png";
+const KELIMELER = ["SPEED", "STYLE"];
+const A0 = 3.4, WHIP = 7.4, B_SON = 15.0, SURE = 19.5;
+
+/* ===== Yardımcılar ===== */
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeQ = x => 1 - Math.pow(1 - clamp(x), 5);
+const inOut = x => { x = clamp(x); return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
+const p = (t,a,b) => clamp((t-a)/(b-a));
+const lerp = (a,b,x) => a + (b-a)*x;
+const el = h => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+const euro = n => "€" + Math.round(n).toLocaleString("en-US");
+const sahne = document.getElementById("sahne");
+const vis = (e, on) => e.style.display = on ? "block" : "none";
+const fade = (e, o, y=0, x=0, s=1) => { e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+const fadeC = (e, o, y=0, s=1) => { e.style.opacity = o; e.style.transform = `translateX(-50%) translateY(${y}px) scale(${s})`; };
+
+/* ===== Giriş ===== */
+const giris = el(`<div class="kat"></div>`); sahne.appendChild(giris);
+const montaj = [T.foto1, T.foto2].map((f, i) => {
+  const k = el(`<div class="kat"><img class="kapla" src="${f}" style="object-position:50% 50%">
+    <div class="kat" style="background:rgba(7,20,39,.42)"></div><div class="abs orta kelime">${KELIMELER[i]}</div></div>`);
+  giris.appendChild(k); return { k, img:k.querySelector("img"), w:k.querySelector(".kelime") };
+});
+const gLogoK = el(`<div class="kat" style="background:radial-gradient(110% 60% at 50% 45%, #14205a 0%, var(--gece) 75%)"></div>`);
+giris.appendChild(gLogoK);
+const gLogo = el(`<img id="girisLogo" src="${LOGO}">`); gLogoK.appendChild(gLogo);
+const gH1 = el(`<div class="abs orta" style="top:1000px;font-size:40px;font-weight:300;letter-spacing:22px;padding-left:22px">NOW FOR SALE</div>`);
+const gH2 = el(`<div class="abs orta" style="top:1090px;font-size:28px;font-weight:300;letter-spacing:3px;color:#c9cce3">
+  <span style="display:inline-block;width:40px;height:2px;background:var(--kirmizi);vertical-align:middle;margin-right:18px"></span>Saxdor 400 · 2024<span style="display:inline-block;width:40px;height:2px;background:var(--kirmizi);vertical-align:middle;margin-left:18px"></span></div>`);
+gLogoK.append(gH1, gH2);
+const flas = el(`<div class="kat flas" style="opacity:0"></div>`); giris.appendChild(flas);
+
+/* ===== Tekne ===== */
+const ozHTML = oz => oz.map(([e,d]) => `<div class="oz"><div class="e">${e}</div><div class="d">${d}</div></div>`).join("");
+const tekne = el(`<div class="kat" style="display:none">
+  <div class="kat segB">
+    <img class="arka" src="${T.foto2}"><div class="tonla"></div>
+    <div class="serit"><img src="${T.foto2}" style="object-position:50% 50%"></div>
+    <div class="abs orta bas bIsim">${T.ad}</div><div class="bCizgi"></div>
+    <div class="abs orta bTur">${T.tur}</div>
+    <div class="ozSatir s1" style="top:330px">${ozHTML(T.oz1)}</div>
+    <div class="ozSatir s2" style="top:450px">${ozHTML(T.oz2)}</div>
+    <div class="abs orta fiyatE">ASKING PRICE</div>
+    <div class="abs orta fiyat">€0</div>
+    <div class="abs orta mail"><i>ENQUIRIES & VIEWINGS</i>${MAIL}</div>
+  </div>
+  <div class="kat segA">
+    <img class="kapla" src="${T.foto1}">
+    <div class="ustGolge"></div><div class="altGolge"></div>
+    <img class="kLogo" src="${LOGO}">
+    <div class="abs rozet">FOR SALE</div>
+    <div class="abs bas isim maske"><span>${T.ad}</span></div>
+    <div class="isimCizgi"></div>
+    <div class="abs tur maske"><span>${T.tur}</span></div>
+  </div>
+</div>`);
+sahne.appendChild(tekne);
+const q = s => tekne.querySelector(s);
+const S = { A:q(".segA"), B:q(".segB"), aImg:q(".segA img.kapla"), bImg:q(".serit img"), kLogo:q(".kLogo"),
+  rozet:q(".rozet"), isim:q(".isim > span"), isimCizgi:q(".isimCizgi"), tur:q(".tur > span"),
+  bIsim:q(".bIsim"), bCizgi:q(".bCizgi"), bTur:q(".bTur"), oz:[...tekne.querySelectorAll(".oz")],
+  fiyatE:q(".fiyatE"), fiyat:q(".fiyat"), mail:q(".mail") };
+
+/* ===== Kapanış ===== */
+const kap = el(`<div class="kat" style="display:none;background:var(--gece)"></div>`); sahne.appendChild(kap);
+const kKart = el(`<div class="kart"><img src="${T.foto2}" style="object-position:50% 50%"></div>`);
+const kAd = el(`<div class="abs orta bas" style="top:900px;font-size:54px;font-weight:500;letter-spacing:12px;padding-left:12px">${T.ad}</div>`);
+const kFiyat = el(`<div class="abs orta" style="top:985px;font-size:40px;font-weight:300;letter-spacing:3px;color:#dfe3f3">${euro(T.fiyat)}</div>`);
+const kBas = el(`<div class="abs orta" style="top:1150px;font-size:44px;font-weight:300;letter-spacing:1px">Your next yacht is one email away.</div>`);
+const kAlt = el(`<div class="abs orta" style="top:1230px;font-size:18px;font-weight:500;letter-spacing:9px;color:#8f97c0">FULL SPECIFICATIONS · PRIVATE VIEWINGS</div>`);
+const kCta = el(`<div class="abs cta" style="top:1300px">${MAIL}</div>`);
+const kLogo = el(`<img src="${LOGO}" style="position:absolute;left:50%;top:1560px;width:300px;margin-left:-150px">`);
+kap.append(kKart, kAd, kFiyat, kBas, kAlt, kCta, kLogo);
+
+/* ===== Perde ===== */
+const perdeK = el(`<div class="perde" style="background:var(--gece);z-index:90;box-shadow:-14px 0 0 var(--kirmizi)"></div>`);
+const perdeL = el(`<div class="perde" style="background:var(--lacivert);z-index:89"></div>`);
+sahne.append(perdeL, perdeK);
+const GECISLER = [A0, B_SON];
+
+window.renderAt = function (t) {
+  /* Giriş: iki fotoğraf hızlı kesme → logo */
+  vis(giris, t < A0 + .1);
+  montaj.forEach((M, i) => {
+    const u = t - i * .85, on = u >= 0 && (i === 1 ? t < 1.8 : u < .85);
+    vis(M.k, on);
+    if (on) { M.img.style.transform = `scale(${lerp(1.25, 1.08, easeQ(u / 1.0))})`;
+      fade(M.w, ease(p(u, 0, .2)), 0, 0, lerp(1.2, 1, easeQ(u / .5))); }
+  });
+  vis(gLogoK, t >= 1.8);
+  const lg = easeQ(p(t, 1.8, 2.25)); gLogo.style.opacity = lg; gLogo.style.transform = `scale(${lerp(1.3, 1, lg)})`;
+  fade(gH1, ease(p(t, 2.2, 2.6)), (1 - ease(p(t, 2.2, 2.6))) * 30);
+  fade(gH2, ease(p(t, 2.45, 2.85)), (1 - ease(p(t, 2.45, 2.85))) * 20);
+  flas.style.opacity = Math.max(0, 1 - Math.abs(t - 1.8) / .18) * .9;
+
+  /* Tekne */
+  const on = t >= A0 && t < B_SON; vis(tekne, on);
+  if (on) {
+    const u = t - A0;
+    // A: tam ekran kaydırma (sağdan sola)
+    S.aImg.style.objectPosition = `${lerp(30, 66, inOut(p(u, 0, WHIP - A0 + .3)))}% 50%`;
+    S.aImg.style.transform = `scale(${lerp(1.12, 1.02, ease(p(u, 0, WHIP - A0)))})`;
+    fade(S.kLogo, ease(p(u, .2, .6))); fade(S.rozet, ease(p(u, .3, .7)), 0, (1 - ease(p(u, .3, .7))) * 60);
+    S.isim.style.transform = `translateY(${(1 - easeQ(p(u, .5, 1.1))) * 105}%)`;
+    S.tur.style.transform = `translateY(${(1 - easeQ(p(u, .8, 1.3))) * 110}%)`;
+    S.isimCizgi.style.width = inOut(p(u, .9, 1.5)) * 140 + "px";
+    // Whip pan
+    const w = inOut(p(t, WHIP - .18, WHIP + .18)), bl = Math.sin(Math.PI * w) * 28;
+    S.A.style.transform = `translateX(${-1080 * w}px)`; S.A.style.filter = bl > .5 ? `blur(${bl}px)` : "none";
+    S.B.style.transform = `translateX(${1080 * (1 - w)}px)`; S.B.style.filter = bl > .5 ? `blur(${bl}px)` : "none";
+    vis(S.A, w < 1); vis(S.B, w > 0);
+    // B: bilgiler ve fiyat (uzun süre ekranda)
+    const v = t - WHIP;
+    S.bImg.style.transform = `scale(${lerp(1.0, 1.08, p(v, 0, B_SON - WHIP))})`;
+    fade(S.bIsim, ease(p(v, .1, .5)), (1 - ease(p(v, .1, .5))) * -30);
+    const cz = inOut(p(v, .3, .8)) * 60; S.bCizgi.style.width = cz + "px"; S.bCizgi.style.marginLeft = -cz / 2 + "px";
+    fade(S.bTur, ease(p(v, .4, .8)));
+    S.oz.forEach((o, j) => { const g = ease(p(v, .5 + j * .15, .9 + j * .15)); fade(o, g, (1 - g) * 30); });
+    fade(S.fiyatE, ease(p(v, 1.8, 2.1)));
+    const sayac = easeQ(p(v, 1.9, 3.0));
+    S.fiyat.textContent = euro(Math.round(T.fiyat * sayac / 1000) * 1000);
+    fade(S.fiyat, ease(p(v, 1.9, 2.3)), (1 - ease(p(v, 1.9, 2.3))) * 20);
+    fade(S.mail, ease(p(v, 2.8, 3.3)), (1 - ease(p(v, 2.8, 3.3))) * 20);
+  }
+
+  /* Kapanış */
+  const v = t - B_SON; vis(kap, v >= 0);
+  const kg = easeQ(p(v, .2, .9)); kKart.style.opacity = kg; kKart.style.transform = `translateY(${(1 - kg) * 50}px)`;
+  kKart.querySelector("img").style.transform = `scale(${lerp(1.15, 1.0, p(v, 0, SURE - B_SON))})`;
+  fade(kAd, ease(p(v, .7, 1.1)), (1 - ease(p(v, .7, 1.1))) * 30);
+  fade(kFiyat, ease(p(v, .9, 1.3)), (1 - ease(p(v, .9, 1.3))) * 20);
+  fade(kBas, ease(p(v, 1.2, 1.6)), (1 - ease(p(v, 1.2, 1.6))) * 30);
+  fade(kAlt, ease(p(v, 1.4, 1.8)));
+  fadeC(kCta, ease(p(v, 1.6, 2.1)), (1 - ease(p(v, 1.6, 2.1))) * 30);
+  kLogo.style.opacity = ease(p(v, 2.0, 2.5));
+
+  /* Perde */
+  let px = null;
+  GECISLER.forEach(g => { const x = p(t, g - .38, g + .38); if (x > 0 && x < 1) px = inOut(x); });
+  vis(perdeK, px !== null); vis(perdeL, px !== null);
+  if (px !== null) { perdeK.style.left = lerp(1300, -2400, px) + "px";
+    perdeL.style.left = lerp(1300, -2400, clamp(px * 1.15 - .1)) + 260 + "px"; }
+};
+window.SURE = SURE;
+window.HAZIR = Promise.all([document.fonts.ready,
+  ...[...document.images].map(i => i.complete ? 1 : new Promise(r => i.onload = i.onerror = r))]).then(() => renderAt(0));
+if (!location.search.includes("render")) {
+  const t0 = performance.now();
+  (function loop(){ renderAt(((performance.now()-t0)/1000) % SURE); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
