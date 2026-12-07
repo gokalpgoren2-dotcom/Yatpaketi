@@ -1466,5 +1466,211 @@
         "Balık tutma ekipmanı"
       ]
     }
+  },
+  "kaptan-mehmet-bugra": {
+    "yayinla": true,
+    "brosur": true,
+    "sadece_yerel_foto": true,
+    "ad": "Kaptan Mehmet Buğra",
+    "bilgi": {
+      "name": "Kaptan Mehmet Buğra",
+      "captain_included": true,
+      "tip": "gulet",
+      "year": 2014,
+      "length_m": 34,
+      "width_m": 8.2,
+      "cabins": 8,
+      "guests": 18,
+      "crew": 6,
+      "description_tr": "Kaptan Mehmet Buğra, 2014 yapımı 34 metrelik bir gulettir. 8,20 metre genişliğindeki yatta 8 kabin vardır: 2 master, 4 çift kişilik ve 2 üç kişilik kabin. Yat 18 misafir ağırlar; 6 kişilik mürettebat seyir boyunca hizmet verir.\n\nYat klimalıdır; kabinlerde televizyon bulunur. Güvertede jakuzi, barbekü ve güverte duşu vardır. Uydu yayını, Wi-Fi, film arşivi, buz makinesi ve su arıtma cihazı teknede yer alır.\n\n4,60 metre ve 100 HP ile 3,30 metre ve 20 HP motorlu iki servis botu bulunur. Kano, wakeboard, paddle board, ringo, banana, su kayağı, şnorkel ve amatör balıkçılık ekipmanı misafirlerin kullanımındadır.",
+      "description_en": "Kaptan Mehmet Buğra is a 34-metre gulet built in 2014. With a beam of 8.20 metres, she has 8 cabins: 2 master, 4 double and 2 triple cabins. She accommodates 18 guests, looked after by a crew of 6.\n\nThe yacht is air-conditioned and the cabins have TVs. On deck there is a jacuzzi, a barbecue and a deck shower. Satellite TV, Wi-Fi, a movie library, an ice machine and a watermaker are on board.\n\nShe carries two tenders: 4.60 m with 100 hp and 3.30 m with 20 hp. A kayak, wakeboard, paddleboard, ringo, banana, water skis, snorkelling gear and amateur fishing equipment are available to guests.",
+      "equipment": [
+        "Klima",
+        "Jakuzi",
+        "Barbekü",
+        "Güverte duşu",
+        "Kabinlerde TV",
+        "Uydu TV",
+        "Wi-Fi",
+        "Buz makinesi",
+        "Su arıtma cihazı",
+        "Tender — 4,60 m 100 HP ve 3,30 m 20 HP"
+      ],
+      "water_sports": [
+        "Kano",
+        "Wakeboard",
+        "Paddle board",
+        "Ringo",
+        "Banana",
+        "Su kayağı",
+        "Şnorkel ekipmanı",
+        "Balık tutma ekipmanı"
+      ]
+    }
+  },
+  "prenses-esila": {
+    "yayinla": true,
+    "brosur": true,
+    "sadece_yerel_foto": true,
+    "ad": "Prenses Esila",
+    "bilgi": {
+      "name": "Prenses Esila",
+      "captain_included": true,
+      "tip": "gulet",
+      "home_port": "Marmaris",
+      "year": 2019,
+      "length_m": 32,
+      "width_m": 8.2,
+      "cabins": 6,
+      "guests": 12,
+      "crew": 5,
+      "description_tr": "Prenses Esila, 2019 yapımı 32 metrelik bir gulettir. 8,20 metre genişliğindeki yat, 6 kabinde 12 misafir ağırlar ve Marmaris'ten hareket eder. Kabinler: 2 master, 2 çift kişilik ve 2 üç kişilik.\n\nMürettebat 5 kişidir: kaptan, aşçı, host ve 2 güverte personeli; ekip İngilizce konuşur. Klima günde 15 saat çalışır. Teknede bar servisi, Bluetooth hoparlör, saç kurutma makinesi ve ücretsiz Wi-Fi vardır.\n\n110 HP Zodiac servis botu, su kayağı, wakeboard, kneeboard, banana, ringo, mable, 2 paddle board ve şnorkel ekipmanı misafirlerin kullanımındadır. Jet ski ek ücretlidir (haftalık 2.000 € + yakıt); motorlu tüm su sporlarında yakıt ayrıca ücretlendirilir.",
+      "description_en": "Prenses Esila is a 32-metre gulet built in 2019. With a beam of 8.20 metres, she accommodates 12 guests in 6 cabins and sails from Marmaris. Cabins: 2 master, 2 double and 2 triple.\n\nThe crew of 5 (captain, chef, host and 2 deckhands) speaks English. Air conditioning runs 15 hours a day. Bar service, a Bluetooth speaker, hair dryers and free Wi-Fi are on board.\n\nA 110 hp Zodiac tender, water skis, wakeboard, kneeboard, banana, ringo, mable, 2 paddleboards and snorkelling gear are available. The jet ski is extra (€2,000 per week plus fuel); fuel for all motorised water sports is charged separately.",
+      "equipment": [
+        "Klima — Günde 15 saat",
+        "Tender — 110 HP Zodiac",
+        "Bar servisi",
+        "Bluetooth hoparlör",
+        "Saç kurutma makinesi",
+        "Wi-Fi",
+        "İngilizce konuşan mürettebat"
+      ],
+      "water_sports": [
+        "Jet ski (ek ücretli)",
+        "Su kayağı",
+        "Wakeboard",
+        "Kneeboard",
+        "Banana",
+        "Ringo",
+        "Mable",
+        "Paddle board",
+        "Şnorkel ekipmanı"
+      ]
+    }
+  },
+  "prenses-bugce": {
+    "yayinla": true,
+    "brosur": true,
+    "sadece_yerel_foto": true,
+    "ad": "Prenses Buğçe",
+    "bilgi": {
+      "name": "Prenses Buğçe",
+      "captain_included": true,
+      "tip": "gulet",
+      "year": 2017,
+      "refit_year": 2022,
+      "length_m": 31,
+      "width_m": 8.2,
+      "cabins": 6,
+      "guests": 12,
+      "crew": 5,
+      "description_tr": "Prenses Buğçe, 2017 yapımı ve 2022'de yenilenen 31 metrelik bir gulettir. 8,20 metre genişliğindeki yat, 6 kabinde 12 misafir ağırlar. Kabinler: 1 master, 1 küçük master, 2 çift kişilik ve 2 üç kişilik.\n\nİki ana motorlu yat 10–12 knot hızla seyreder ve iki jeneratörü vardır. Klima gece boyunca, günde toplam 18 saat çalışır. Mürettebat 5 kişidir ve ayrı kabinlerde kalır; mutfak tam donanımlıdır. Salonda müzik sistemi ve CD çalar, güvertede Bluetooth hoparlörler bulunur; uydu yayını, Wi-Fi, buz makinesi, su arıtma cihazı ve çamaşır makinesi teknededir. Tavla, satranç ve oyun kartları da vardır.\n\n100 HP motorlu 3,65 metrelik Joker servis botu, su kayağı, paddle board, wakeboard, ringo, kano, 3 kişilik banana, şnorkel ve balıkçılık ekipmanı misafirlerin kullanımındadır. Jet ski isteğe bağlıdır (günlük 250 € + yakıt).",
+      "description_en": "Prenses Buğçe is a 31-metre gulet built in 2017 and refitted in 2022. With a beam of 8.20 metres, she accommodates 12 guests in 6 cabins: 1 master, 1 small master, 2 double and 2 triple.\n\nWith two main engines she cruises at 10–12 knots and carries two generators. Air conditioning runs all night, 18 hours a day in total. The crew of 5 have separate cabins and the galley is fully equipped. The saloon has a music system and CD player, the deck has Bluetooth speakers, and satellite TV, Wi-Fi, an ice machine, a watermaker and a washing machine are on board, along with backgammon, chess and playing cards.\n\nA 3.65 m Joker tender with a 100 hp outboard, water skis, paddleboard, wakeboard, ringo, canoe, a 3-person banana, snorkelling and fishing gear are available. A jet ski is optional (€250 per day plus fuel).",
+      "equipment": [
+        "Klima — Günde 18 saat (gece boyu)",
+        "Tender — 3,65 m Joker, 100 HP",
+        "Jeneratör — 2 adet",
+        "Müzik sistemi ve CD çalar",
+        "Bluetooth güverte hoparlörleri",
+        "Uydu TV",
+        "Wi-Fi",
+        "Buz makinesi",
+        "Su arıtma cihazı",
+        "Çamaşır makinesi",
+        "Tavla, satranç, oyun kartları"
+      ],
+      "water_sports": [
+        "Jet ski (isteğe bağlı, ek ücretli)",
+        "Su kayağı",
+        "Paddle board",
+        "Wakeboard",
+        "Ringo",
+        "Kano",
+        "Banana (3 kişilik)",
+        "Şnorkel ekipmanı",
+        "Balık tutma ekipmanı"
+      ]
+    }
+  },
+  "sureyya": {
+    "yayinla": true,
+    "brosur": true,
+    "sadece_yerel_foto": true,
+    "ad": "Süreyya",
+    "bilgi": {
+      "name": "Süreyya",
+      "captain_included": true,
+      "tip": "luks-yat",
+      "home_port": "Bodrum",
+      "year": 2000,
+      "refit_year": 2024,
+      "length_m": 33,
+      "width_m": 7,
+      "cabins": 5,
+      "guests": 12,
+      "crew": 7,
+      "description_tr": "Süreyya, 2000 yılında Bodrum'da çelik olarak inşa edilen ve 2024'te gövdesi dışında baştan yenilenen 33 metrelik bir motor-yelkenlidir. 7 metre genişliğindeki yat, 5 kabinde 12 misafir ağırlar ve Bodrum'dan hareket eder.\n\nKabinler: 1 master suit, 3 çift kişilik (biri çalışma odasına dönüştürülebilir) ve 4 ranzalı 1 kabin; bu kabin dadı ya da koruma için de uygundur. Kaptan dahil 7 kişilik sabit mürettebat hizmet verir; istenirse 1 ek personel alınabilir.\n\nFlybridge geniş bir güneşlenme ve dinlenme alanı sunar; baş güvertede masalı güneşlenme alanı, kıç güvertede mini barlı oturma ve yemek alanı vardır. Geniş salonda oturma grubu, yemek alanı ve kahve makineleri bulunur.\n\n2 × 331 kW Baudouin motorlu yat 10 knot hızla seyreder (en fazla 12 knot); 2 × 40 kW jeneratörü vardır. Seabob (ikincisi kiralanabilir), hamburger ve ringo şişme oyuncaklar, paddle board, kano, su kayağı, wakeboard, şnorkel ve balıkçılık ekipmanı misafirlerin kullanımındadır.",
+      "description_en": "Süreyya is a 33-metre steel motor sailer, custom built in Bodrum in 2000 and completely rebuilt in 2024 with only the hull retained. With a beam of 7 metres, she accommodates 12 guests in 5 cabins and sails from Bodrum.\n\nCabins: 1 master suite, 3 double cabins (one convertible into an office) and 1 cabin with 4 bunk beds, also suitable for a nanny or bodyguard. A permanent crew of 7 including the captain looks after guests, with room to hire 1 extra crew member.\n\nThe flybridge offers a generous lounging and sunbathing area, the foredeck a sunbathing area with a table, and the aft deck a seating and dining area with a mini bar. The spacious saloon has a lounge, a dining area and coffee machines.\n\nPowered by 2 × 331 kW Baudouin engines, she cruises at 10 knots (12 max) and has 2 × 40 kW generators. A Seabob (a second one can be rented), inflatable hamburger and ringo, paddleboard, canoe, water skis, wakeboard, snorkelling and fishing gear are available.",
+      "equipment": [
+        "Klima",
+        "Flybridge",
+        "Mini bar",
+        "Kahve makineleri",
+        "Çalışma odasına dönüşebilen kabin",
+        "Motor — 2 × 331 kW Baudouin",
+        "Jeneratör — 2 × 40 kW Baudouin"
+      ],
+      "water_sports": [
+        "Seabob",
+        "Hamburger",
+        "Ringo",
+        "Paddle board",
+        "Kano",
+        "Su kayağı",
+        "Wakeboard",
+        "Şnorkel ekipmanı",
+        "Balık tutma ekipmanı"
+      ]
+    }
+  },
+  "yazz": {
+    "yayinla": true,
+    "brosur": true,
+    "sadece_yerel_foto": true,
+    "ad": "YAZZ",
+    "bilgi": {
+      "name": "YAZZ",
+      "captain_included": true,
+      "tip": "luks-yat",
+      "brand": "Aegean Yachts",
+      "year": 2007,
+      "refit_year": 2022,
+      "length_m": 56,
+      "width_m": 10,
+      "cabins": 5,
+      "guests": 11,
+      "crew": 13,
+      "description_tr": "YAZZ, Aegean Yachts tarafından 2007'de inşa edilen ve 2022'de yenilenen 56 metrelik bir lüks yattır. 10 metre genişliğindeki yat, 5 kabinde 11 misafir ağırlar; 13 kişilik mürettebat hizmet verir. Yaz ve kış Türkiye ile Yunanistan sularında seyreder.\n\nKabinler yenilenmiş; master kabinde giyinme odası ve küvetli banyo, VIP kabinde geniş banyo bulunur, ayrıca bir çift kişilik ve bir twin kabin vardır. Kıç güvertede açık hava yemek ve oturma alanları, güneş güvertesinde dinlenme alanları ve bar yer alır; geniş ana salonda oturma ve yemek bölümleri vardır. Teknede yerleşik bir DJ eğlenceye eşlik eder.\n\nYat 10 knot hızla seyreder (en fazla 12 knot). 200 HP motorlu 7,10 metre ve 90 HP motorlu 3,20 metre iki servis botu, jet ski, Aquabanas şişme platform, 2 Seabob F5S, 2 deniz scooter'ı, paddle board, wakeboard, 2 ringo, pedal board, su kayağı ve şnorkel ekipmanı misafirlerin kullanımındadır.",
+      "description_en": "YAZZ is a 56-metre luxury yacht built by Aegean Yachts in 2007 and refitted in 2022. With a beam of 10 metres, she accommodates 11 guests in 5 cabins, looked after by a crew of 13. She cruises Turkish and Greek waters in summer and winter.\n\nThe cabins have been redesigned: the master stateroom has a dressing room and an ensuite with a bathtub, the VIP has a large ensuite, and there is also a double and a twin cabin. The aft deck offers alfresco dining and lounging, the sun deck lounging areas and a bar, and the spacious main saloon a lounge and dining area. A resident DJ sets the mood on board.\n\nShe cruises at 10 knots (12 max). Two tenders (7.10 m with 200 hp and 3.20 m with 90 hp), a jet ski, an Aquabanas inflatable platform, 2 Seabob F5S, 2 sea scooters, paddleboards, wakeboard, 2 ringos, a pedal board, water skis and snorkelling gear are available.",
+      "equipment": [
+        "Klima",
+        "Tender — 7,10 m 200 HP ve 3,20 m 90 HP",
+        "Güneş güvertesinde bar",
+        "Yerleşik DJ",
+        "Master kabinde giyinme odası ve küvet"
+      ],
+      "water_sports": [
+        "Jet ski",
+        "Aquabanas şişme platform",
+        "Seabob F5S (2)",
+        "Deniz scooter'ı (2)",
+        "Paddle board",
+        "Wakeboard",
+        "Ringo (2)",
+        "Pedal board",
+        "Su kayağı",
+        "Şnorkel ekipmanı"
+      ]
+    }
   }
 }
