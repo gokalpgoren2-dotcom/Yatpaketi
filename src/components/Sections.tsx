@@ -104,6 +104,27 @@ export function FeaturedBoats({ items, sample, cats = [], lang = "tr" }: { items
   );
 }
 
+// Kampanyalı yatlar: Admin > Kampanyalar'da geçerli kampanyası olan yatlar, en yüksek indirim başta.
+// Geçerli kampanya yoksa bölüm hiç görünmez.
+export function CampaignBoats({ items, lang = "tr" }: { items: Boat[]; lang?: Lang }) {
+  if (items.length === 0) return null;
+  const ru = lang === "ru", en = lang !== "tr";
+  return (
+    <section className="pb-10 lg:pb-16">
+      <div className={wrap}>
+        <Heading id="kampanyalar" eyebrow={ru ? "Акции" : en ? "Special offers" : "Kampanya"} title={ru ? "Яхты со скидкой" : en ? "Yachts on offer" : "Kampanyalı yatlar"} />
+        <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
+          {items.map((b) => (
+            <div key={b.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+              <BoatCard b={b} lang={lang} />
+            </div>
+          ))}
+        </Scroller>
+      </div>
+    </section>
+  );
+}
+
 const STEP_IC = ["M4 5h16v11H8l-4 4V5ZM8 9h8M8 12h5", "M4 6h16v14H4zM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4", "M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM3 19c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"];
 export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);

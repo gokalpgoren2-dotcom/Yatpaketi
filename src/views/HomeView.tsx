@@ -1,6 +1,6 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Blog, Destinations, FeaturedBoats, FinalCta, Footer, HowItWorks, RoutesShowcase, WhyUs } from "@/components/Sections";
+import { Blog, CampaignBoats, Destinations, FeaturedBoats, FinalCta, Footer, HowItWorks, RoutesShowcase, WhyUs } from "@/components/Sections";
 import { getBoats, getCategories, getDestinations, getHome } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { getFeaturedOrder } from "@/lib/site-texts";
@@ -15,13 +15,15 @@ export async function HomeView({ lang }: { lang: Lang }) {
   const rank = (s: string) => { const i = pref.indexOf(s); return i < 0 ? 9999 : i; };
   const featured = boats.filter((b) => b.featured).sort((a, b) => rank(a.slug) - rank(b.slug));
   const shown = featured.length > 0 ? featured : boats.slice(0, 6);
+  const onOffer = boats.filter((b) => b.offer).sort((a, b) => (b.offer?.percent ?? 0) - (a.offer?.percent ?? 0));
   return (
     <div lang={lang}>
       <Header lang={lang} />
       <main>
         <Hero home={home} destinations={dests} categories={cats} lang={lang} />
-        <InstagramStoriesBar lang={lang} />
         <FeaturedBoats items={shown} sample={sample} cats={cats} lang={lang} />
+        <CampaignBoats items={onOffer} lang={lang} />
+        <InstagramStoriesBar lang={lang} />
         <Destinations items={dests} lang={lang} />
         <RoutesShowcase routes={routes} regions={regions} lang={lang} />
         <Blog items={posts} lang={lang} />
