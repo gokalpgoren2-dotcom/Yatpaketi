@@ -26,10 +26,10 @@ import { pick } from "@/lib/ru";
 
 function Heading({ eyebrow, title, id, action, dark = false }: { eyebrow: string; title: string; id?: string; action?: { href: string; label: string }; dark?: boolean }) {
   return (
-    <div id={id} className="mb-8 flex scroll-mt-24 flex-wrap items-end justify-between gap-4 lg:mb-12">
+    <div id={id} className="mb-6 flex scroll-mt-24 flex-wrap items-end justify-between gap-4 lg:mb-8">
       <div className="max-w-2xl">
         <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${dark ? "text-turquoise" : "text-turquoise-dark"}`}>{eyebrow}</p>
-        <h2 className={`font-display mt-3 text-3xl font-semibold leading-tight lg:text-5xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
+        <h2 className={`font-display mt-2 text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
       </div>
       {action && (
         <Link href={action.href} className={`group flex items-center gap-3 rounded-full py-2 pl-5 pr-2 text-sm font-semibold ring-1 transition ${dark ? "text-white ring-white/25 hover:bg-white/10" : "text-navy ring-navy/15 hover:ring-turquoise"}`}>
@@ -51,7 +51,7 @@ const wrap = "mx-auto max-w-7xl px-5 lg:px-8";
 export function Categories({ items, lang = "tr" }: { items: Category[]; lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="pb-4 pt-14 lg:pt-20">
+    <section className="pb-2 pt-10 lg:pt-14">
       <div className={wrap}>
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-turquoise-dark">{L.byType}</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:flex-wrap">
@@ -74,7 +74,7 @@ export function Categories({ items, lang = "tr" }: { items: Category[]; lang?: L
 export function FeaturedBoats({ items, sample, cats = [], lang = "tr" }: { items: Boat[]; sample: boolean; cats?: Category[]; lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="py-14 lg:py-24">
+    <section className="py-10 lg:py-16">
       <div className={wrap}>
         <Heading id="tekneler" eyebrow={L.featuredEyebrow} title={L.featuredTitle} action={{ href: href(lang, "/tekneler"), label: L.allBoatsBtn }} />
         {cats.length > 0 && (
@@ -109,9 +109,9 @@ export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);
   const steps = L.steps;
   return (
-    <section className="py-14 lg:py-20">
+    <section className="py-10 lg:py-14">
       <div className={wrap}>
-        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-6 py-12 sm:px-10 lg:px-14 lg:py-20" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
+        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 lg:px-14 lg:py-14" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-70" aria-hidden>
             <svg className="wave-a absolute bottom-0 left-0 h-24 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={SEC_WAVE(160)} fill="rgba(127,220,230,0.14)" /></svg>
           </div>
@@ -138,7 +138,7 @@ export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
 export function Destinations({ items, lang = "tr" }: { items: Destination[]; lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="bg-mist py-14 lg:py-24">
+    <section className="bg-mist py-10 lg:py-16">
       <div className={wrap}>
         <Heading id="limanlar" eyebrow={L.destEyebrow} title={L.destTitle} action={{ href: href(lang, "/limanlar"), label: L.seeAll }} />
         <Scroller center className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
@@ -175,7 +175,7 @@ export function RentalModes({ lang = "tr" }: { lang?: Lang }) {
     { title: L.modes[2][0], text: L.modes[2][1], hue: 225, href: "/tekneler?tip=L%C3%BCks%20Yat" },
   ];
   return (
-    <section className="py-14 lg:py-20">
+    <section className="py-10 lg:py-14">
       <div className={wrap}>
         <Heading eyebrow={L.modesEyebrow} title={L.modesTitle} />
         <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
@@ -199,10 +199,10 @@ export function RentalModes({ lang = "tr" }: { lang?: Lang }) {
 export function Routes({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="py-14 lg:py-20">
+    <section className="py-10 lg:py-14">
       <div className={wrap}>
         <div className="rounded-[2rem] bg-navy p-6 text-white sm:p-10 lg:p-14">
-          <div id="mavi-yolculuk" className="mb-8 scroll-mt-24 max-w-2xl lg:mb-10">
+          <div id="mavi-yolculuk" className="mb-6 scroll-mt-24 max-w-2xl lg:mb-8">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-turquoise">{L.routesEyebrow}</p>
             <h2 className="font-display text-3xl font-medium lg:text-4xl">{L.routesTitle}</h2>
           </div>
@@ -231,7 +231,7 @@ export function WhyUs({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);
   const items = L.why;
   return (
-    <section className="py-14 lg:py-24" id="hakkimizda">
+    <section className="py-10 lg:py-16" id="hakkimizda">
       <div className={wrap}>
         <Heading eyebrow={L.whyEyebrow} title={L.whyTitle} action={{ href: href(lang, "/hakkimizda"), label: lang === "ru" ? "О нас" : lang !== "tr" ? "About us" : "Hakkımızda" }} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -257,7 +257,7 @@ export function Blog({ items, lang = "tr" }: { items: Post[]; lang?: Lang }) {
   const [first, ...rest] = items;
   const list = rest.slice(0, 4);
   return (
-    <section className="py-14 lg:py-24" id="blog">
+    <section className="py-10 lg:py-16" id="blog">
       <div className={wrap}>
         <Heading eyebrow={L.blogEyebrow} title={L.blogTitle} action={{ href: "/rehber", label: L.allPosts }} />
         <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
@@ -306,7 +306,7 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
   const others = cards.filter((c) => c.slug !== feature.slug).slice(0, 6);
   const U = ROUTE_UI[lang];
   return (
-    <section className="relative isolate overflow-hidden pb-28 pt-24 text-white lg:pb-36 lg:pt-32" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
+    <section className="relative isolate overflow-hidden pb-16 pt-14 text-white lg:pb-20 lg:pt-20" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
       <svg className="absolute left-0 top-0 -z-10 h-10 w-full rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden><path d="M0 60 q360 -50 720 0 t720 0 V100 H0z" fill="#f7f9fa" /></svg>
       <div className="absolute inset-x-0 bottom-0 -z-10 h-28 overflow-hidden" aria-hidden>
         <svg className="wave-a absolute bottom-0 left-0 h-28 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={SEC_WAVE(150)} fill="rgba(255,255,255,0.06)" /></svg>
@@ -319,12 +319,12 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{ru ? "Классические маршруты" : en ? "Classic routes" : "Klasik rotalar"}</p>
             <h2 className="font-display mt-3 text-4xl font-semibold leading-[1.05] lg:text-6xl">{ru ? "Ваш маршрут уже проложен." : en ? "Your voyage, already charted." : "Rotanız hazır, sadece yelken açın."}</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{ru ? "Проверенные маршруты «голубого круиза», расписанные по дням: какая бухта, какой вечер, какая гавань." : en ? "Tried-and-tested blue voyage routes, planned day by day: which cove, which evening, which harbour." : "Denenmiş mavi yolculuk rotaları, gün gün planlanmış: hangi gün hangi koy, hangi akşam hangi liman."}</p>
-            <ul className="mt-8 flex gap-10">
+            <ul className="mt-6 flex gap-10">
               <li><span className="font-display block text-5xl font-semibold text-turquoise">{cards.length}</span><span className="text-sm text-white/65">{ru ? "маршрутов" : en ? "routes" : "rota"}</span></li>
               <li><span className="font-display block text-5xl font-semibold text-turquoise">{ports}</span><span className="text-sm text-white/65">{ru ? "портов отправления" : en ? "departure ports" : "kalkış limanı"}</span></li>
               <li><span className="font-display block text-5xl font-semibold text-turquoise">7</span><span className="text-sm text-white/65">{ru ? "дней каждый" : en ? "days each" : "günlük program"}</span></li>
             </ul>
-            <Link href={href(lang, "/rotalar")} className="group mt-10 inline-flex items-center gap-3 rounded-full bg-turquoise py-2 pl-6 pr-2 text-sm font-semibold text-navy shadow-lg shadow-turquoise/30 transition hover:brightness-110">
+            <Link href={href(lang, "/rotalar")} className="group mt-8 inline-flex items-center gap-3 rounded-full bg-turquoise py-2 pl-6 pr-2 text-sm font-semibold text-navy shadow-lg shadow-turquoise/30 transition hover:brightness-110">
               {ru ? "Все маршруты" : en ? "Explore all routes" : "Tüm rotaları keşfedin"}
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white transition group-hover:translate-x-0.5" aria-hidden>→</span>
             </Link>
@@ -353,7 +353,7 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
         )}
 
         {regions.length > 0 && (
-          <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-10 lg:flex-row lg:items-center lg:gap-8">
+          <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:gap-8">
             <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.28em] text-turquoise">{ru ? "Направления" : en ? "Destinations" : "Destinasyonlar"}</p>
             <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0">
               {regions.map((r) => {
@@ -384,9 +384,9 @@ export async function FinalCta({ lang = "tr" }: { lang?: Lang }) {
   const stats = ((pick(about, lang).stats ?? []) as string[][]).slice(0, 2);
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(ru ? "Здравствуйте, я хочу арендовать яхту. Даты и количество человек: " : en ? "Hello, I'd like to charter a boat. Dates and group size: " : "Merhaba, yat kiralamak istiyorum. Tarih ve kişi sayısı: ")}` : href(lang, "/iletisim");
   return (
-    <section className="pb-20 pt-6 lg:pb-28">
+    <section className="pb-14 pt-4 lg:pb-16">
       <div className={wrap}>
-        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-14 text-white lg:px-16 lg:py-20" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
+        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-10 text-white lg:px-16 lg:py-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
           <div className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-turquoise/25 blur-3xl" aria-hidden />
           <svg className="boat-bob absolute -right-6 bottom-6 -z-10 h-64 w-64 text-white/[0.07] lg:right-10 lg:h-80 lg:w-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-70" aria-hidden>
@@ -398,7 +398,7 @@ export async function FinalCta({ lang = "tr" }: { lang?: Lang }) {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{ru ? "Готовы, когда готовы вы" : en ? "Ready when you are" : "Hazır olduğunuzda"}</p>
               <h2 className="font-display mt-4 text-4xl font-semibold leading-[1.05] lg:text-7xl">{ru ? <>Первый шаг —<br /><span className="text-turquoise">просто сообщение.</span></> : en ? <>The first step is<br /><span className="text-turquoise">just a message.</span></> : <>İlk adım<br /><span className="text-turquoise">sadece bir mesaj.</span></>}</h2>
               <p className="mt-6 max-w-xl text-lg text-white/75">{ru ? "Напишите даты, количество гостей и регион вашей мечты. Мы подберём подходящую яхту и маршрут и будем рядом, пока вы не вернётесь на берег." : en ? "Tell us your dates, group size and the region you dream of. We'll find the right boat and route, and stay with you until you're back on shore." : "Tatil tarihinizi, kişi sayınızı ve hayalinizdeki bölgeyi yazın. Size uygun yatı ve rotayı bulalım, kıyıya dönene kadar yanınızda olalım."}</p>
-              <div className="mt-9 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a href={wa} target={c.whatsapp ? "_blank" : undefined} rel="noopener noreferrer" className="flex items-center gap-2.5 rounded-full bg-turquoise px-7 py-4 text-sm font-semibold text-navy shadow-lg shadow-turquoise/30 transition hover:brightness-110">
                   <Ic d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z" size={18} />{ru ? "Написать в WhatsApp" : en ? "Write on WhatsApp" : "WhatsApp'tan yazın"}
                 </a>

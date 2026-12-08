@@ -4,7 +4,6 @@ import { Blog, Destinations, FeaturedBoats, FinalCta, Footer, HowItWorks, Routes
 import { getBoats, getCategories, getDestinations, getHome } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { getFeaturedOrder } from "@/lib/site-texts";
-import { InstagramSection } from "@/components/InstagramSection";
 import { InstagramStoriesBar } from "@/components/InstagramStoriesBar";
 import type { Lang } from "@/lib/i18n";
 
@@ -26,7 +25,6 @@ export async function HomeView({ lang }: { lang: Lang }) {
         <Destinations items={dests} lang={lang} />
         <RoutesShowcase routes={routes} regions={regions} lang={lang} />
         <Blog items={posts} lang={lang} />
-        <InstagramSection lang={lang} />
         <HowItWorks lang={lang} />
         <WhyUs lang={lang} />
         <FinalCta lang={lang} />
