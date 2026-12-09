@@ -15,11 +15,12 @@ function ago(time: string, lang: L) {
   return `${Math.round(m / 10080)} ${u[3]}`;
 }
 
-// Yuvarlak story daireleri; dokununca tam ekran oynatıcı (kendiliğinden ilerler, sağ/sol dokunuşla geçilir).
+// Dikey story kartları; dokununca tam ekran oynatıcı (kendiliğinden ilerler, sağ/sol dokunuşla geçilir).
 // mode "story": yayındaki story'ler (Instagram halkası). mode "post": story yokken son paylaşımlar (marka halkası).
 export function StoryViewer({ items, user, lang = "tr", mode = "story" }: { items: IgItem[]; user: string; lang?: L; mode?: "story" | "post" }) {
   const [open, setOpen] = useState<number | null>(null);
   const [vp, setVp] = useState(0); // video ilerlemesi 0..1
+  const [seen, setSeen] = useState<Record<string, boolean>>({}); // açılan kartların halkası grileşir
   const next = useCallback(() => setOpen((i) => (i === null ? i : i < items.length - 1 ? i + 1 : null)), [items.length]);
   const prev = useCallback(() => setOpen((i) => (i === null ? i : Math.max(0, i - 1))), []);
   const isOpen = open !== null;
@@ -43,19 +44,22 @@ export function StoryViewer({ items, user, lang = "tr", mode = "story" }: { item
   return (
     <>
       {items.map((s, i) => (
-        <button key={s.id} type="button" onClick={() => setOpen(i)} aria-label={`${mode === "story" ? "Story" : "Instagram"} ${i + 1}`} className="group flex shrink-0 snap-start flex-col items-center gap-1.5">
-          <span className={`relative rounded-full p-[2.5px] transition duration-300 group-hover:scale-[1.04] group-active:scale-95 ${ring}`}>
-            <span className="block h-[72px] w-[72px] overflow-hidden rounded-full bg-navy ring-[3px] ring-white sm:h-[84px] sm:w-[84px]">
+        <button key={s.id} type="button" onClick={() => { setOpen(i); setSeen((v) => ({ ...v, [s.id]: true })); }} aria-label={`${mode === "story" ? "Story" : "Instagram"} ${i + 1}`} className="group relative block h-[218px] w-[128px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-navy shadow-[0_6px_18px_rgba(6,38,75,0.14)] transition duration-300 hover:-translate-y-0.5 active:scale-[0.98] lg:h-[268px] lg:w-[158px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={s.thumb} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,38,75,0.55)_0%,rgba(6,38,75,0)_30%,rgba(6,38,75,0)_60%,rgba(6,38,75,0.7)_100%)]" />
+          <span aria-hidden className={`absolute left-2.5 top-2.5 rounded-full p-[2px] ${seen[s.id] ? "bg-white/50" : ring}`}>
+            <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.thumb} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+              <img src="/logo.png" alt="" className="w-[78%] object-contain" />
             </span>
-            {s.type === "VIDEO" && (
-              <span className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-navy shadow ring-1 ring-navy/10" aria-hidden>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
-              </span>
-            )}
           </span>
-          <span suppressHydrationWarning className="text-[11px] font-medium text-navy/60">{ago(s.time, lang)}</span>
+          {mode === "story" && <span suppressHydrationWarning className="absolute bottom-3 left-3 text-xs font-semibold text-white">{ago(s.time, lang)}</span>}
+          {s.type === "VIDEO" && (
+            <span aria-hidden className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-navy">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
+            </span>
+          )}
         </button>
       ))}
 
