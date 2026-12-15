@@ -228,7 +228,10 @@ export function HeroMap({ destinations, lang = "tr" }: { destinations: Destinati
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(5,34,74,0.6),rgba(5,34,74,0.08)_72%)] lg:bg-[linear-gradient(90deg,rgba(5,34,74,0.45),rgba(5,34,74,0.1)_34%,rgba(5,34,74,0)_46%)]" />
       {/* Telefon: haritanın yalnızca alt kısmı görünür, üstü denize karışır */}
       <MapSvg L={MOBILE} destinations={destinations} lang={lang} className="absolute inset-x-0 bottom-0 h-[22rem] w-full lg:hidden [mask-image:linear-gradient(to_bottom,transparent,black_28%)]" />
-      <MapSvg L={DESKTOP} destinations={destinations} lang={lang} className="absolute inset-0 hidden h-full w-full lg:block" />
+      {/* Masaüstü: harita kendi oranında (1200×700) sağa yaslanır; geniş ekranda büyüyüp taşmaz, tabelalar normal boyda kalır. */}
+      <div className="absolute inset-y-0 right-0 hidden aspect-[12/7] h-full lg:block [mask-image:linear-gradient(to_right,transparent,black_14%)]">
+        <MapSvg L={DESKTOP} destinations={destinations} lang={lang} className="h-full w-full" />
+      </div>
     </div>
   );
 }
