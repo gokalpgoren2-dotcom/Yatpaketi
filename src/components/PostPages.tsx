@@ -25,7 +25,7 @@ export async function ListPage({ kind, eyebrow, title, intro, empty, lang = "tr"
   return (
     <>
       <Header lang={lang} />
-      <main className="mx-auto max-w-7xl px-5 pb-20 pt-24 lg:px-8 lg:pt-32">
+      <main className="mx-auto max-w-7xl px-5 pb-14 pt-24 lg:px-8 lg:pt-32">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-turquoise-dark">{eyebrow}</p>
         <h1 className="font-display text-3xl font-medium text-navy lg:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-navy/70">{intro}</p>
@@ -76,7 +76,7 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
     return (
       <>
         <Header lang={lang} />
-        <main className="pb-20">
+        <main className="pb-14">
           <section className="relative isolate overflow-hidden bg-[#05204a]">
             {map ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -95,7 +95,7 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
           </section>
 
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
+            <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
               <div>
                 <p className={`mb-4 ${eyebrow}`}>{ru ? "О регионе" : en ? "About the region" : "Bölge hakkında"}</p>
                 <div className="max-w-3xl"><RichText text={p.content} /></div>
@@ -112,7 +112,7 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
             </div>
 
             {photos.length > 0 && (
-              <section className="mt-14">
+              <section className="mt-10">
                 <p className={`mb-3 ${eyebrow}`}>{ru ? "Фотографии" : en ? "Gallery" : "Galeri"}</p>
                 <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:grid-cols-4 lg:gap-4">
                   {photos.map((src, i) => (
@@ -125,7 +125,7 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
             )}
 
             {more.length > 0 && (
-              <section className="mt-14">
+              <section className="mt-10">
                 <h2 className="font-display text-2xl text-navy lg:text-3xl">{T.moreDest}</h2>
                 <div className="mt-6">
                   <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
@@ -143,7 +143,7 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
   return (
     <>
       <Header lang={lang} />
-      <main className="mx-auto max-w-3xl px-5 pb-20 pt-24 lg:pt-32">
+      <main className="mx-auto max-w-3xl px-5 pb-14 pt-24 lg:pt-32">
         {back && <p className="mb-4 text-sm"><Link href={back.href} className="text-turquoise-dark">← {back.label}</Link></p>}
         <h1 className="font-display text-3xl font-medium leading-tight text-navy lg:text-5xl">{p.title}</h1>
         {p.excerpt && <p className="mt-4 text-lg text-navy/70">{p.excerpt}</p>}
@@ -163,13 +163,13 @@ export async function ArticlePage({ kind, slug, back, lang = "tr" }: { kind: Pos
         )}
         <div className="mt-8"><RichText text={p.content} /></div>
         {(kind as PostKind) !== "page" && (
-          <div className="mt-12 rounded-3xl bg-mist p-6 text-center">
+          <div className="mt-8 rounded-3xl bg-mist p-6 text-center">
             <p className="font-display text-2xl text-navy">{T.findBoat}</p>
             <Link href={href(lang, "/tekneler")} className="mt-4 inline-block rounded-full bg-turquoise px-7 py-3 text-sm font-semibold text-white transition hover:bg-turquoise-dark">{T.browse}</Link>
           </div>
         )}
         {more.length > 0 && (
-          <section className="mt-14">
+          <section className="mt-10">
             <h2 className="font-display text-2xl text-navy">{(kind as PostKind) === "package" ? T.morePackages : T.morePosts}</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">{more.map((m, i) => <PostCard key={m.slug} p={m} i={i} lang={lang} />)}</div>
           </section>

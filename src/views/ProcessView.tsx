@@ -242,7 +242,7 @@ export async function ProcessView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Adımlar */}
-        <section id="adimlar" className="scroll-mt-20 bg-mist pb-16 pt-14 lg:pb-24 lg:pt-20">
+        <section id="adimlar" className="scroll-mt-20 bg-mist pb-10 pt-10 lg:pb-14 lg:pt-12">
           <div className={wrap}>
             {steps.length === 0 ? (
               <p className="rounded-3xl bg-white p-8 text-center text-navy/70">{T.processEmpty}</p>
@@ -274,7 +274,7 @@ export async function ProcessView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Kısa bilgiler */}
-        <section className="py-14 lg:py-20">
+        <section className="py-10 lg:py-12">
           <div className={wrap}>
             <h2 className="font-display text-3xl font-semibold text-navy lg:text-4xl">{U.factsTitle}</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -290,7 +290,7 @@ export async function ProcessView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Çağrı */}
-        <section className="pb-20">
+        <section className="pb-14">
           <div className={wrap}>
             <div className="relative isolate overflow-hidden rounded-[2rem] p-8 text-white lg:p-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
               <svg className="absolute -right-10 -top-10 -z-10 h-72 w-72 text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>

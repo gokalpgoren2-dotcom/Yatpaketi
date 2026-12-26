@@ -117,7 +117,7 @@ export async function CategoryView({ lang, slug }: { lang: Lang; slug: string })
           </nav>
         </div>
 
-        <div className={`${wrap} pb-20 pt-10`}>
+        <div className={`${wrap} pb-14 pt-8`}>
           {list.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.map((b) => <BoatCard key={b.slug} b={b} lang={lang} />)}</div>
           ) : (
@@ -131,7 +131,7 @@ export async function CategoryView({ lang, slug }: { lang: Lang; slug: string })
           <Link href={filterHref} className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-turquoise px-5 py-3 text-sm font-semibold text-navy md:hidden">{refine}</Link>
 
           {/* Yardım çağrısı */}
-          <div className="mt-14 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
+          <div className="mt-10 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
             <div>
               <p className="font-display text-2xl font-semibold">{ru ? "Не нашли подходящую яхту?" : en ? "Can't find the right yacht?" : "Aradığınız yatı bulamadınız mı?"}</p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">{ru ? "Напишите даты и количество гостей — мы подберём варианты, которых ещё нет на сайте." : en ? "Tell us your dates and group size — we'll find options that aren't on the site yet." : "Tarihlerinizi ve kişi sayınızı yazın; sitede henüz yer almayan seçenekleri de sizin için bulalım."}</p>

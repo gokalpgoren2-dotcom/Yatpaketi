@@ -29,6 +29,7 @@ const PATHS = {
   sliders: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
   chev: "M6 9l6 6 6-6",
   x: "M6 6l12 12M18 6L6 18",
+  tag: "M3 12V4a1 1 0 011-1h8l9 9-9 9-9-9zM7.5 7.5h.01",
 };
 function Ic({ d, className = "" }: { d: string; className?: string }) {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}><path d={d} /></svg>;
@@ -65,6 +66,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
     kaptan: (["kaptanli", "kaptansiz"] as const).find((x) => x === one(sp.kaptan)),
     murettebat: (["var", "yok"] as const).find((x) => x === one(sp.murettebat)),
     sirala: one(sp.sirala),
+    indirim: one(sp.indirim) === "1" || undefined,
   };
   const [{ boats: all, sample }, destinations, categories] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang)]);
   const list = filterBoats(all, f);
@@ -85,6 +87,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   const active: [string, string | string[]][] = [];
   if (f.destinasyon) active.push([destName ?? f.destinasyon, "destinasyon"]);
   if (f.tip) active.push([f.tip, "tip"]);
+  if (f.indirim) active.push([ru ? "Со скидкой" : en ? "On offer" : "İndirimli yatlar", "indirim"]);
   if (f.misafir) active.push([ru ? `от ${f.misafir} гостей` : en ? `${f.misafir}+ guests` : `${f.misafir}+ misafir`, "misafir"]);
   if (f.kabin) active.push([ru ? `от ${f.kabin} кают` : en ? `${f.kabin}+ cabins` : `${f.kabin}+ kabin`, "kabin"]);
   if (f.min !== undefined || f.max !== undefined) active.push([`${f.min !== undefined ? eur(f.min) : "€0"} – ${f.max !== undefined ? eur(f.max) : "∞"}`, ["min", "max"]]);
@@ -92,6 +95,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   if (f.yil) active.push([ru ? `Построена с ${f.yil} г.` : en ? `Built ${f.yil}+` : `${f.yil} ve sonrası`, "yil"]);
   if (f.kaptan) active.push([f.kaptan === "kaptanli" ? L.fWithCaptain : L.fNoCaptain, "kaptan"]);
   if (f.murettebat) active.push([f.murettebat === "var" ? L.fWithCrew : L.fNoCrew, "murettebat"]);
+  const offerCount = all.filter((b) => b.offer).length;
   const portCount = new Set(all.map((b) => b.port).filter(Boolean)).size;
   const stats: [string, string][] = [
     [String(all.length), ru ? "яхт в аренду" : en ? "yachts for charter" : "kiralık yat"],
@@ -152,6 +156,22 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
                 </label>
               ))}
             </div>
+
+            {/* İndirimli yatlar: geçerli kampanyası olanlar (Admin > Kampanyalar) */}
+            {(offerCount > 0 || f.indirim) && (
+              <>
+                {f.indirim && <input type="hidden" name="indirim" value="1" />}
+                <Link
+                  href={f.indirim ? without("indirim") : `${base}?${new URLSearchParams({ ...params, indirim: "1" }).toString()}`}
+                  aria-pressed={Boolean(f.indirim)}
+                  className={`mt-3 inline-flex select-none items-center gap-2 rounded-full border py-2 pl-3 pr-4 text-sm font-medium transition ${f.indirim ? "border-navy bg-navy text-white" : "border-navy/10 bg-white text-navy/75 hover:border-turquoise/60"}`}
+                >
+                  <Ic d={PATHS.tag} className="h-4 w-4 text-red-500" />
+                  {ru ? "Только со скидкой" : en ? "Only yachts on offer" : "Sadece indirimli yatlar"}
+                  <span className="rounded-full bg-red-500 px-2 py-0.5 text-[0.7rem] font-bold text-white">{offerCount}</span>
+                </Link>
+              </>
+            )}
 
             {/* Liman, misafir, kabin ve gönder */}
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
@@ -234,7 +254,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
           </form>
         </div>
 
-        <div className={`${wrap} pb-20 pt-8`}>
+        <div className={`${wrap} pb-14 pt-8`}>
           {sample && <p className="mb-3 text-sm text-navy/50">{L.sampleHome}</p>}
           {hasDates && <p className="mb-4 rounded-xl bg-mist px-4 py-3 text-sm text-navy/70">{L.datesNote}</p>}
 
@@ -270,7 +290,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
             </div>
           )}
 
-          <div className="mt-14 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
+          <div className="mt-10 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
             <div>
               <p className="font-display text-2xl font-semibold">{ru ? "Не нашли подходящую яхту?" : en ? "Can't find the right yacht?" : "Aradığınız yatı bulamadınız mı?"}</p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">{ru ? "Напишите даты и количество гостей — мы подберём варианты, которых ещё нет на сайте." : en ? "Tell us your dates and group size — we'll find options that aren't on the site yet." : "Tarihlerinizi ve kişi sayınızı yazın; sitede henüz yer almayan seçenekleri de sizin için bulalım."}</p>

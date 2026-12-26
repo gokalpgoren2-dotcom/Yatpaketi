@@ -84,14 +84,14 @@ export async function ServicesView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Hizmetler */}
-        <section id="hizmetler" className="scroll-mt-24 py-16 lg:py-24">
+        <section id="hizmetler" className="scroll-mt-24 py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{S.listEyebrow}</p>
               <h2 className={`${h2} mt-3`}>{lt1}{lt2.length > 0 && <> <span className="text-turquoise-dark">{lt2.join(" ")}</span></>}</h2>
               <p className="mt-5 text-lg text-navy/70">{S.listLead}</p>
             </div>
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {first && (
                 <article className="relative isolate overflow-hidden rounded-[2rem] p-7 text-white md:col-span-2 lg:p-10" style={{ background: "linear-gradient(150deg, #06264b 0%, #0b4a6e 65%, #0d6a86 100%)" }}>
                   <svg className="absolute -bottom-10 -right-6 -z-10 h-64 w-64 text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>
@@ -129,7 +129,7 @@ export async function ServicesView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Neden birlikte */}
-        <section className="pb-16 lg:pb-24">
+        <section className="pb-10 lg:pb-14">
           <div className={wrap}>
             <div className="grid gap-10 rounded-[2.5rem] bg-mist p-7 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:p-14">
               <div>
@@ -153,7 +153,7 @@ export async function ServicesView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Plan: hizmet seçici */}
-        <section id="plan" className="scroll-mt-24 pb-20 lg:pb-28">
+        <section id="plan" className="scroll-mt-24 pb-14 lg:pb-16">
           <div className={wrap}>
             <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-12 text-white lg:px-14 lg:py-16" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
               <div className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-turquoise/20 blur-3xl" aria-hidden />

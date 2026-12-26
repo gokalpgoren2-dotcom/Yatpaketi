@@ -80,7 +80,7 @@ export async function GuideArticle({ p, more, back, lang }: { p: Post; more: Pos
         </section>
 
         {/* Metin + yan sütun */}
-        <section className="pb-16 pt-6 lg:pb-24 lg:pt-10">
+        <section className="pb-10 pt-6 lg:pb-14 lg:pt-10">
           <div className={`${wrap} grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16`}>
             <article id="yazi" className="mx-auto w-full max-w-[42rem] lg:mx-0 lg:ml-auto">
               {toc.length > 1 && (
@@ -92,11 +92,11 @@ export async function GuideArticle({ p, more, back, lang }: { p: Post; more: Pos
                 </details>
               )}
               <RichText text={p.content} article />
-              <div className="mt-12 border-t border-navy/10 pt-6">
+              <div className="mt-8 border-t border-navy/10 pt-6">
                 <Share title={p.title} label={L.share} copyLabel={L.copy} copiedLabel={L.copied} />
               </div>
               {!isPage && (
-                <div className="relative isolate mt-12 overflow-hidden rounded-[2rem] p-7 text-white lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
+                <div className="relative isolate mt-8 overflow-hidden rounded-[2rem] p-7 text-white lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
                   <svg className="absolute -bottom-8 -right-8 -z-10 h-48 w-48 text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-turquoise">{L.ctaEyebrow}</p>
                   <h2 className="mt-3 text-lg font-medium lg:text-xl">{L.ctaTitle}</h2>
@@ -123,7 +123,7 @@ export async function GuideArticle({ p, more, back, lang }: { p: Post; more: Pos
         </section>
 
         {more.length > 0 && (
-          <section className="bg-mist py-16 lg:py-20">
+          <section className="bg-mist py-10 lg:py-12">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <h2 className="text-2xl font-semibold text-navy lg:text-3xl">{L.more}</h2>

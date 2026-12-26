@@ -42,7 +42,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
   return (
     <div lang={lang}>
       <Header lang={lang} />
-      <main className="mx-auto max-w-7xl px-5 pb-20 pt-24 lg:px-8 lg:pt-32">
+      <main className="mx-auto max-w-7xl px-5 pb-14 pt-24 lg:px-8 lg:pt-32">
         <nav className="mb-4 text-sm text-navy/60" aria-label={L.breadcrumb}>
           <Link href={href(lang, "/tekneler")} className="hover:text-turquoise">{L.navBoats}</Link> / {b.name}
         </nav>
@@ -283,7 +283,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
         <ReviewSection id="yorumlar" reviews={reviews} lang={lang} />
 
         {similar.length > 0 && (
-          <section className="mt-16">
+          <section className="mt-12">
             <h2 className="font-display text-2xl text-navy">{L.similar}</h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {similar.map((s) => <BoatCard key={s.slug} b={s} lang={lang} />)}

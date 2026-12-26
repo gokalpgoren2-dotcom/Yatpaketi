@@ -12,7 +12,7 @@ export async function InstagramStoriesBar({ lang }: { lang: "tr" | "en" | "ru" }
   const items = live ? stories : posts.slice(0, 8);
   const profile = `https://www.instagram.com/${user}/`;
   return (
-    <section aria-label="Instagram" className="pb-10 pt-2 lg:pb-14">
+    <section aria-label="Instagram" className="py-6 lg:py-8">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mb-4 flex items-end justify-between gap-4 lg:mb-5">
           <div className="min-w-0">

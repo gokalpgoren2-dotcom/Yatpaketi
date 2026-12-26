@@ -18,7 +18,7 @@ export async function ReviewPageView({ lang, token }: { lang: Lang; token: strin
   return (
     <>
       <Header lang={lang} />
-      <main className="mx-auto max-w-2xl px-5 pb-20 pt-28 lg:pt-36">
+      <main className="mx-auto max-w-2xl px-5 pb-14 pt-28 lg:pt-36">
         <p className="text-right text-sm"><Link href={other} className="text-turquoise-dark underline">{L.lang}</Link></p>
         {info && state === "ok" ? (
           <>

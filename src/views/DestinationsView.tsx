@@ -13,7 +13,7 @@ export async function DestinationsView({ lang }: { lang: Lang }) {
   return (
     <div lang={lang}>
       <Header lang={lang} />
-      <main className="mx-auto max-w-7xl px-5 pb-20 pt-24 lg:px-8 lg:pt-32">
+      <main className="mx-auto max-w-7xl px-5 pb-14 pt-24 lg:px-8 lg:pt-32">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-turquoise">{L.destEyebrow}</p>
         <h1 className="font-display text-3xl font-medium text-navy lg:text-5xl">{L.routePick}</h1>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

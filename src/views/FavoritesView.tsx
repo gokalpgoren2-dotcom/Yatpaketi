@@ -21,7 +21,7 @@ export async function FavoritesView({ lang }: { lang: Lang }) {
             <p className="max-w-md border-white/25 text-white/80 lg:border-l lg:pl-6 lg:text-lg">{ru ? "Сравните понравившиеся яхты и спросите нас обо всех одним сообщением." : en ? "Compare your picks side by side, then ask us about all of them in one message." : "Beğendiklerinizi yan yana karşılaştırın, hepsini tek mesajla bize sorun."}</p>
           </div>
         </section>
-        <section className="py-12 pb-24 lg:py-16">
+        <section className="py-8 pb-24 lg:py-10">
           <div className={wrap}><FavoritesClient boats={boats} whatsapp={c.whatsapp} email={c.email} lang={lang} curated={curated} /></div>
         </section>
       </main>

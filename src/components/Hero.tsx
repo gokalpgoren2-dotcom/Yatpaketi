@@ -10,10 +10,21 @@ import { href, t, type Lang } from "@/lib/i18n";
 const wave = (y: number) => `M0 ${y} q180 -60 360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 V400 H0 z`;
 const delay = (s: number) => ({ animationDelay: `${s}s` });
 
-export function Hero({ home, destinations, categories = [], lang = "tr" }: { home: HomeContent; destinations: Destination[]; categories?: Category[]; lang?: Lang }) {
+// Güven satırı ikonları (ince çizgi)
+const TRUST_IC: Record<string, string> = {
+  heritage: "M12 4v15M8 8h8M5 13a7 7 0 0 0 14 0M5 13H3M21 13h-2M12 4a1.6 1.6 0 1 0 0-.01",
+  fleet: "M12 3v12M12 5l6 8h-6M12 7l-5 6h5M3 17c3 3 15 3 18 0",
+  check: "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4ZM9 12l2 2 4-4",
+  chat: "M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z",
+};
+export type TrustItem = { icon: keyof typeof TRUST_IC; text: string };
+
+export function Hero({ home, destinations, categories = [], lang = "tr", whatsapp = "", trust = [] }: { home: HomeContent; destinations: Destination[]; categories?: Category[]; lang?: Lang; whatsapp?: string; trust?: TrustItem[] }) {
   const L = t(lang);
+  const ru = lang === "ru", en = lang !== "tr";
+  const wa = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(ru ? "Здравствуйте, я хочу арендовать яхту. Даты и количество человек: " : en ? "Hello, I'd like to charter a yacht. Dates and group size: " : "Merhaba, yat kiralamak istiyorum. Tarih ve kişi sayısı: ")}` : "";
   return (
-    <section className={`relative isolate flex items-center justify-center overflow-hidden bg-navy pt-20 text-center ${home.heroImage ? "min-h-[34rem] lg:min-h-[40rem]" : "min-h-[34rem] lg:min-h-[42rem]"}`}>
+    <section className={`relative isolate flex flex-col overflow-hidden bg-navy pt-16 text-center lg:pt-20 ${home.heroImage ? "min-h-[34rem] lg:min-h-[40rem]" : "min-h-[34rem] lg:min-h-[42rem]"}`}>
       {home.heroImage ? (
         <>
           <div className="absolute inset-0 -z-20"><Photo src={home.heroImage} alt="" priority sizes="100vw" className="object-cover" /></div>
@@ -23,11 +34,13 @@ export function Hero({ home, destinations, categories = [], lang = "tr" }: { hom
         <>
           {/* Fotoğraf yüklenene kadar kıyı haritası. Panel > Site İçeriği'nden fotoğraf eklenir. */}
           <div className="absolute inset-0 -z-20" style={{ background: "linear-gradient(180deg, #0a5a9c 0%, #1189c4 55%, #22b0cc 100%)" }} />
-          <HeroMap destinations={destinations} lang={lang} />
+          {/* Telefonda harita güven satırının üstünde biter */}
+          <div className={`absolute inset-x-0 top-0 -z-10 lg:bottom-0 ${trust.length ? "bottom-11" : "bottom-0"}`}><HeroMap destinations={destinations} lang={lang} /></div>
         </>
       )}
 
-      <div className={`pointer-events-none mx-auto w-full px-5 pt-14 lg:pt-16 ${home.heroImage ? "max-w-4xl pb-14 lg:pb-20" : "max-w-4xl pb-72 lg:max-w-7xl lg:px-10 lg:pb-16"}`}>
+      <div className="flex flex-1 items-center">
+      <div className={`pointer-events-none mx-auto w-full px-5 pt-10 lg:pt-12 ${home.heroImage ? "max-w-4xl pb-10 lg:pb-14" : "max-w-4xl pb-[17rem] lg:max-w-7xl lg:px-10 lg:pb-12"}`}>
        <div className={home.heroImage ? "" : "lg:max-w-[34rem] lg:text-left"}>
         <h1 className="fade-up font-[family-name:var(--font-urbanist),var(--font-inter),sans-serif] text-[2.4rem] font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(6,38,75,0.45)] sm:text-5xl lg:text-[3.3rem]" style={delay(0)}>
           {home.title}
@@ -35,10 +48,17 @@ export function Hero({ home, destinations, categories = [], lang = "tr" }: { hom
         <p className={`fade-up mt-5 max-w-xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(6,38,75,0.5)] lg:text-lg ${home.heroImage ? "mx-auto" : "mx-auto lg:mx-0"}`} style={delay(0.12)}>
           {home.subtitle}
         </p>
-        <div className="fade-up pointer-events-auto mt-9" style={delay(0.25)}>
+        <div className="fade-up pointer-events-auto mt-7" style={delay(0.25)}>
           <SearchBar destinations={destinations} categories={categories} lang={lang} />
         </div>
-        <p className="fade-up pointer-events-auto mt-6 text-sm text-white/90" style={delay(0.35)}>
+        <div className={`fade-up pointer-events-auto mt-4 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-x-5 ${home.heroImage ? "sm:justify-center" : "sm:justify-center lg:justify-start"}`} style={delay(0.35)}>
+        {wa && (
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2.5 rounded-full bg-white/10 py-2 pl-2 pr-5 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20 sm:w-auto">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white" aria-hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z" /></svg></span>
+            {ru ? "Спросить в WhatsApp" : en ? "Ask on WhatsApp" : "WhatsApp'tan sorun"}
+          </a>
+        )}
+        <p className="text-sm text-white/90">
           <span className="font-semibold">{L.popular}</span>{" "}
           {destinations.slice(0, 5).map((d, i) => (
             <span key={d.slug}>
@@ -47,8 +67,22 @@ export function Hero({ home, destinations, categories = [], lang = "tr" }: { hom
             </span>
           ))}
         </p>
+        </div>
        </div>
       </div>
+      </div>
+      {trust.length > 0 && (
+        <div className="relative w-full border-t border-white/10 bg-navy/45 backdrop-blur-sm">
+          <ul className={`no-scrollbar mx-auto flex h-11 w-full max-w-7xl items-center gap-7 overflow-x-auto whitespace-nowrap px-5 text-[13px] text-white/85 lg:gap-10 lg:px-10 ${home.heroImage ? "lg:justify-center" : ""}`}>
+            {trust.map((it) => (
+              <li key={it.text} className="flex shrink-0 items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-turquoise" aria-hidden><path d={TRUST_IC[it.icon]} /></svg>
+                {it.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

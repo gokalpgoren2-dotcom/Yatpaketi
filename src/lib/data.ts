@@ -102,7 +102,7 @@ export function priceLabel(b: Boat, lang: "tr" | "en" | "ru" = "tr"): string | n
 export type Filters = {
   destinasyon?: string; tip?: string; misafir?: number; kabin?: number; uzunluk?: number; yil?: number;
   min?: number; max?: number; kiralama?: "gunluk" | "haftalik"; kaptan?: "kaptanli" | "kaptansiz";
-  murettebat?: "var" | "yok"; sirala?: string;
+  murettebat?: "var" | "yok"; sirala?: string; indirim?: boolean;
 };
 
 // Fiyat karşılaştırması: seçilen kiralama türüne göre; seçilmediyse haftalık fiyat (yoksa günlük x 7).
@@ -124,6 +124,7 @@ export function filterBoats(all: Boat[], f: Filters): Boat[] {
     if (f.kaptan === "kaptansiz" && b.captained) return false;
     if (f.murettebat === "var" && b.crew === 0) return false;
     if (f.murettebat === "yok" && b.crew > 0) return false;
+    if (f.indirim && !b.offer) return false; // yalnızca geçerli kampanyası olan yatlar
     if (f.min !== undefined || f.max !== undefined) {
       const p = comparablePrice(b);
       if (p === null) return false;

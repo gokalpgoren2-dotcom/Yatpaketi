@@ -26,7 +26,7 @@ import { pick } from "@/lib/ru";
 
 function Heading({ eyebrow, title, id, action, dark = false }: { eyebrow: string; title: string; id?: string; action?: { href: string; label: string }; dark?: boolean }) {
   return (
-    <div id={id} className="mb-6 flex scroll-mt-24 flex-wrap items-end justify-between gap-4 lg:mb-8">
+    <div id={id} className="mb-5 flex scroll-mt-24 flex-wrap items-end justify-between gap-4 lg:mb-6">
       <div className="max-w-2xl">
         <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${dark ? "text-turquoise" : "text-turquoise-dark"}`}>{eyebrow}</p>
         <h2 className={`font-display mt-2 text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
@@ -74,11 +74,11 @@ export function Categories({ items, lang = "tr" }: { items: Category[]; lang?: L
 export function FeaturedBoats({ items, sample, cats = [], lang = "tr" }: { items: Boat[]; sample: boolean; cats?: Category[]; lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="py-10 lg:py-16">
+    <section className="pb-6 pt-8 lg:pb-8 lg:pt-12">
       <div className={wrap}>
         <Heading id="tekneler" eyebrow={L.featuredEyebrow} title={L.featuredTitle} action={{ href: href(lang, "/tekneler"), label: L.allBoatsBtn }} />
         {cats.length > 0 && (
-          <div className="no-scrollbar -mx-5 -mt-2 mb-8 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:-mt-4 lg:flex-wrap lg:px-0">
+          <div className="no-scrollbar -mx-5 -mt-1 mb-6 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:-mt-2 lg:flex-wrap lg:px-0">
             {cats.map((c) => (
               <Link key={c.slug} href={href(lang, `/tekne-tipleri/${c.slug}`)} className="group flex shrink-0 items-center gap-2.5 rounded-full bg-mist py-1.5 pl-1.5 pr-4 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-turquoise-dark transition group-hover:bg-turquoise group-hover:text-white"><BoatIcon name={c.slug} /></span>
@@ -110,7 +110,7 @@ export function CampaignBoats({ items, lang = "tr" }: { items: Boat[]; lang?: La
   if (items.length === 0) return null;
   const ru = lang === "ru", en = lang !== "tr";
   return (
-    <section className="pb-10 lg:pb-16">
+    <section className="py-6 lg:py-8">
       <div className={wrap}>
         <Heading id="kampanyalar" eyebrow={ru ? "Акции" : en ? "Special offers" : "Kampanya"} title={ru ? "Яхты со скидкой" : en ? "Yachts on offer" : "Kampanyalı yatlar"} />
         <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
@@ -130,7 +130,7 @@ export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);
   const steps = L.steps;
   return (
-    <section className="py-10 lg:py-14">
+    <section className="py-6 lg:py-8">
       <div className={wrap}>
         <div className="relative isolate overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 lg:px-14 lg:py-14" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-70" aria-hidden>
@@ -159,7 +159,7 @@ export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
 export function Destinations({ items, lang = "tr" }: { items: Destination[]; lang?: Lang }) {
   const L = t(lang);
   return (
-    <section className="bg-mist py-10 lg:py-16">
+    <section className="bg-mist py-8 lg:py-12">
       <div className={wrap}>
         <Heading id="limanlar" eyebrow={L.destEyebrow} title={L.destTitle} action={{ href: href(lang, "/limanlar"), label: L.seeAll }} />
         <Scroller center className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
@@ -252,7 +252,7 @@ export function WhyUs({ lang = "tr" }: { lang?: Lang }) {
   const L = t(lang);
   const items = L.why;
   return (
-    <section className="py-10 lg:py-16" id="hakkimizda">
+    <section className="py-6 lg:py-8" id="hakkimizda">
       <div className={wrap}>
         <Heading eyebrow={L.whyEyebrow} title={L.whyTitle} action={{ href: href(lang, "/hakkimizda"), label: lang === "ru" ? "О нас" : lang !== "tr" ? "About us" : "Hakkımızda" }} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -278,7 +278,7 @@ export function Blog({ items, lang = "tr" }: { items: Post[]; lang?: Lang }) {
   const [first, ...rest] = items;
   const list = rest.slice(0, 4);
   return (
-    <section className="py-10 lg:py-16" id="blog">
+    <section className="py-8 lg:py-10" id="blog">
       <div className={wrap}>
         <Heading eyebrow={L.blogEyebrow} title={L.blogTitle} action={{ href: "/rehber", label: L.allPosts }} />
         <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
@@ -327,7 +327,7 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
   const others = cards.filter((c) => c.slug !== feature.slug).slice(0, 6);
   const U = ROUTE_UI[lang];
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-14 text-white lg:pb-20 lg:pt-20" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
+    <section className="relative isolate overflow-hidden pb-14 pt-12 text-white lg:pb-16 lg:pt-14" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
       <svg className="absolute left-0 top-0 -z-10 h-10 w-full rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden><path d="M0 60 q360 -50 720 0 t720 0 V100 H0z" fill="#f7f9fa" /></svg>
       <div className="absolute inset-x-0 bottom-0 -z-10 h-28 overflow-hidden" aria-hidden>
         <svg className="wave-a absolute bottom-0 left-0 h-28 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={SEC_WAVE(150)} fill="rgba(255,255,255,0.06)" /></svg>
@@ -366,7 +366,7 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
         </div>
 
         {others.length > 0 && (
-          <div className="mt-20">
+          <div className="mt-14">
             <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
               {others.map((r) => <div key={r.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]"><RouteCard r={r} lang={lang} /></div>)}
             </Scroller>
@@ -405,7 +405,7 @@ export async function FinalCta({ lang = "tr" }: { lang?: Lang }) {
   const stats = ((pick(about, lang).stats ?? []) as string[][]).slice(0, 2);
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(ru ? "Здравствуйте, я хочу арендовать яхту. Даты и количество человек: " : en ? "Hello, I'd like to charter a boat. Dates and group size: " : "Merhaba, yat kiralamak istiyorum. Tarih ve kişi sayısı: ")}` : href(lang, "/iletisim");
   return (
-    <section className="pb-14 pt-4 lg:pb-16">
+    <section className="pb-10 pt-4 lg:pb-12">
       <div className={wrap}>
         <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-10 text-white lg:px-16 lg:py-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
           <div className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-turquoise/25 blur-3xl" aria-hidden />

@@ -73,7 +73,7 @@ export async function CultureView({ lang }: { lang: Lang }) {
         <SectionNav items={C.chips} />
 
         {/* Giriş */}
-        <section id="giris" className="scroll-mt-32 py-16 lg:py-24">
+        <section id="giris" className="scroll-mt-32 py-10 lg:py-14">
           <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20`}>
             <div>
               <h2 className={h2}>{C.heroTitle}</h2>
@@ -86,7 +86,7 @@ export async function CultureView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Mavi yolculuk: dergi düzeni */}
-        <section id="mavi-yolculuk" className="scroll-mt-32 bg-mist py-16 lg:py-24">
+        <section id="mavi-yolculuk" className="scroll-mt-32 bg-mist py-10 lg:py-14">
           <div className={wrap}>
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
@@ -110,14 +110,14 @@ export async function CultureView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Yatta yaşam */}
-        <section id="teknede-yasam" className="scroll-mt-32 py-16 lg:py-24">
+        <section id="teknede-yasam" className="scroll-mt-32 py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{C.lifeEyebrow}</p>
               <h2 className={`${h2} mt-3`}>{C.lifeTitle}</h2>
               <p className="mt-5 text-lg text-navy/70">{C.lifeLead}</p>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {C.life.map(([t, d], i) => (
                 <article key={t} className="group relative overflow-hidden rounded-[1.75rem] bg-white p-7 ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy/10 hover:ring-turquoise/40">
                   <span className="absolute -right-3 -top-6 font-display text-[7rem] font-semibold leading-none text-navy/[0.04] transition group-hover:text-turquoise/10" aria-hidden>{i + 1}</span>
@@ -141,7 +141,7 @@ export async function CultureView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Denize saygı */}
-        <section id="denize-saygi" className="scroll-mt-32 py-12 lg:py-16">
+        <section id="denize-saygi" className="scroll-mt-32 py-8 lg:py-10">
           <div className={wrap}>
             <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-12 text-white lg:px-14 lg:py-20" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
               <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-60" aria-hidden>
@@ -170,21 +170,21 @@ export async function CultureView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Sözlük: etkileşimli yat */}
-        <section id="denizcilik-sozlugu" className="scroll-mt-32 py-16 lg:py-24">
+        <section id="denizcilik-sozlugu" className="scroll-mt-32 py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{C.gloEyebrow}</p>
               <h2 className={`${h2} mt-3`}>{C.gloTitle}</h2>
               <p className="mt-5 text-lg text-navy/70">{C.gloLead}</p>
             </div>
-            <div className="mt-12">
+            <div className="mt-8">
               <YachtGlossary items={C.glo} hint={ru ? "Нос яхты вверху · нажмите на слово" : en ? "Bow facing up · tap a word" : "Yatın başı yukarıda · bir kelimeye dokunun"} />
             </div>
           </div>
         </section>
 
         {/* Rehberler */}
-        <section id="rehberler" className="scroll-mt-32 bg-mist py-16 lg:py-24">
+        <section id="rehberler" className="scroll-mt-32 bg-mist py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{C.guEyebrow}</p>

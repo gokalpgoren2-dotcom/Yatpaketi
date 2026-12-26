@@ -68,14 +68,14 @@ export async function CompareView({ lang, a: sa, b: sb }: { lang: Lang; a?: stri
           </div>
         </section>
 
-        <section className="pb-16 lg:pb-24">
+        <section className="pb-10 lg:pb-14">
           <div className={wrap}>
             <div className="relative z-10 -mt-28 rounded-3xl bg-white p-4 shadow-2xl shadow-navy/15 ring-1 ring-navy/5 sm:p-6 lg:-mt-32 lg:p-8">
               <CompareSelect boats={options} a={A?.slug ?? ""} b={B?.slug ?? ""} lang={lang} />
             </div>
 
             {!result && (
-              <div className="mt-12">
+              <div className="mt-8">
                 {featured.length > 0 && (
                   <>
                     <p className={`mb-4 ${eyebrow}`}>{ru ? "Популярные сравнения" : en ? "Popular comparisons" : "Sık karşılaştırılanlar"}</p>
@@ -109,7 +109,7 @@ export async function CompareView({ lang, a: sa, b: sb }: { lang: Lang; a?: stri
             )}
 
             {result && both && (
-              <div id="sonuc" className="mt-12 scroll-mt-28 space-y-10">
+              <div id="sonuc" className="mt-8 scroll-mt-28 space-y-10">
                 <div className="overflow-hidden rounded-3xl bg-white shadow-xl shadow-navy/5 ring-1 ring-navy/10">
                   <div className="relative grid grid-cols-2 gap-3 p-3 sm:gap-6 sm:p-6">
                     <BoatHead b={A} lang={lang} tag="A" />

@@ -54,7 +54,7 @@ export async function ContactView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="py-14 lg:py-20">
+        <section className="py-10 lg:py-12">
           <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16`}>
             <div>
               <p className={`mb-3 ${eyebrow}`}>{L.ways}</p>
@@ -106,7 +106,7 @@ export async function ContactView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="pb-14 lg:pb-20">
+        <section className="pb-10 lg:pb-12">
           <div className={wrap}>
             <div className="flex flex-col gap-4 rounded-3xl bg-navy p-7 text-white lg:flex-row lg:items-center lg:justify-between lg:p-9">
               <div>

@@ -57,7 +57,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{A.sub}</p>
             {stats.length > 0 && (
-              <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 lg:grid-cols-4">
+              <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 lg:grid-cols-4">
                 {stats.map(([v, l]) => (
                   <div key={l} className="bg-[#06264b]/60 p-5 backdrop-blur lg:p-7">
                     <dt className="sr-only">{l}</dt>
@@ -73,7 +73,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Hikâye */}
-        <section className="py-16 lg:py-28">
+        <section className="py-10 lg:py-16">
           <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20`}>
             <div className="lg:sticky lg:top-28 lg:h-fit">
               <p className={eyebrow}>{A.storyEyebrow}</p>
@@ -94,14 +94,14 @@ export async function AboutView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Uzmanlıklar */}
-        <section className="bg-mist py-16 lg:py-24">
+        <section className="bg-mist py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{A.expEyebrow}</p>
               <h2 className={`${h2} mt-3`}>{A.expTitle}</h2>
               <p className="mt-5 text-lg text-navy/70">{A.expLead}</p>
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
               {A.exp.map(([title, ...paras], i) => (
                 <article key={title} className={`relative overflow-hidden rounded-[2rem] p-7 lg:p-10 ${i === 0 ? "bg-navy text-white" : "bg-white text-navy ring-1 ring-navy/10"}`}>
                   <svg className={`absolute -bottom-10 -right-10 h-56 w-56 ${i === 0 ? "text-white/[0.05]" : "text-navy/[0.04]"}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden><path d={EXP_IC[i % 2]} /></svg>
@@ -125,7 +125,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Çalışma anlayışı */}
-        <section className="py-16 lg:py-24">
+        <section className="py-10 lg:py-14">
           <div className={wrap}>
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
               <div>
@@ -143,7 +143,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
                 )}
               </div>
             </div>
-            <ol className="relative mt-14 grid gap-8 lg:grid-cols-3 lg:gap-6">
+            <ol className="relative mt-10 grid gap-8 lg:grid-cols-3 lg:gap-6">
               <span className="absolute left-0 right-0 top-[2.1rem] hidden h-0.5 bg-[repeating-linear-gradient(90deg,rgba(27,180,196,0.5)_0_10px,transparent_10px_20px)] lg:block" aria-hidden />
               {A.steps.map(([title, text], i) => (
                 <li key={title} className="relative">
@@ -160,7 +160,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Sorumluluk */}
-        <section className="pb-16 lg:pb-24">
+        <section className="pb-10 lg:pb-14">
           <div className={wrap}>
             <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-12 text-white lg:px-14 lg:py-20" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
               <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-60" aria-hidden>
@@ -171,7 +171,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
                 <h2 className="font-display mt-3 text-3xl font-semibold leading-tight lg:text-5xl">{A.respTitle}</h2>
                 <p className="mt-5 text-white/75">{A.respLead}</p>
               </div>
-              <div className="mt-12 grid gap-4 lg:grid-cols-3">
+              <div className="mt-8 grid gap-4 lg:grid-cols-3">
                 {A.resp.map(([title, text], i) => (
                   <div key={title} className="rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.1] lg:p-7">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-turquoise text-navy"><Ic d={RESP_IC[i % RESP_IC.length]} /></span>
@@ -185,7 +185,7 @@ export async function AboutView({ lang }: { lang: Lang }) {
         </section>
 
         {/* Alt çağrı + kıyı şeridi */}
-        <section className="pb-20 lg:pb-28">
+        <section className="pb-14 lg:pb-16">
           <div className="mx-auto max-w-4xl px-5 text-center">
             <p className={eyebrow}>{A.ctaEyebrow}</p>
             <h2 className={`${h2} mt-3`}>{A.ctaTitle}</h2>

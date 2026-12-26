@@ -161,14 +161,14 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
         <SectionNav items={nav} />
 
         {/* Giriş metni */}
-        <section className="py-14 lg:py-20">
+        <section className="py-10 lg:py-12">
           <div className={`${wrap} grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-20`}>
             <p className={eyebrow}>{p.title}</p>
             <p className="text-xl leading-relaxed text-navy/80 lg:text-2xl lg:leading-relaxed">{R.introText}</p>
           </div>
 
           {/* Manzaralar: solda büyük, sağda üst üste iki fotoğraf */}
-          <div className={`${wrap} mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-[1.45fr_1fr] lg:grid-rows-2 lg:gap-4`}>
+          <div className={`${wrap} mt-8 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-[1.45fr_1fr] lg:grid-rows-2 lg:gap-4`}>
             {[0, 1, 2].map((k) => (
               <figure key={k} className={`group relative overflow-hidden rounded-[1.75rem] bg-mist shadow-lg shadow-navy/5 ${k === 0 ? "aspect-[4/3] sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:aspect-auto lg:min-h-[30rem]" : "aspect-[16/10] lg:aspect-auto"}`}>
                 {views[k] ? (
@@ -183,14 +183,14 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
         </section>
 
         {/* Duraklar */}
-        <section id="duraklar" className="scroll-mt-32 bg-mist py-16 lg:py-24">
+        <section id="duraklar" className="scroll-mt-32 bg-mist py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{R.stopsEyebrow}</p>
               <h2 className={h2}>{R.stopsTitle}</h2>
               <p className="mt-4 text-lg text-navy/65">{R.stopsLead}</p>
             </div>
-            <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
               {R.stops.map(([name, tag, text], i) => (
                 <li key={name} className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy/10 hover:ring-turquoise/40 lg:p-7">
                   <span className="absolute -right-2 -top-5 font-display text-[6.5rem] font-semibold leading-none text-navy/[0.04] transition group-hover:text-turquoise/15" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
@@ -205,14 +205,14 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
         </section>
 
         {/* Keşif */}
-        <section id="kesif" className="scroll-mt-32 py-16 lg:py-24">
+        <section id="kesif" className="scroll-mt-32 py-10 lg:py-14">
           <div className={wrap}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{R.exploreEyebrow}</p>
               <h2 className={h2}>{R.exploreTitle}</h2>
               <p className="mt-4 text-lg text-navy/65">{R.exploreLead}</p>
             </div>
-            <div className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6">
+            <div className="mt-8 grid gap-5 md:grid-cols-3 lg:gap-6">
               {R.explore.map(([name, tag, text], i) => (
                 <article key={name} className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[2rem] text-white shadow-xl shadow-navy/10">
                   {explorePhotos[i] ? <Photo src={explorePhotos[i]} alt={name} sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" /> : <Sea label={name} />}
@@ -241,7 +241,7 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
 
         {/* Yatlar */}
         {fit.length > 0 && (
-          <section id="yatlar" className="scroll-mt-32 bg-mist py-16 lg:py-20">
+          <section id="yatlar" className="scroll-mt-32 bg-mist py-10 lg:py-12">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -261,7 +261,7 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
 
         {/* Rotalar */}
         {routeCards.length > 0 && (
-          <section id="rotalar" className="scroll-mt-32 py-16 lg:py-20">
+          <section id="rotalar" className="scroll-mt-32 py-10 lg:py-12">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -281,7 +281,7 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
 
         {/* Galeri */}
         {gallery.length > 0 && (
-          <section id="galeri" className="scroll-mt-32 pb-16 lg:pb-20">
+          <section id="galeri" className="scroll-mt-32 pb-10 lg:pb-12">
             <div className={wrap}>
               <p className={eyebrow}>{U.gallery}</p>
               <div className="mt-6 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] lg:grid-cols-4 lg:gap-4">
@@ -296,7 +296,7 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
         )}
 
         {/* Çağrı */}
-        <section className="pb-16 lg:pb-20">
+        <section className="pb-10 lg:pb-12">
           <div className={wrap}>
             <div className="relative isolate overflow-hidden rounded-[2rem] p-8 text-white lg:p-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
               <svg className="absolute -right-10 -top-10 -z-10 h-72 w-72 text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>
@@ -317,7 +317,7 @@ export async function RegionPage({ p, R, photos, map, back, lang }: { p: Post; R
 
         {/* Diğer bölgeler */}
         {others.length > 0 && (
-          <section className="pb-20">
+          <section className="pb-14">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <h2 className="font-display text-3xl font-semibold text-navy lg:text-4xl">{T.moreDest}</h2>
@@ -361,7 +361,7 @@ export function RegionsIndex({ posts, eyebrow: eb, title, intro, empty, lang }: 
             )}
           </div>
         </section>
-        <section className="pb-20 pt-6 lg:pt-10">
+        <section className="pb-14 pt-6 lg:pt-10">
           <div className={wrap}>
             {posts.length === 0 ? (
               <p className="rounded-3xl bg-mist p-8 text-center text-navy/70">{empty}</p>

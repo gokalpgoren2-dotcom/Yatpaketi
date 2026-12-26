@@ -54,7 +54,7 @@ export async function FaqView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="pb-20">
+        <section className="pb-14">
           <div className={wrap}>
             <FaqList lang={lang} faq={faq}>
               <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">

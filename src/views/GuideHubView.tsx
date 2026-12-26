@@ -64,7 +64,7 @@ export async function GuideHubView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <div id="yazilar" className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-20 pt-14 lg:px-8 lg:pt-20">
+        <div id="yazilar" className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-14 pt-10 lg:px-8 lg:pt-12">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-turquoise-dark">{ru ? "Что почитать" : en ? "Reading suggestions" : "Okuma önerileri"}</p>
           <h2 className="font-display text-3xl font-medium text-navy lg:text-4xl">{T.articlesTitle}</h2>
           <p className="mt-3 max-w-2xl text-navy/70">{T.articlesIntro}</p>
@@ -85,7 +85,7 @@ export async function GuideHubView({ lang }: { lang: Lang }) {
 
           {articles.length > 0 && (
             <>
-              <h2 className="font-display mt-16 text-2xl font-medium text-navy lg:text-3xl">{ru ? "Другие статьи" : en ? "More to read" : "Daha fazla yazı"}</h2>
+              <h2 className="font-display mt-10 text-2xl font-medium text-navy lg:text-3xl">{ru ? "Другие статьи" : en ? "More to read" : "Daha fazla yazı"}</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {articles.map((p, i) => (
                   <Link key={p.slug} href={postHref(p, lang)} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-navy/15">
@@ -107,7 +107,7 @@ export async function GuideHubView({ lang }: { lang: Lang }) {
           )}
 
           {sections.length > 0 && (
-            <div className="mt-16 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               {sections.map((s) => (
                 <Link key={s.to} href={href(lang, s.to)} className="inline-flex items-center gap-2.5 rounded-full bg-mist px-5 py-3 text-sm font-semibold text-navy ring-1 ring-navy/10 transition hover:bg-turquoise/15">
                   <span className="flex h-6 w-6 items-center justify-center text-turquoise-dark"><BoatIcon name={s.icon} /></span>{s.title}

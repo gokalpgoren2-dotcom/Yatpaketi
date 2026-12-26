@@ -24,7 +24,7 @@ export async function DestinationView({ lang, slug }: { lang: Lang; slug: string
   return (
     <div lang={lang}>
       <Header lang={lang} />
-      <main className="pb-20 pt-16 lg:pt-20">
+      <main className="pb-14 pt-16 lg:pt-20">
         <section className="relative">
           <PortArt slug={d.slug} className="block h-72 w-full lg:h-[26rem]" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent" />

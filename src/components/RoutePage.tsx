@@ -81,7 +81,7 @@ export async function RoutePage({ p, all, back, lang }: { p: Post; all: Post[]; 
         </section>
 
         {/* Program */}
-        <section id="program" className="scroll-mt-24 py-12 lg:py-20">
+        <section id="program" className="scroll-mt-24 py-8 lg:py-12">
           <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16`}>
             <div>
               <p className={eyebrow}>{U.programEyebrow}</p>
@@ -113,7 +113,7 @@ export async function RoutePage({ p, all, back, lang }: { p: Post; all: Post[]; 
 
         {/* Uygun yatlar */}
         {fit.length > 0 && (
-          <section className="bg-mist py-14 lg:py-20">
+          <section className="bg-mist py-10 lg:py-12">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -133,7 +133,7 @@ export async function RoutePage({ p, all, back, lang }: { p: Post; all: Post[]; 
 
         {/* Diğer rotalar */}
         {more.length > 0 && (
-          <section className="py-14 lg:py-20">
+          <section className="py-10 lg:py-12">
             <div className={wrap}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <h2 className="font-display text-3xl font-semibold text-navy lg:text-4xl">{U.more}</h2>
@@ -194,7 +194,7 @@ export function RoutesIndex({ posts, eyebrow: eb, title, intro, empty, lang }: {
             )}
           </div>
         </section>
-        <section className="pb-20 pt-6 lg:pt-10">
+        <section className="pb-14 pt-6 lg:pt-10">
           <div className={wrap}>
             {cards.length === 0 ? <p className="rounded-3xl bg-mist p-8 text-center text-navy/70">{empty}</p> : <RouteList routes={cards} lang={lang} />}
           </div>
