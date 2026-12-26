@@ -28,7 +28,7 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
   const acRaw = b.equipment.find((e) => /^klima|air.?cond/i.test(parseEquipment(e).name));
   const acDetail = acRaw ? parseEquipment(acRaw).detail.toLocaleLowerCase("tr") : "";
   const acHours = acDetail.match(/(\d{1,2})\s*saat/)?.[1];
-  const ac = !acRaw ? "–" : /24\s*saat|7\s*\/\s*24|tam gün/.test(acDetail) ? "7/24" : acHours ? (en ? `${acHours} h/day` : `${acHours} sa/gün`) : (ru ? "Есть" : en ? "Yes" : "Var");
+  const ac = !acRaw ? "–" : /24\s*saat|7\s*\/\s*24|tam gün/.test(acDetail) ? "7/24" : acHours ? (ru ? `${acHours} ч/день` : en ? `${acHours} h/day` : `${acHours} sa/gün`) : (ru ? "Есть" : en ? "Yes" : "Var");
   const specs: [React.ReactNode, string, string][] = [
     [<IconLength key="l" />, ru ? "Длина" : en ? "Length" : "Boy", b.length > 0 ? `${b.length} m` : "–"],
     [<IconCabins key="c" />, ru ? "Каюты" : en ? "Cabins" : "Kabin", b.cabins > 0 ? String(b.cabins) : "–"],

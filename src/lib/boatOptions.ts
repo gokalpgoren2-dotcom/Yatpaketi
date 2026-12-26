@@ -121,6 +121,7 @@ const PHRASES: [string, string, string][] = [
   ["(ekstra ücretli)", "(extra charge)", "(за доп. плату)"], ["ekstra ücretli", "extra charge", "за доп. плату"], ["Ekstra ücretli", "Extra charge", "За доп. плату"],
   ["Türkiye sularında sınırsız", "Unlimited in Turkish waters", "Безлимитный в турецких водах"],
   ["Sınırsız", "Unlimited", "Безлимитный"], ["Beach club", "Beach club", "Бич-клуб"],
+  ["Ses sistemi", "Sound system", "Аудиосистема"], ["ses sistemi", "sound system", "аудиосистема"],
   ["isteğe bağlı, ek ücretli", "optional, extra charge", "по желанию, за доп. плату"], ["ek ücretli", "extra charge", "за доп. плату"],
   ["Tüm yatta", "Throughout the yacht", "На всей яхте"], ["(gece boyu)", "(all night)", "(всю ночь)"],
   ["oyun kartları", "playing cards", "игральные карты"], ["tavla", "backgammon", "нарды"], ["okey", "okey (tile game)", "окей (настольная игра)"],
