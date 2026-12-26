@@ -16,9 +16,11 @@ export function CountUp({ value, className = "" }: { value: string; className?: 
     const obs = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       obs.disconnect();
-      const t0 = performance.now();
+      // Başlangıç ilk karede alınır; kare zamanı öncesine düşüp eksi sayı göstermesin diye oran 0–1 arasında tutulur.
+      let t0 = 0;
       const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1600);
+        if (!t0) t0 = t;
+        const k = Math.max(0, Math.min(1, (t - t0) / 1600));
         setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
         if (k < 1) raf = requestAnimationFrame(tick);
       };

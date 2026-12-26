@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { langFromPath, t } from "@/lib/i18n";
+import { cleanPath, langFromPath, t } from "@/lib/i18n";
 import { SOCIAL_ICONS, SOCIAL_NAMES } from "./SocialLinks";
 
 type Props = { whatsapp: string; phone: string; phoneLabel: string; email: string; socials?: [string, string][] };
@@ -13,7 +13,7 @@ const ic = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: 
 export function ContactBubble({ whatsapp, phone, phoneLabel, email, socials = [] }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const path = usePathname();
+  const path = cleanPath(usePathname());
   const L = t(langFromPath(path));
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import { publicImageUrl, supabaseConfigured } from "./supabase/config";
 import type { Lang } from "./i18n";
 import RU_POSTS from "./ru-posts.json";
 import { ruText } from "./ru";
+import { yatla } from "./yat";
 
 const RP = RU_POSTS as Record<string, { title: string; excerpt: string; content: string }>;
 const ruLinks = (s: string) => s.replace(/\]\(\/en(\/|\))/g, "](/ru$1");
@@ -45,16 +46,18 @@ function map(r: Record<string, any>, lang: Lang): Post {
       seoTitle: R ? R.title : ruText(r.seo_title_en ?? ""), seoDescription: R ? R.excerpt : ruText(r.seo_description_en ?? ""),
     };
   }
+  // Türkçe metinlerde "tekne" yerine "yat" gösterilir
+  const tr = (v: unknown) => (en ? String(v ?? "") : yatla(String(v ?? "")));
   return {
     slug: r.slug,
     kind: r.kind,
-    title: (en ? r.title_en : r.title_tr) ?? "",
-    excerpt: (en ? r.excerpt_en : r.excerpt_tr) ?? "",
-    content: (en ? r.content_en : r.content_tr) ?? "",
+    title: tr(en ? r.title_en : r.title_tr),
+    excerpt: tr(en ? r.excerpt_en : r.excerpt_tr),
+    content: tr(en ? r.content_en : r.content_tr),
     cover: publicImageUrl(r.cover_path),
     publishedAt: r.published_at ?? null,
-    seoTitle: (en ? r.seo_title_en : r.seo_title) ?? "",
-    seoDescription: (en ? r.seo_description_en : r.seo_description) ?? "",
+    seoTitle: tr(en ? r.seo_title_en : r.seo_title),
+    seoDescription: tr(en ? r.seo_description_en : r.seo_description),
   };
 }
 

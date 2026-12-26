@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { href, langFromPath, t } from "@/lib/i18n";
+import { cleanPath, href, langFromPath, t } from "@/lib/i18n";
 import { useFavHint, useFavorites } from "@/lib/favorites";
 
 const items = [
@@ -15,7 +15,7 @@ const items = [
 
 // Telefonda altta sabit menü.
 export function MobileBar() {
-  const path = usePathname();
+  const path = cleanPath(usePathname());
   const lang = langFromPath(path);
   const L = t(lang);
   const favs = useFavorites().length;

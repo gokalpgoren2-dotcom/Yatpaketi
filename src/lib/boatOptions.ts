@@ -31,7 +31,7 @@ const SEP = " — ";
 const norm = (s: string) => s.trim().toLocaleLowerCase("tr");
 
 export function parseToy(raw: string): { name: string; qty: number | null } {
-  const m = raw.match(/^(.*?)\s*(?:[×x]\s*(\d+)|\((\d+)\s*adet\))\s*$/i);
+  const m = raw.match(/^(.*?)\s*(?:[×x]\s*(\d+)|\((\d+)(?:\s*adet)?\))\s*$/i);
   const base = (m ? m[1] : raw).trim();
   const qty = m ? Number(m[2] ?? m[3]) : null;
   const canon = WATER_TOYS.find((t) => norm(t) === norm(base)) ?? TOY_ALIASES[norm(base)] ?? base;
@@ -56,10 +56,17 @@ const TOY_EN: Record<string, string> = {
   "Şişme kaydırak": "Inflatable slide", "Rüzgar sörfü": "Windsurf", "Şnorkel ekipmanı": "Snorkelling gear",
   "Balık tutma ekipmanı": "Fishing gear", "Dalış ekipmanı": "Diving equipment", "Yüzme platformu": "Swim platform",
   "Deniz scooter'ı": "Sea scooter", "Yüzme makarnaları": "Pool noodles",
+  "Banana": "Banana boat", "Hamburger": "Hamburger ride", "Aquabanas şişme platform": "Aquabanas inflatable platform", "Pedal board": "Pedal board",
 };
 const EQ_EN: Record<string, string> = {
   "Klima": "Air conditioning", "Wi-Fi": "Wi-Fi", "Jakuzi": "Jacuzzi", "Flybridge": "Flybridge", "Tender": "Tender", "Sauna": "Sauna",
   "Jeneratör": "Generator", "Su yapıcı": "Watermaker", "Buz makinesi": "Ice maker", "Eğlence sistemi": "Entertainment system", "Fitness": "Fitness", "Minibar": "Minibar", "Masaj odası": "Massage room", "Yüzme platformu": "Swim platform",
+  "Güverte duşu": "Deck shower", "Şezlong": "Sun loungers", "Saç kurutma makinesi": "Hair dryer", "Barbekü": "Barbecue",
+  "Kabinlerde TV": "TV in the cabins", "Uydu TV": "Satellite TV", "Su arıtma cihazı": "Water purifier", "Bar servisi": "Bar service",
+  "Bluetooth hoparlör": "Bluetooth speaker", "İngilizce konuşan mürettebat": "English-speaking crew", "Müzik sistemi ve CD çalar": "Music system and CD player",
+  "Bluetooth güverte hoparlörleri": "Bluetooth deck speakers", "Çamaşır makinesi": "Washing machine", "Tavla, satranç, oyun kartları": "Backgammon, chess, playing cards",
+  "Mini bar": "Minibar", "Kahve makineleri": "Coffee machines", "Çalışma odasına dönüşebilen kabin": "Cabin that converts into a study", "Motor": "Engine",
+  "Güneş güvertesinde bar": "Bar on the sun deck", "Yerleşik DJ": "Resident DJ", "Master kabinde giyinme odası ve küvet": "Dressing room and bathtub in the master cabin",
 };
 
 const TOY_RU: Record<string, string> = {
@@ -68,11 +75,18 @@ const TOY_RU: Record<string, string> = {
   "Şişme kaydırak": "Надувная горка", "Rüzgar sörfü": "Виндсёрфинг", "Şnorkel ekipmanı": "Снаряжение для снорклинга",
   "Balık tutma ekipmanı": "Рыболовное снаряжение", "Dalış ekipmanı": "Снаряжение для дайвинга", "Yüzme platformu": "Платформа для купания",
   "Deniz scooter'ı": "Подводный скутер", "E-foil": "E-foil", "Flyfish": "Flyfish", "Ringo ride": "Ринго", "Yüzme makarnaları": "Нудлы для плавания",
+  "Banana": "Банан", "Hamburger": "Надувной «гамбургер»", "Aquabanas şişme platform": "Надувная платформа Aquabanas", "Pedal board": "Педальная доска",
 };
 const EQ_RU: Record<string, string> = {
   "Klima": "Кондиционер", "Wi-Fi": "Wi-Fi", "Jakuzi": "Джакузи", "Flybridge": "Флайбридж", "Tender": "Тендер", "Sauna": "Сауна",
   "Jeneratör": "Генератор", "Su yapıcı": "Опреснитель", "Buz makinesi": "Льдогенератор", "Eğlence sistemi": "Развлекательная система", "Fitness": "Фитнес",
   "Minibar": "Мини-бар", "Masaj odası": "Массажная комната", "Yüzme platformu": "Платформа для купания",
+  "Güverte duşu": "Палубный душ", "Şezlong": "Шезлонги", "Saç kurutma makinesi": "Фен", "Barbekü": "Барбекю",
+  "Kabinlerde TV": "ТВ в каютах", "Uydu TV": "Спутниковое ТВ", "Su arıtma cihazı": "Система очистки воды", "Bar servisi": "Барное обслуживание",
+  "Bluetooth hoparlör": "Bluetooth-колонка", "İngilizce konuşan mürettebat": "Англоговорящий экипаж", "Müzik sistemi ve CD çalar": "Музыкальная система и CD-плеер",
+  "Bluetooth güverte hoparlörleri": "Палубные Bluetooth-колонки", "Çamaşır makinesi": "Стиральная машина", "Tavla, satranç, oyun kartları": "Нарды, шахматы, игральные карты",
+  "Mini bar": "Мини-бар", "Kahve makineleri": "Кофемашины", "Çalışma odasına dönüşebilen kabin": "Каюта, которую можно превратить в кабинет", "Motor": "Двигатель",
+  "Güneş güvertesinde bar": "Бар на солнечной палубе", "Yerleşik DJ": "Штатный диджей", "Master kabinde giyinme odası ve küvet": "Гардеробная и ванна в мастер-каюте",
 };
 // Ayrıntı metinleri (ör. "Saatte 200 litre", "Tüm kabinlerde") için uzun ifadeden kısaya doğru çeviri.
 const PHRASES: [string, string, string][] = [
@@ -107,11 +121,15 @@ const PHRASES: [string, string, string][] = [
   ["(ekstra ücretli)", "(extra charge)", "(за доп. плату)"], ["ekstra ücretli", "extra charge", "за доп. плату"], ["Ekstra ücretli", "Extra charge", "За доп. плату"],
   ["Türkiye sularında sınırsız", "Unlimited in Turkish waters", "Безлимитный в турецких водах"],
   ["Sınırsız", "Unlimited", "Безлимитный"], ["Beach club", "Beach club", "Бич-клуб"],
+  ["isteğe bağlı, ek ücretli", "optional, extra charge", "по желанию, за доп. плату"], ["ek ücretli", "extra charge", "за доп. плату"],
+  ["Tüm yatta", "Throughout the yacht", "На всей яхте"], ["(gece boyu)", "(all night)", "(всю ночь)"],
+  ["oyun kartları", "playing cards", "игральные карты"], ["tavla", "backgammon", "нарды"], ["okey", "okey (tile game)", "окей (настольная игра)"],
   [" ve ", " and ", " и "],
 ];
 function trDetail(detail: string, lang: "en" | "ru"): string {
   let d = detail;
   for (const [tr, en, ru] of PHRASES) d = d.split(tr).join(lang === "ru" ? ru : en);
+  d = d.replace(/Günde (\d+) saat/g, lang === "ru" ? "$1 часов в день" : "$1 hours a day").replace(/^(\d+) adet$/, lang === "ru" ? "$1 шт." : "$1 units");
   d = d.replace(/Saatte (\d+) litre/gi, lang === "ru" ? "$1 л/ч" : "$1 l/h").replace(/(\d+) kişilik/g, lang === "ru" ? "на $1 чел." : "for $1 people");
   if (lang === "ru") d = d.replace(/(\d)\s*HP\b/g, "$1 л. с.");
   return d;
@@ -120,8 +138,12 @@ function trDetail(detail: string, lang: "en" | "ru"): string {
 export function localizeToy(raw: string, lang: "tr" | "en" | "ru"): string {
   if (lang === "tr") return raw;
   const i = raw.indexOf(SEP);
-  const detail = i >= 0 ? raw.slice(i + SEP.length).trim() : "";
-  const { name, qty } = parseToy(i >= 0 ? raw.slice(0, i) : raw);
+  let detail = i >= 0 ? raw.slice(i + SEP.length).trim() : "";
+  let base = i >= 0 ? raw.slice(0, i) : raw;
+  // Addan sonra parantez içinde not varsa (ör. "Jet ski (ek ücretli)") ayrıntı gibi çevrilir; "(2)" ya da "(2 adet)" adettir.
+  const note = base.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (note && !/^\d+(\s*adet)?$/i.test(note[2].trim())) { base = note[1]; detail = detail ? `${note[2].trim()}, ${detail}` : note[2].trim(); }
+  const { name, qty } = parseToy(base);
   const label = formatToy((lang === "ru" ? TOY_RU[name] : TOY_EN[name]) ?? name, qty);
   return detail ? `${label}${SEP}${trDetail(detail, lang)}` : label;
 }

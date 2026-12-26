@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { href as hrefFor, switchPath, t, type Lang } from "@/lib/i18n";
+import { cleanPath, href as hrefFor, switchPath, t, type Lang } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { BoatIcon } from "./BoatIcon";
 import { SOCIAL_ICONS, SOCIAL_NAMES } from "./SocialLinks";
@@ -16,7 +16,7 @@ export function HeaderClient({ links, lang = "tr", socials = [] }: { links: NavL
   const track = lang === "ru" ? "Мой тур" : lang !== "tr" ? "My Tour" : "Turum";
   const favCount = useFavorites().length;
   const [hint, hideHint] = useFavHint();
-  const path = usePathname() || "/";
+  const path = cleanPath(usePathname());
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [sub, setSub] = useState<string | null>(null); // açık alt menü

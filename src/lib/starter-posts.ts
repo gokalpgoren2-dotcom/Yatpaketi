@@ -158,7 +158,7 @@ Kurallar yata göre değişebilir. Aşağıdakiler genel, yaygın uygulamalardı
     excerpt: "yatpaketi kimdir, nasıl çalışır.",
     content: `${note}
 
-yatpaketi, Türkiye'de yat ve yat kiralama için hazırlanmış bir platformdur.
+yatpaketi, Türkiye'de yat kiralama için hazırlanmış bir platformdur.
 
 ## Biz kimiz?
 [Firmanızın kısa hikâyesini yazın: kaç yıldır bu işte olduğunuz, hangi bölgelerde çalıştığınız, neyi önemsediğiniz.]

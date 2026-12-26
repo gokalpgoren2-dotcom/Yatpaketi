@@ -3,7 +3,7 @@ import { CompareView } from "@/views/CompareView";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Сравнение яхт | Yatpaketi",
+  title: "Сравнение яхт",
   description: "Сравните две яхты по размеру, возрасту, каютам, водным развлечениям и цене.",
   alternates: { canonical: "/ru/tekne-karsilastir", languages: { tr: "/tekne-karsilastir", en: "/en/tekne-karsilastir", ru: "/ru/tekne-karsilastir" } },
 };

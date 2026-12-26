@@ -83,7 +83,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
               const acRaw = b.equipment.find((e) => /^klima|air.?cond/i.test(parseEquipment(e).name));
               const acD = acRaw ? parseEquipment(acRaw).detail.toLocaleLowerCase("tr") : "";
               const acH = acD.match(/(\d{1,2})\s*saat/)?.[1];
-              const ac = !acRaw ? (ru ? "Нет" : en ? "No" : "Yok") : /24\s*saat|7\s*\/\s*24|tam gün/.test(acD) ? "7/24" : acH ? (en ? `${acH} h/day` : `${acH} sa/gün`) : (ru ? "Есть" : en ? "Yes" : "Var");
+              const ac = !acRaw ? (ru ? "Нет" : en ? "No" : "Yok") : /24\s*saat|7\s*\/\s*24|tam gün/.test(acD) ? "7/24" : acH ? (ru ? `${acH} ч/день` : en ? `${acH} h/day` : `${acH} sa/gün`) : (ru ? "Есть" : en ? "Yes" : "Var");
               const items: [string, string][] = [
                 [ru ? "Длина" : en ? "Length" : "Boy", b.length > 0 ? `${b.length} m` : "–"],
                 [ru ? "Каюты" : en ? "Cabins" : "Kabin", b.cabins > 0 ? String(b.cabins) : "–"],

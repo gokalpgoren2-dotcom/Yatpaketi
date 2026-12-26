@@ -3,7 +3,7 @@ import { FavoritesView } from "@/views/FavoritesView";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
-  title: "Saved Yachts | Yatpaketi",
+  title: "Saved Yachts",
   robots: { index: false, follow: true },
   alternates: { canonical: "/en/favorilerim", languages: { tr: "/favorilerim", en: "/en/favorilerim", ru: "/ru/favorilerim" } },
 };

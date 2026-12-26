@@ -3,7 +3,7 @@ import { CompareView } from "@/views/CompareView";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Yat Karşılaştırma | Yatpaketi",
+  title: "Yat Karşılaştırma",
   description: "İki yatı boy, yaş, kabin, su sporları ve fiyat açısından yan yana karşılaştırın.",
   alternates: { canonical: "/tekne-karsilastir", languages: { tr: "/tekne-karsilastir", en: "/en/tekne-karsilastir", ru: "/ru/tekne-karsilastir" } },
 };

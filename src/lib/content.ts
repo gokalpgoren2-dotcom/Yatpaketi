@@ -8,6 +8,7 @@ import { getOffers } from "./campaigns";
 import { getRatings } from "./reviews";
 import { t, type Lang } from "./i18n";
 import RU_BOATS from "./ru-boats.json";
+import { yatla } from "./yat";
 
 // ---- Rusça (site /ru): veritabanındaki Türkçe/İngilizce adların karşılıkları ----
 const CAT_RU: Record<string, string> = {
@@ -156,7 +157,7 @@ function mapBoat(r: Row, lang: Lang = "tr"): Boat {
     currency: r.currency ?? "EUR",
     equipment: r.equipment ?? [],
     waterSports: r.water_sports ?? [],
-    description: (lang === "ru" ? (RU_BOATS as Record<string, string>)[r.slug] : null) || (lang !== "tr" ? r.description_en : null) || r.description_tr || "",
+    description: (lang === "ru" ? (RU_BOATS as Record<string, string>)[r.slug] : null) || (lang !== "tr" ? r.description_en : null) || yatla(r.description_tr || ""),
     hue: hueFor(r.slug),
     addedAt: r.created_at ?? "",
     image: imgs[0] ?? null,

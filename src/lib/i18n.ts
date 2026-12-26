@@ -10,6 +10,12 @@ export function href(lang: Lang, path: string): string {
   return `${p}${path}`;
 }
 
+// Ana sayfa önbellekten yeniden üretilirken adres "/index" gelebiliyor: "/" olarak düzeltilir.
+export function cleanPath(path: string | null | undefined): string {
+  const p = (path || "/").replace(/\/index$/, "");
+  return p || "/";
+}
+
 export function langFromPath(path: string): Lang {
   for (const l of ["en", "ru"] as const) if (path === `/${l}` || path.startsWith(`/${l}/`) || path.startsWith(`/${l}#`)) return l;
   return "tr";
@@ -74,7 +80,7 @@ const tr = {
     ["Yakın destek", "Telefon ve WhatsApp ile hızlı iletişim."],
   ] as string[][],
   blogEyebrow: "Yatpaketi Rehberi", blogTitle: "Okuyun, planlayın", allPosts: "Tüm yazılar",
-  footTag: "Türkiye’de yat ve yat kiralama platformu.", customerLogin: "Müşteri Girişi", rights: "Tüm hakları saklıdır.",
+  footTag: "Türkiye’de yat kiralama platformu.", customerLogin: "Turum", rights: "Tüm hakları saklıdır.",
   // yat kartı
   captained: "Mürettebatlı", askPrice: "Fiyat sorunuz", guestsN: (n: number) => `${n} misafir`, cabinsN: (n: number) => `${n} kabin`,
   perWeek: "/ hafta’dan", perDay: "/ gün’den",
@@ -166,7 +172,7 @@ const en: typeof tr = {
     ["Close support", "Quick contact by phone and WhatsApp."],
   ],
   blogEyebrow: "Yatpaketi Guide", blogTitle: "Read, then plan", allPosts: "All articles",
-  footTag: "Yacht and boat charter platform in Türkiye.", customerLogin: "Customer Login", rights: "All rights reserved.",
+  footTag: "Yacht charter platform in Türkiye.", customerLogin: "My Tour", rights: "All rights reserved.",
   captained: "Crewed", askPrice: "Ask for price", guestsN: (n) => `${n} guests`, cabinsN: (n) => `${n} cabins`,
   perWeek: "/ week from", perDay: "/ day from",
   listEyebrow: "Boats for Charter", listTitle: "Find the Right Boat for You",
@@ -252,7 +258,7 @@ const ru: typeof tr = {
     ["Поддержка рядом", "Быстрая связь по телефону и в WhatsApp."],
   ],
   blogEyebrow: "Гид Yatpaketi", blogTitle: "Читайте и планируйте", allPosts: "Все статьи",
-  footTag: "Платформа аренды яхт в Турции.", customerLogin: "Вход для клиентов", rights: "Все права защищены.",
+  footTag: "Платформа аренды яхт в Турции.", customerLogin: "Мой тур", rights: "Все права защищены.",
   captained: "С экипажем", askPrice: "Цена по запросу", guestsN: (n) => `${n} гостей`, cabinsN: (n) => `${n} кают`,
   perWeek: "/ неделя от", perDay: "/ день от",
   listEyebrow: "Яхты в аренду", listTitle: "Найдите подходящую яхту",
