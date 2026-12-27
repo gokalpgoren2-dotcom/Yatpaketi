@@ -33,7 +33,8 @@ export async function DestinationView({ lang, slug }: { lang: Lang; slug: string
     const vals = list.flatMap((b) => se.months.map((m) => dailyFor(b, m)).filter((v): v is number => v != null));
     return { se, avg: vals.length ? vals.reduce((a, c) => a + c, 0) / vals.length : Infinity };
   }).filter((x) => x.avg !== Infinity).sort((a, c) => a.avg - c.avg);
-  const best = seasonAvg.length > 1 ? seasonAvg[0].se : null;
+  // Yalnızca bir sezon gerçekten daha ucuzsa gösterilir (fiyatlar her ay aynıysa gösterilmez)
+  const best = seasonAvg.length > 1 && seasonAvg[0].avg < seasonAvg[1].avg ? seasonAvg[0].se : null;
   const seasonName = (k: string) => (k === "low" ? (ru ? "Низкий сезон" : en ? "Low season" : "Düşük sezon") : k === "mid" ? (ru ? "Средний сезон" : en ? "Mid season" : "Orta sezon") : (ru ? "Высокий сезон" : en ? "High season" : "Yüksek sezon"));
   const stats: [string, string, string?][] = [
     [String(list.length), ru ? "яхт в аренду" : en ? "yachts for charter" : "kiralık yat"],
