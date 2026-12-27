@@ -3,6 +3,7 @@ import { RichText } from "./RichText";
 import { getFaqItems } from "@/lib/site-texts";
 import { ruText } from "@/lib/ru";
 import { href, type Lang } from "@/lib/i18n";
+import { yatla } from "@/lib/yat";
 
 // Yat listesi ve liman sayfalarının altında kısa S.S.S. Cevaplar S.S.S sayfasındaki (Yönetim > Sayfa Metinleri ile
 // düzenlenen) sorulardan alınır; böylece panelde yapılan değişiklik burada da görünür. Yalnızca en az kiralama süresi
@@ -23,7 +24,7 @@ export async function QuickFaq({ lang, className = "" }: { lang: Lang; className
   const items: [string, string][] = [
     MIN_Q[ru ? "ru" : en ? "en" : "tr"] as [string, string],
     ...picked.filter((f) => (seen.has(f.qTr) ? false : (seen.add(f.qTr), true))).map((f): [string, string] =>
-      ru ? [ruText(f.qEn), ruText(f.aEn).replace(/\]\(\/en\//g, "](/ru/")] : en ? [f.qEn, f.aEn] : [f.qTr, f.aTr]),
+      ru ? [ruText(f.qEn), ruText(f.aEn).replace(/\]\(\/en\//g, "](/ru/")] : en ? [f.qEn, f.aEn] : [yatla(f.qTr), yatla(f.aTr)]),
   ];
   return (
     <section className={className} aria-labelledby="hizli-sss">
