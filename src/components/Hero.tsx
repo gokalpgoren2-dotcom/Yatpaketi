@@ -34,8 +34,8 @@ export function Hero({ home, destinations, categories = [], lang = "tr", whatsap
         <>
           {/* Fotoğraf yüklenene kadar kıyı haritası. Panel > Site İçeriği'nden fotoğraf eklenir. */}
           <div className="absolute inset-0 -z-20" style={{ background: "linear-gradient(180deg, #0a5a9c 0%, #1189c4 55%, #22b0cc 100%)" }} />
-          {/* Telefonda harita güven satırının üstünde biter */}
-          <div className={`absolute inset-x-0 top-0 -z-10 lg:bottom-0 ${trust.length ? "bottom-11" : "bottom-0"}`}><HeroMap destinations={destinations} lang={lang} /></div>
+          {/* Telefonda harita silik bir zemin, arama kutusunun arkasında kalır; güven satırının üstünde biter */}
+          <div className={`pointer-events-none absolute inset-x-0 top-0 -z-10 opacity-30 sm:pointer-events-auto sm:opacity-100 lg:bottom-0 ${trust.length ? "bottom-11" : "bottom-0"}`}><HeroMap destinations={destinations} lang={lang} /></div>
         </>
       )}
 
