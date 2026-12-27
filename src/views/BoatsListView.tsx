@@ -9,7 +9,7 @@ import { boatHas, filterBoats, filtersFrom, FEATURE_KEYS, type Boat, type Featur
 import { FilterShell } from "@/components/filters/FilterShell";
 import { Stepper } from "@/components/filters/Stepper";
 import { PriceRange } from "@/components/filters/PriceRange";
-import { ListPromo } from "@/components/ListPromo";
+import { ListPromo, type PromoKind } from "@/components/ListPromo";
 import { QuickFaq } from "@/components/QuickFaq";
 import { getContact, getListPromos } from "@/lib/content";
 import { minDaily } from "@/lib/pricing";
@@ -104,6 +104,19 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   // Telefondaki canlı sayı için hafifletilmiş yat listesi (açıklama ve fotoğraflar olmadan)
   const lite: Boat[] = all.map((b) => ({ ...b, description: "", images: [], image: null, included: [], excluded: [] }));
   const offerCount = all.filter((b) => b.offer).length;
+  // Liste arası tanıtım kartları için veriler
+  const offerBoats = all.filter((b) => b.offer);
+  const offerMax = Math.max(0, ...offerBoats.map((b) => b.offer?.percent ?? 0));
+  const offerThumbs = offerBoats.map((b) => b.image).filter((x): x is string => Boolean(x)).slice(0, 3);
+  const tourBoats = all.filter((b) => boatHas(b, "tur360"));
+  const tourCount = tourBoats.length;
+  const tourCover = tourBoats.map((b) => b.image).find(Boolean) ?? undefined;
+  const promoKinds: PromoKind[] = [
+    "wa",
+    ...(offerCount > 0 && !f.indirim ? (["offer"] as const) : []),
+    ...(tourCount > 0 && !f.ozellik?.includes("tur360") ? (["tur360"] as const) : []),
+    "compare",
+  ];
   const portCount = new Set(all.map((b) => b.port).filter(Boolean)).size;
   const stats: [string, string][] = [
     [String(all.length), ru ? "яхт в аренду" : en ? "yachts for charter" : "kiralık yat"],
@@ -298,15 +311,20 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
           {list.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((b, i) => {
-                // Her 6 yatta bir (telefonda 6 kart, bilgisayarda 2 satır) liste genişliğinde bir kutu: sırayla
-                // "Size uygun yatı biz bulalım" (WhatsApp) ve indirimli yatlar. En çok 4 kutu.
-                const slot = (i + 1) % 6 === 0 && i < list.length - 1 ? (i + 1) / 6 : 0;
-                const kinds: ("wa" | "offer")[] = offerCount > 0 && !f.indirim ? ["wa", "offer"] : ["wa"];
-                const kind = slot && slot <= 4 ? kinds[(slot - 1) % kinds.length] : null;
+                // Her 5 yattan sonra yat kartı boyutunda bir tanıtım kartı: 5 yat + 1 kart ızgarayı her ekranda tam doldurur
+                // (bilgisayarda 3, tablette 2 sütun). Sırayla farklı kartlar gelir; verisi olmayan kart atlanır.
+                const slot = (i + 1) % 5 === 0 && i < list.length - 1 ? (i + 1) / 5 : 0;
+                const kind = slot ? promoKinds[slot - 1] : undefined;
                 return (
                   <Fragment key={b.slug}>
                     <BoatCard b={b} lang={lang} />
-                    {kind && <ListPromo kind={kind} lang={lang} whatsapp={contact.whatsapp} offerCount={offerCount} offerHref={`${base}?indirim=1`} image={promos[kind]} />}
+                    {kind && (
+                      <ListPromo
+                        kind={kind} lang={lang} whatsapp={contact.whatsapp} image={promos[kind]}
+                        offer={{ count: offerCount, maxPct: offerMax, thumbs: offerThumbs, href: `${base}?indirim=1` }}
+                        tour={{ count: tourCount, cover: tourCover, href: `${base}?ozellik=tur360` }}
+                      />
+                    )}
                   </Fragment>
                 );
               })}

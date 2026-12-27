@@ -244,18 +244,16 @@ export const getBoats = cached(getBoatsRaw, "content:getBoats");
 export const getCategories = cached(getCategoriesRaw, "content:getCategories");
 export const getContact = cached(getContactRaw, "content:getContact");
 
-// Yat listesinin arasındaki kutular için yönetim panelinden yüklenen görseller (Site İçeriği > Liste arası kutular).
-// Görsel yoksa sitenin kendi tasarımı gösterilir.
-export type PromoImage = { desktop: string | null; mobile: string | null };
-export type ListPromos = { wa: PromoImage; offer: PromoImage };
+// Yat listesinin arasındaki tanıtım kartları için yönetim panelinden yüklenen görseller (Site İçeriği > Liste arası kartlar).
+// Görsel yoksa sitenin kendi tasarımı gösterilir. site_settings "list_promos" → { tiles: { wa, offer, tur360, compare } }
+export type ListPromos = Record<"wa" | "offer" | "tur360" | "compare", string | null>;
 async function getListPromosRaw(): Promise<ListPromos> {
-  const empty: ListPromos = { wa: { desktop: null, mobile: null }, offer: { desktop: null, mobile: null } };
+  const empty: ListPromos = { wa: null, offer: null, tur360: null, compare: null };
   if (!supabaseConfigured()) return empty;
   try {
     const { data } = await db().from("site_settings").select("value").eq("key", "list_promos").maybeSingle();
-    const v = (data?.value ?? {}) as Record<string, { desktop?: string; mobile?: string } | undefined>;
-    const img = (x?: { desktop?: string; mobile?: string }): PromoImage => ({ desktop: publicImageUrl(x?.desktop) ?? null, mobile: publicImageUrl(x?.mobile) ?? null });
-    return { wa: img(v.wa), offer: img(v.offer) };
+    const t = ((data?.value ?? {}) as { tiles?: Record<string, string | undefined> }).tiles ?? {};
+    return { wa: publicImageUrl(t.wa) ?? null, offer: publicImageUrl(t.offer) ?? null, tur360: publicImageUrl(t.tur360) ?? null, compare: publicImageUrl(t.compare) ?? null };
   } catch {
     return empty;
   }

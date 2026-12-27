@@ -23,7 +23,7 @@ export default async function ContentPage() {
         />
       </div>
       <div className="mt-6">
-        <ListPromosEditor initial={{ wa: {}, offer: {}, ...((promos.data?.value ?? {}) as Record<string, Record<string, string>>) }} />
+        <ListPromosEditor initial={{ tiles: ((promos.data?.value ?? {}) as { tiles?: Record<string, string> }).tiles ?? {} }} />
       </div>
     </>
   );

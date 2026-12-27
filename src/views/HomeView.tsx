@@ -6,7 +6,6 @@ import { getPosts } from "@/lib/posts";
 import { getAbout, getFeaturedOrder } from "@/lib/site-texts";
 import { pick } from "@/lib/ru";
 import { t } from "@/lib/i18n";
-import { InstagramStoriesBar } from "@/components/InstagramStoriesBar";
 import type { Lang } from "@/lib/i18n";
 
 export async function HomeView({ lang }: { lang: Lang }) {
@@ -37,7 +36,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
         <CampaignBoats items={onOffer} lang={lang} />
         <HowItWorks lang={lang} />
         <WhyUs lang={lang} />
-        <InstagramStoriesBar lang={lang} />
+        {/* Instagram bölümü kullanıcının isteğiyle şimdilik kapalı (27 Ara 2026). Geri açmak için bu satırı geri koyun: <InstagramStoriesBar lang={lang} /> */}
         <Destinations items={dests} lang={lang} />
         <RoutesShowcase routes={routes} regions={regions} lang={lang} />
         <Blog items={posts} lang={lang} />
