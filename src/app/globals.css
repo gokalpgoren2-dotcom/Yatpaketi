@@ -14,6 +14,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Telefon: her şey biraz daha küçük ve sıkı (rem tabanlı boyutlar ve boşluklar %90).
+   Form alanları 16px kalır, yoksa iPhone dokununca sayfayı büyütür. */
+@media (max-width: 639px) {
+  html { font-size: 90%; }
+  input, select, textarea { font-size: 16px; }
+}
+
 /* Tüm başlıklar (tekne adları dahil) ana sayfa başlığındaki yazı tipiyle */
 h1, h2, h3, h4 {
   font-family: var(--font-display);

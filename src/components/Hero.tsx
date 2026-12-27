@@ -42,7 +42,7 @@ export function Hero({ home, destinations, categories = [], lang = "tr", whatsap
       <div className="flex flex-1 items-center">
       <div className={`pointer-events-none mx-auto w-full px-5 pt-10 lg:pt-12 ${home.heroImage ? "max-w-4xl pb-10 lg:pb-14" : "max-w-4xl pb-[17rem] lg:max-w-7xl lg:px-10 lg:pb-12"}`}>
        <div className={home.heroImage ? "" : "lg:max-w-[34rem] lg:text-left"}>
-        <h1 className="fade-up font-[family-name:var(--font-urbanist),var(--font-inter),sans-serif] text-[2.4rem] font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(6,38,75,0.45)] sm:text-5xl lg:text-[3.3rem]" style={delay(0)}>
+        <h1 className="fade-up font-[family-name:var(--font-urbanist),var(--font-inter),sans-serif] text-[2.05rem] font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(6,38,75,0.45)] sm:text-5xl lg:text-[3.3rem]" style={delay(0)}>
           {home.title}
         </h1>
         <p className={`fade-up mt-5 max-w-xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(6,38,75,0.5)] lg:text-lg ${home.heroImage ? "mx-auto" : "mx-auto lg:mx-0"}`} style={delay(0.12)}>

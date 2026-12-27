@@ -29,12 +29,12 @@ function Heading({ eyebrow, title, id, action, dark = false }: { eyebrow: string
     <div id={id} className="mb-5 flex scroll-mt-24 flex-wrap items-end justify-between gap-4 lg:mb-6">
       <div className="max-w-2xl">
         <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${dark ? "text-turquoise" : "text-turquoise-dark"}`}>{eyebrow}</p>
-        <h2 className={`font-display mt-2 text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
+        <h2 className={`font-display mt-1.5 text-[1.45rem] font-semibold leading-tight sm:mt-2 sm:text-3xl lg:text-4xl ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
       </div>
       {action && (
-        <Link href={action.href} className={`group flex items-center gap-3 rounded-full py-2 pl-5 pr-2 text-sm font-semibold ring-1 transition ${dark ? "text-white ring-white/25 hover:bg-white/10" : "text-navy ring-navy/15 hover:ring-turquoise"}`}>
+        <Link href={action.href} className={`group flex items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-semibold ring-1 transition sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2 sm:text-sm ${dark ? "text-white ring-white/25 hover:bg-white/10" : "text-navy ring-navy/15 hover:ring-turquoise"}`}>
           {action.label}
-          <span className={`flex h-8 w-8 items-center justify-center rounded-full transition group-hover:translate-x-0.5 ${dark ? "bg-turquoise text-navy" : "bg-navy text-white group-hover:bg-turquoise"}`} aria-hidden>→</span>
+          <span className={`flex h-7 w-7 items-center justify-center rounded-full transition group-hover:translate-x-0.5 sm:h-8 sm:w-8 ${dark ? "bg-turquoise text-navy" : "bg-navy text-white group-hover:bg-turquoise"}`} aria-hidden>→</span>
         </Link>
       )}
     </div>
@@ -91,9 +91,9 @@ export function FeaturedBoats({ items, sample, cats = [], lang = "tr" }: { items
         {items.length === 0 ? (
           <p className="rounded-3xl bg-mist p-8 text-center text-navy/70">{L.noBoatsHome}</p>
         ) : (
-          <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
+          <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-4 sm:gap-5 lg:mx-0 lg:gap-6 lg:px-0">
             {items.map((b) => (
-              <div key={b.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+              <div key={b.slug} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
                 <BoatCard b={b} lang={lang} />
               </div>
             ))}
@@ -113,9 +113,9 @@ export function CampaignBoats({ items, lang = "tr" }: { items: Boat[]; lang?: La
     <section className="py-6 lg:py-8">
       <div className={wrap}>
         <Heading id="kampanyalar" eyebrow={ru ? "Акции" : en ? "Special offers" : "Kampanya"} title={ru ? "Яхты со скидкой" : en ? "Yachts on offer" : "Kampanyalı yatlar"} />
-        <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
+        <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-4 sm:gap-5 lg:mx-0 lg:gap-6 lg:px-0">
           {items.map((b) => (
-            <div key={b.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+            <div key={b.slug} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
               <BoatCard b={b} lang={lang} />
             </div>
           ))}
@@ -132,21 +132,23 @@ export function HowItWorks({ lang = "tr" }: { lang?: Lang }) {
   return (
     <section className="py-6 lg:py-8">
       <div className={wrap}>
-        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 lg:px-14 lg:py-14" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
+        <div className="relative isolate overflow-hidden rounded-[2rem] px-5 py-7 sm:rounded-[2.5rem] sm:px-10 sm:py-10 lg:px-14 lg:py-14" style={{ background: "linear-gradient(150deg, #05204a 0%, #0a3f63 55%, #0b6a86 100%)" }}>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-70" aria-hidden>
             <svg className="wave-a absolute bottom-0 left-0 h-24 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={SEC_WAVE(160)} fill="rgba(127,220,230,0.14)" /></svg>
           </div>
           <Heading dark eyebrow={L.howEyebrow} title={L.howTitle} action={{ href: href(lang, "/kiralama-sureci"), label: lang === "ru" ? "Процесс аренды" : lang !== "tr" ? "Charter process" : "Kiralama süreci" }} />
-          <ol className="relative grid gap-5 md:grid-cols-3 lg:gap-6">
+          <ol className="relative grid gap-2.5 sm:gap-5 md:grid-cols-3 lg:gap-6">
             <span className="absolute left-8 right-8 top-[2.6rem] hidden h-0.5 bg-[repeating-linear-gradient(90deg,rgba(127,220,230,0.45)_0_10px,transparent_10px_20px)] md:block" aria-hidden />
             {steps.map(([n, title, d], i) => (
-              <li key={n} className="relative rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.1] lg:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-turquoise text-navy shadow-lg shadow-turquoise/25"><Ic d={STEP_IC[i % 3]} size={24} /></span>
-                  <span className="font-display text-5xl font-semibold text-white/10">{n}</span>
+              <li key={n} className="relative flex items-start gap-3.5 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.1] sm:block sm:rounded-3xl sm:p-6 lg:p-7">
+                <div className="flex shrink-0 items-center justify-between">
+                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-turquoise text-navy shadow-lg shadow-turquoise/25 sm:h-14 sm:w-14 sm:rounded-2xl"><Ic d={STEP_IC[i % 3]} size={20} /></span>
+                  <span className="font-display hidden text-5xl font-semibold text-white/10 sm:inline">{n}</span>
                 </div>
-                <h3 className="font-display mt-6 text-xl font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{d}</p>
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-semibold text-white sm:mt-6 sm:text-xl">{title}</h3>
+                  <p className="mt-0.5 text-[13px] leading-snug text-white/70 sm:mt-2 sm:text-sm sm:leading-relaxed">{d}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -167,14 +169,14 @@ export function Destinations({ items, lang = "tr" }: { items: Destination[]; lan
             <Link
               key={d.slug}
               href={href(lang, `/limanlar/${d.slug}`)}
-              className="group relative aspect-[4/5] w-[76%] shrink-0 snap-start overflow-hidden rounded-[1.75rem] shadow-lg shadow-navy/10 sm:w-[42%] lg:w-[23.5%]"
+              className="group relative aspect-[4/5] w-[58%] shrink-0 snap-start overflow-hidden rounded-[1.5rem] shadow-lg shadow-navy/10 sm:w-[42%] sm:rounded-[1.75rem] lg:w-[23.5%]"
             >
               <PortArt slug={d.slug} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent" />
               <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 font-display text-xs font-semibold text-navy shadow backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-turquoise">{d.slug.includes("yunan") ? (lang === "ru" ? "Греция" : lang !== "tr" ? "Greece" : "Yunanistan") : L.country}</p>
-                <h3 className="font-display mt-1 text-3xl font-semibold">{d.name}</h3>
+                <h3 className="font-display mt-1 text-2xl font-semibold sm:text-3xl">{d.name}</h3>
                 <div className="mt-1 flex items-end justify-between gap-3">
                   <p className="line-clamp-2 text-sm text-white/80">{d.blurb}</p>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur transition group-hover:bg-turquoise group-hover:text-navy group-hover:ring-turquoise" aria-hidden>→</span>
@@ -255,13 +257,13 @@ export function WhyUs({ lang = "tr" }: { lang?: Lang }) {
     <section className="py-6 lg:py-8" id="hakkimizda">
       <div className={wrap}>
         <Heading eyebrow={L.whyEyebrow} title={L.whyTitle} action={{ href: href(lang, "/hakkimizda"), label: lang === "ru" ? "О нас" : lang !== "tr" ? "About us" : "Hakkımızda" }} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-6">
           {items.map(([title, d], i) => (
-            <div key={title} className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy/10 hover:ring-turquoise/40 lg:p-7">
-              <span className="absolute -right-2 -top-5 font-display text-[6.5rem] font-semibold leading-none text-navy/[0.04] transition group-hover:text-turquoise/15" aria-hidden>{i + 1}</span>
-              <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-turquoise/15 text-turquoise-dark transition duration-300 group-hover:bg-navy group-hover:text-turquoise"><Ic d={WHY_IC[i % WHY_IC.length]} /></span>
-              <h3 className="font-display relative mt-5 text-lg font-semibold text-navy">{title}</h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-navy/65">{d}</p>
+            <div key={title} className="group relative overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy/10 hover:ring-turquoise/40 sm:rounded-[1.75rem] sm:p-6 lg:p-7">
+              <span className="absolute -right-2 -top-5 hidden font-display text-[6.5rem] sm:block font-semibold leading-none text-navy/[0.04] transition group-hover:text-turquoise/15" aria-hidden>{i + 1}</span>
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-turquoise/15 sm:h-12 sm:w-12 sm:rounded-2xl text-turquoise-dark transition duration-300 group-hover:bg-navy group-hover:text-turquoise"><Ic d={WHY_IC[i % WHY_IC.length]} /></span>
+              <h3 className="font-display relative mt-3 text-[15px] font-semibold leading-snug text-navy sm:mt-5 sm:text-lg">{title}</h3>
+              <p className="relative mt-1 text-xs leading-snug text-navy/65 sm:mt-2 sm:text-sm sm:leading-relaxed">{d}</p>
             </div>
           ))}
         </div>
@@ -282,14 +284,14 @@ export function Blog({ items, lang = "tr" }: { items: Post[]; lang?: Lang }) {
       <div className={wrap}>
         <Heading eyebrow={L.blogEyebrow} title={L.blogTitle} action={{ href: "/rehber", label: L.allPosts }} />
         <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-          <Link href={postHref(first, lang)} className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[2rem] text-white shadow-xl shadow-navy/10 lg:col-span-7 lg:min-h-[34rem]">
+          <Link href={postHref(first, lang)} className="group relative isolate flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-[1.5rem] sm:min-h-[26rem] sm:rounded-[2rem] text-white shadow-xl shadow-navy/10 lg:col-span-7 lg:min-h-[34rem]">
             <div className="absolute inset-0 -z-10"><PostThumb p={first} sizes="(min-width:1024px) 58vw, 100vw" /></div>
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
-            <div className="p-6 lg:p-10">
+            <div className="p-5 sm:p-6 lg:p-10">
               <span className="inline-block rounded-full bg-turquoise px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy">{kindLabel(first.kind, lang)}</span>
-              <h3 className="font-display mt-4 max-w-xl text-3xl font-semibold leading-tight lg:text-4xl">{first.title}</h3>
-              {first.excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-white/80">{first.excerpt}</p>}
-              <span className="mt-6 inline-flex items-center gap-3 text-sm font-semibold">
+              <h3 className="font-display mt-3 max-w-xl text-[1.4rem] font-semibold leading-tight sm:mt-4 sm:text-3xl lg:text-4xl">{first.title}</h3>
+              {first.excerpt && <p className="mt-2 line-clamp-2 max-w-xl text-sm text-white/80 sm:mt-3 sm:text-base">{first.excerpt}</p>}
+              <span className="mt-4 inline-flex sm:mt-6 items-center gap-3 text-sm font-semibold">
                 Okumaya başlayın
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy transition group-hover:translate-x-1 group-hover:bg-turquoise" aria-hidden>→</span>
               </span>
@@ -297,12 +299,12 @@ export function Blog({ items, lang = "tr" }: { items: Post[]; lang?: Lang }) {
           </Link>
           <ul className="flex flex-col gap-3 lg:col-span-5">
             {list.map((p, i) => (
-              <li key={p.slug} className="flex-1">
+              <li key={p.slug} className={`flex-1 ${i >= 2 ? "hidden lg:block" : ""}`}>
                 <Link href={postHref(p, lang)} className="group flex h-full items-center gap-4 rounded-[1.5rem] bg-white p-2.5 pr-4 ring-1 ring-navy/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-navy/10 hover:ring-turquoise/40">
-                  <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-[1.1rem] bg-mist sm:w-28"><PostThumb p={p} i={i + 1} sizes="112px" /></div>
+                  <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-[1rem] bg-mist sm:w-28"><PostThumb p={p} i={i + 1} sizes="112px" /></div>
                   <div className="min-w-0 flex-1 py-1">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-turquoise-dark">{kindLabel(p.kind, lang)}</p>
-                    <h3 className="font-display mt-1 line-clamp-2 text-lg font-semibold leading-snug text-navy">{p.title}</h3>
+                    <h3 className="font-display mt-1 line-clamp-2 text-[15px] font-semibold leading-snug text-navy sm:text-lg">{p.title}</h3>
                     {p.excerpt && <p className="mt-1 line-clamp-1 text-sm text-navy/55">{p.excerpt}</p>}
                   </div>
                   <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition group-hover:bg-turquoise group-hover:text-white sm:flex" aria-hidden>→</span>
@@ -327,7 +329,7 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
   const others = cards.filter((c) => c.slug !== feature.slug).slice(0, 6);
   const U = ROUTE_UI[lang];
   return (
-    <section className="relative isolate overflow-hidden pb-14 pt-12 text-white lg:pb-16 lg:pt-14" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
+    <section className="relative isolate overflow-hidden pb-10 pt-10 text-white lg:pb-16 lg:pt-14" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
       <svg className="absolute left-0 top-0 -z-10 h-10 w-full rotate-180" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden><path d="M0 60 q360 -50 720 0 t720 0 V100 H0z" fill="#f7f9fa" /></svg>
       <div className="absolute inset-x-0 bottom-0 -z-10 h-28 overflow-hidden" aria-hidden>
         <svg className="wave-a absolute bottom-0 left-0 h-28 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={SEC_WAVE(150)} fill="rgba(255,255,255,0.06)" /></svg>
@@ -338,12 +340,12 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{ru ? "Классические маршруты" : en ? "Classic routes" : "Klasik rotalar"}</p>
-            <h2 className="font-display mt-3 text-4xl font-semibold leading-[1.05] lg:text-6xl">{ru ? "Ваш маршрут уже проложен." : en ? "Your voyage, already charted." : "Rotanız hazır, sadece yelken açın."}</h2>
+            <h2 className="font-display mt-3 text-[1.9rem] font-semibold leading-[1.05] sm:text-4xl lg:text-6xl">{ru ? "Ваш маршрут уже проложен." : en ? "Your voyage, already charted." : "Rotanız hazır, sadece yelken açın."}</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{ru ? "Проверенные маршруты «голубого круиза», расписанные по дням: какая бухта, какой вечер, какая гавань." : en ? "Tried-and-tested blue voyage routes, planned day by day: which cove, which evening, which harbour." : "Denenmiş mavi yolculuk rotaları, gün gün planlanmış: hangi gün hangi koy, hangi akşam hangi liman."}</p>
             <ul className="mt-6 flex gap-10">
-              <li><span className="font-display block text-5xl font-semibold text-turquoise">{cards.length}</span><span className="text-sm text-white/65">{ru ? "маршрутов" : en ? "routes" : "rota"}</span></li>
-              <li><span className="font-display block text-5xl font-semibold text-turquoise">{ports}</span><span className="text-sm text-white/65">{ru ? "портов отправления" : en ? "departure ports" : "kalkış limanı"}</span></li>
-              <li><span className="font-display block text-5xl font-semibold text-turquoise">7</span><span className="text-sm text-white/65">{ru ? "дней каждый" : en ? "days each" : "günlük program"}</span></li>
+              <li><span className="font-display block text-4xl font-semibold text-turquoise sm:text-5xl">{cards.length}</span><span className="text-sm text-white/65">{ru ? "маршрутов" : en ? "routes" : "rota"}</span></li>
+              <li><span className="font-display block text-4xl font-semibold text-turquoise sm:text-5xl">{ports}</span><span className="text-sm text-white/65">{ru ? "портов отправления" : en ? "departure ports" : "kalkış limanı"}</span></li>
+              <li><span className="font-display block text-4xl font-semibold text-turquoise sm:text-5xl">7</span><span className="text-sm text-white/65">{ru ? "дней каждый" : en ? "days each" : "günlük program"}</span></li>
             </ul>
             <Link href={href(lang, "/rotalar")} className="group mt-8 inline-flex items-center gap-3 rounded-full bg-turquoise py-2 pl-6 pr-2 text-sm font-semibold text-navy shadow-lg shadow-turquoise/30 transition hover:brightness-110">
               {ru ? "Все маршруты" : en ? "Explore all routes" : "Tüm rotaları keşfedin"}
@@ -366,9 +368,9 @@ export function RoutesShowcase({ routes, regions, lang = "tr" }: { routes: Post[
         </div>
 
         {others.length > 0 && (
-          <div className="mt-14">
-            <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:gap-6 lg:px-0">
-              {others.map((r) => <div key={r.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]"><RouteCard r={r} lang={lang} /></div>)}
+          <div className="mt-10 lg:mt-14">
+            <Scroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-4 sm:gap-5 lg:mx-0 lg:gap-6 lg:px-0">
+              {others.map((r) => <div key={r.slug} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]"><RouteCard r={r} lang={lang} /></div>)}
             </Scroller>
           </div>
         )}
@@ -407,7 +409,7 @@ export async function FinalCta({ lang = "tr" }: { lang?: Lang }) {
   return (
     <section className="pb-10 pt-4 lg:pb-12">
       <div className={wrap}>
-        <div className="relative isolate overflow-hidden rounded-[2.5rem] px-7 py-10 text-white lg:px-16 lg:py-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
+        <div className="relative isolate overflow-hidden rounded-[2rem] px-5 py-8 text-white sm:rounded-[2.5rem] sm:px-7 sm:py-10 lg:px-16 lg:py-14" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 55%, #0d6a86 100%)" }}>
           <div className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-turquoise/25 blur-3xl" aria-hidden />
           <svg className="boat-bob absolute -right-6 bottom-6 -z-10 h-64 w-64 text-white/[0.07] lg:right-10 lg:h-80 lg:w-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 3v13l7-1L12 3ZM11 6v9H6l5-9ZM4 17h16l-2 3H6l-2-3Z" /></svg>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-24 overflow-hidden opacity-70" aria-hidden>
@@ -417,7 +419,7 @@ export async function FinalCta({ lang = "tr" }: { lang?: Lang }) {
           <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{ru ? "Готовы, когда готовы вы" : en ? "Ready when you are" : "Hazır olduğunuzda"}</p>
-              <h2 className="font-display mt-4 text-4xl font-semibold leading-[1.05] lg:text-7xl">{ru ? <>Первый шаг —<br /><span className="text-turquoise">просто сообщение.</span></> : en ? <>The first step is<br /><span className="text-turquoise">just a message.</span></> : <>İlk adım<br /><span className="text-turquoise">sadece bir mesaj.</span></>}</h2>
+              <h2 className="font-display mt-3 text-[2rem] font-semibold leading-[1.05] sm:mt-4 sm:text-4xl lg:text-7xl">{ru ? <>Первый шаг —<br /><span className="text-turquoise">просто сообщение.</span></> : en ? <>The first step is<br /><span className="text-turquoise">just a message.</span></> : <>İlk adım<br /><span className="text-turquoise">sadece bir mesaj.</span></>}</h2>
               <p className="mt-6 max-w-xl text-lg text-white/75">{ru ? "Напишите даты, количество гостей и регион вашей мечты. Мы подберём подходящую яхту и маршрут и будем рядом, пока вы не вернётесь на берег." : en ? "Tell us your dates, group size and the region you dream of. We'll find the right boat and route, and stay with you until you're back on shore." : "Tatil tarihinizi, kişi sayınızı ve hayalinizdeki bölgeyi yazın. Size uygun yatı ve rotayı bulalım, kıyıya dönene kadar yanınızda olalım."}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={wa} target={c.whatsapp ? "_blank" : undefined} rel="noopener noreferrer" className="flex items-center gap-2.5 rounded-full bg-turquoise px-7 py-4 text-sm font-semibold text-navy shadow-lg shadow-turquoise/30 transition hover:brightness-110">

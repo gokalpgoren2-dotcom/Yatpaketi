@@ -41,7 +41,7 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-navy/15">
     <Link href={href(lang, `/tekneler/${b.slug}`)} className="block flex-1">
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[4/3]">
         {b.image ? (
           <Photo src={b.image} alt={b.name} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 85vw" className="object-cover transition duration-500 group-hover:scale-105" />
         ) : (
@@ -55,7 +55,7 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
           {hasMaket(b.slug) && <span className="inline-flex items-center gap-1 rounded-full bg-navy/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M3 12a9 4 0 1 0 18 0 9 4 0 1 0-18 0" /><path d="M12 3v18" /></svg>360°</span>}
         </div>
       </div>
-      <article className="p-5">
+      <article className="p-4 sm:p-5">
         {/* Ad ve liman solda, fiyat tam karşısında sağda */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -84,9 +84,9 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
         </div>
         {b.rating && <RatingLine rating={b.rating} lang={lang} className="mt-1.5" />}
         {/* Altı özellik kutusu: boy, kabin, misafir, personel, yapım yılı (refit), klima */}
-        <ul className="mt-4 grid grid-cols-3 gap-1.5">
-          {specs.map(([icon, label, value]) => (
-            <li key={label} className="flex flex-col items-center rounded-xl bg-mist px-1 py-2 text-center ring-1 ring-navy/5">
+        <ul className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-4">
+          {specs.map(([icon, label, value], i) => (
+            <li key={label} className={`${i > 2 ? "hidden sm:flex" : "flex"} flex-col items-center rounded-xl bg-mist px-1 py-2 text-center ring-1 ring-navy/5`}>
               <span className="text-turquoise-dark">{icon}</span>
               <span className="mt-1 text-[13px] font-semibold leading-tight text-navy">{value}</span>
               <span className="text-[10px] uppercase tracking-wide text-navy/45">{label}</span>
@@ -96,7 +96,7 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
       </article>
     </Link>
     {/* Alt şerit: en az kiralama süresi ve doğrudan teklif isteme */}
-    <div className="flex items-center justify-between gap-3 border-t border-navy/5 px-5 py-3">
+    <div className="flex items-center justify-between gap-3 border-t border-navy/5 px-4 py-2.5 sm:px-5 sm:py-3">
       {isDayBoat(b) ? <span /> : (
         <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-navy/60">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-turquoise-dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
