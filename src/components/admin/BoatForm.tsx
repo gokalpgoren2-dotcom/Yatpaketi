@@ -92,6 +92,14 @@ export function BoatForm({ boat, categories, destinations, selected }: { boat: R
             </select>
           </Field>
         </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="min_high" title="En az gece: yüksek sezon (Temmuz–Ağustos)" hint="Boş bırakırsanız 3 gece. Örn: büyük guletlerde 7.">
+            <input id="min_high" name="min_high" type="number" inputMode="numeric" step="1" min={1} max={30} placeholder="3" defaultValue={(boat?.monthly_prices as Record<string, number> | undefined)?.minh ?? ""} className={input} />
+          </Field>
+          <Field id="min_low" title="En az gece: diğer aylar" hint="Nisan, Mayıs, Haziran, Eylül, Ekim, Kasım. Boş bırakırsanız 3 gece.">
+            <input id="min_low" name="min_low" type="number" inputMode="numeric" step="1" min={1} max={30} placeholder="3" defaultValue={(boat?.monthly_prices as Record<string, number> | undefined)?.minl ?? ""} className={input} />
+          </Field>
+        </div>
         <SeasonPrices initial={(boat?.monthly_prices as Record<string, number>) ?? (boat?.price_daily ? Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11].map((m) => [m, Number(boat.price_daily)])) : {})} />
       </section>
 

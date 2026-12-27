@@ -1,20 +1,23 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Sections";
 import { BoatCard } from "@/components/BoatCard";
 import { BoatIcon } from "@/components/BoatIcon";
 import { FancySelect } from "@/components/FancySelect";
-import { filterBoats, type Filters } from "@/lib/data";
+import { boatHas, filterBoats, filtersFrom, FEATURE_KEYS, type Boat, type FeatureKey, type Filters } from "@/lib/data";
+import { FilterShell } from "@/components/filters/FilterShell";
+import { Stepper } from "@/components/filters/Stepper";
+import { PriceRange } from "@/components/filters/PriceRange";
+import { ListPromo } from "@/components/ListPromo";
+import { QuickFaq } from "@/components/QuickFaq";
+import { getContact, getListPromos } from "@/lib/content";
+import { minDaily } from "@/lib/pricing";
 import { getBoats, getCategories, getDestinations } from "@/lib/content";
 import { href, t, type Lang } from "@/lib/i18n";
 
 export type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
-const num = (v: string | string[] | undefined) => {
-  const s = one(v);
-  const n = s ? Number(s) : NaN;
-  return Number.isFinite(n) && n >= 0 ? n : undefined;
-};
 
 const WAVE = (y: number) => `M0 ${y} q180 -60 360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 V400 H0 z`;
 const wrap = "mx-auto max-w-7xl px-5 lg:px-8";
@@ -53,32 +56,19 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   const L = t(lang);
   const en = lang !== "tr";
   const ru = lang === "ru";
-  const f: Filters = {
-    destinasyon: one(sp.destinasyon),
-    tip: one(sp.tip),
-    misafir: num(sp.misafir),
-    kabin: num(sp.kabin),
-    uzunluk: num(sp.uzunluk),
-    yil: num(sp.yil),
-    min: num(sp.min),
-    max: num(sp.max),
-    kiralama: (["gunluk", "haftalik"] as const).find((x) => x === one(sp.kiralama)),
-    kaptan: (["kaptanli", "kaptansiz"] as const).find((x) => x === one(sp.kaptan)),
-    murettebat: (["var", "yok"] as const).find((x) => x === one(sp.murettebat)),
-    sirala: one(sp.sirala),
-    indirim: one(sp.indirim) === "1" || undefined,
-  };
-  const [{ boats: all, sample }, destinations, categories] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang)]);
+  const f: Filters = filtersFrom(sp);
+  const [{ boats: all, sample }, destinations, categories, contact, promos] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang), getContact(), getListPromos()]);
   const list = filterBoats(all, f);
   const hasDates = Boolean(one(sp.giris) || one(sp.cikis));
   const base = href(lang, "/tekneler");
 
   // Seçili filtreler: her biri tek dokunuşla kaldırılabilir
-  const params: Record<string, string> = {};
-  for (const [k, v] of Object.entries(sp)) { const s = one(v); if (s) params[k] = s; }
+  const pairs: [string, string][] = [];
+  for (const [k, v] of Object.entries(sp)) for (const x of Array.isArray(v) ? v : [v]) if (x) pairs.push([k, x]);
+  // Bir filtreyi kaldıran adres. "ozellik:jakuzi" gibi yazılırsa yalnızca o seçenek kalkar.
   const without = (key: string | string[]) => {
     const keys = Array.isArray(key) ? key : [key];
-    const q = new URLSearchParams(Object.entries(params).filter(([k]) => !keys.includes(k)));
+    const q = new URLSearchParams(pairs.filter(([k, v]) => !keys.includes(k) && !keys.includes(`${k}:${v}`)));
     const s = q.toString();
     return s ? `${base}?${s}` : base;
   };
@@ -95,6 +85,24 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   if (f.yil) active.push([ru ? `Построена с ${f.yil} г.` : en ? `Built ${f.yil}+` : `${f.yil} ve sonrası`, "yil"]);
   if (f.kaptan) active.push([f.kaptan === "kaptanli" ? L.fWithCaptain : L.fNoCaptain, "kaptan"]);
   if (f.murettebat) active.push([f.murettebat === "var" ? L.fWithCrew : L.fNoCrew, "murettebat"]);
+  // Tek dokunuşluk seçenekler: yalnızca en az bir yatta karşılığı olanlar gösterilir
+  const FEAT_LABEL: Record<FeatureKey, [string, string, string]> = {
+    luks: ["Lüks", "Luxury", "Люкс"],
+    tur360: ["360° tur var", "360° tour", "Тур 360°"],
+    klima247: ["7/24 klima", "24/7 A/C", "Кондиционер 24/7"],
+    jakuzi: ["Jakuzi", "Jacuzzi", "Джакузи"],
+    jetski: ["Jet ski", "Jet ski", "Гидроцикл"],
+    wifi: ["Wi-Fi", "Wi-Fi", "Wi-Fi"],
+  };
+  const featLabel = (k: FeatureKey) => FEAT_LABEL[k][ru ? 2 : en ? 1 : 0];
+  const feats = FEATURE_KEYS.map((k) => [k, all.filter((b) => boatHas(b, k)).length] as const).filter(([k, n]) => n > 0 || f.ozellik?.includes(k));
+  for (const k of f.ozellik ?? []) active.push([featLabel(k), `ozellik:${k}`]);
+  // Fiyat çubuğunun uçları: yatların en düşük günlük fiyatları
+  const prices = all.map((b) => minDaily(b)).filter((v): v is number => v != null);
+  const pLo = prices.length ? Math.floor(Math.min(...prices) / 50) * 50 : 0;
+  const pHi = prices.length ? Math.ceil(Math.max(...prices) / 50) * 50 : 0;
+  // Telefondaki canlı sayı için hafifletilmiş yat listesi (açıklama ve fotoğraflar olmadan)
+  const lite: Boat[] = all.map((b) => ({ ...b, description: "", images: [], image: null, included: [], excluded: [] }));
   const offerCount = all.filter((b) => b.offer).length;
   const portCount = new Set(all.map((b) => b.port).filter(Boolean)).size;
   const stats: [string, string][] = [
@@ -102,14 +110,14 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
     [String(categories.length), ru ? "типов яхт" : en ? "yacht types" : "yat tipi"],
     ...(portCount ? [[String(portCount), ru ? "портов отправления" : en ? "departure ports" : "kalkış limanı"] as [string, string]] : []),
   ];
-  const moreCount = [f.kabin, f.min ?? f.max, f.uzunluk, f.yil, f.kaptan, f.murettebat].filter((x) => x !== undefined).length;
+  const moreCount = [f.uzunluk, f.yil, f.kaptan, f.murettebat].filter((x) => x !== undefined).length;
 
   return (
     <div lang={lang}>
       <Header lang={lang} />
       <main>
         {/* Başlık: diğer sayfalarla aynı lacivert dalgalı alan */}
-        <section className="relative isolate overflow-hidden pb-36 pt-28 text-white lg:pb-44 lg:pt-36" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
+        <section className="relative isolate overflow-hidden pb-20 pt-28 text-white lg:pb-44 lg:pt-36" style={{ background: "linear-gradient(160deg, #05204a 0%, #06264b 45%, #0b4a6e 80%, #0d6a86 100%)" }}>
           <div className="absolute inset-x-0 bottom-0 -z-10 h-28 overflow-hidden" aria-hidden>
             <svg className="wave-a absolute bottom-0 left-0 h-28 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={WAVE(150)} fill="rgba(255,255,255,0.08)" /></svg>
             <svg className="wave-b absolute bottom-0 left-0 h-20 w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none"><path d={WAVE(220)} fill="rgba(255,255,255,0.12)" /></svg>
@@ -137,8 +145,18 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
           </div>
         </section>
 
-        <div className={`${wrap} relative z-10 -mt-28 lg:-mt-32`}>
-          <form id="boat-filter" method="get" action={base} className="rounded-3xl bg-white p-5 shadow-2xl shadow-navy/15 ring-1 ring-navy/5 lg:p-7">
+        <div className={`${wrap} relative z-10 -mt-10 lg:-mt-32`}>
+          <FilterShell
+            boats={lite} initialCount={list.length} activeCount={active.length} clearHref={base}
+            labels={{
+              open: ru ? "Фильтры" : en ? "Filters" : "Filtreler",
+              title: ru ? "Фильтры" : en ? "Filters" : "Filtreler",
+              close: ru ? "Закрыть" : en ? "Close" : "Kapat",
+              clear: ru ? "Сбросить" : en ? "Clear" : "Temizle",
+              show: ru ? "Показать яхты: {n}" : en ? "Show {n} yachts" : "{n} yatı göster",
+            }}
+          >
+          <form id="boat-filter" method="get" action={base} className="bg-white p-5 lg:rounded-3xl lg:p-7 lg:shadow-2xl lg:shadow-navy/15 lg:ring-1 lg:ring-navy/5">
             {/* Ana sayfadaki aramadan gelen tarihler kaybolmasın */}
             {one(sp.giris) && <input type="hidden" name="giris" value={one(sp.giris)} />}
             {one(sp.cikis) && <input type="hidden" name="cikis" value={one(sp.cikis)} />}
@@ -157,20 +175,29 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
               ))}
             </div>
 
-            {/* İndirimli yatlar: geçerli kampanyası olanlar (Admin > Kampanyalar) */}
-            {(offerCount > 0 || f.indirim) && (
-              <>
-                {f.indirim && <input type="hidden" name="indirim" value="1" />}
-                <Link
-                  href={f.indirim ? without("indirim") : `${base}?${new URLSearchParams({ ...params, indirim: "1" }).toString()}`}
-                  aria-pressed={Boolean(f.indirim)}
-                  className={`mt-3 inline-flex select-none items-center gap-2 rounded-full border py-2 pl-3 pr-4 text-sm font-medium transition ${f.indirim ? "border-navy bg-navy text-white" : "border-navy/10 bg-white text-navy/75 hover:border-turquoise/60"}`}
-                >
-                  <Ic d={PATHS.tag} className="h-4 w-4 text-red-500" />
-                  {ru ? "Только со скидкой" : en ? "Only yachts on offer" : "Sadece indirimli yatlar"}
-                  <span className="rounded-full bg-red-500 px-2 py-0.5 text-[0.7rem] font-bold text-white">{offerCount}</span>
-                </Link>
-              </>
+            {/* Tek dokunuşluk seçenekler: indirimli yatlar (Admin > Kampanyalar) ve yat özellikleri */}
+            {(offerCount > 0 || f.indirim || feats.length > 0) && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(offerCount > 0 || f.indirim) && (
+                  <label className="relative">
+                    <input type="checkbox" name="indirim" value="1" defaultChecked={Boolean(f.indirim)} className="peer sr-only" />
+                    <span className={`${chip} inline-flex items-center gap-2 pl-3`}>
+                      <Ic d={PATHS.tag} className="h-4 w-4 text-red-500" />
+                      {ru ? "Со скидкой" : en ? "On offer" : "İndirimli yatlar"}
+                      <span className="rounded-full bg-red-500 px-2 py-0.5 text-[0.7rem] font-bold text-white">{offerCount}</span>
+                    </span>
+                  </label>
+                )}
+                {feats.map(([k, n]) => (
+                  <label key={k} className="relative">
+                    <input type="checkbox" name="ozellik" value={k} defaultChecked={Boolean(f.ozellik?.includes(k))} className="peer sr-only" />
+                    <span className={`${chip} inline-flex items-center gap-1.5`}>
+                      {featLabel(k)}
+                      <span className="text-[0.7rem] font-semibold opacity-60">{n}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
             )}
 
             {/* Liman, misafir, kabin ve gönder */}
@@ -184,23 +211,27 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
                 />
               </div>
               <div>
-                <label className={lab} htmlFor="misafir">{L.fGuests}</label>
-                <div className="relative">
-                  <Ic d={PATHS.users} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-turquoise-dark" />
-                  <input id="misafir" name="misafir" type="number" min={1} inputMode="numeric" placeholder={ru ? "напр. 8" : en ? "e.g. 8" : "örn. 8"} defaultValue={f.misafir ?? ""} className={`${field} pl-10`} />
-                </div>
+                <p className={lab}>{L.fGuests}</p>
+                <Stepper name="misafir" label={L.fGuests} defaultValue={f.misafir ?? 0} max={40} anyLabel={L.fAny} icon={<Ic d={PATHS.users} className="text-turquoise-dark" />} less={L.lessGuests} more={L.moreGuests} />
               </div>
               <div>
-                <label className={lab} htmlFor="kabin">{L.fCabins}</label>
-                <div className="relative">
-                  <Ic d={PATHS.bed} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-turquoise-dark" />
-                  <input id="kabin" name="kabin" type="number" min={0} inputMode="numeric" placeholder={ru ? "напр. 4" : en ? "e.g. 4" : "örn. 4"} defaultValue={f.kabin ?? ""} className={`${field} pl-10`} />
-                </div>
+                <p className={lab}>{L.fCabins}</p>
+                <Stepper name="kabin" label={L.fCabins} defaultValue={f.kabin ?? 0} max={15} anyLabel={L.fAny} icon={<Ic d={PATHS.bed} className="text-turquoise-dark" />} less={ru ? "Меньше кают" : en ? "Fewer cabins" : "Kabin sayısını azalt"} more={ru ? "Больше кают" : en ? "More cabins" : "Kabin sayısını artır"} />
               </div>
-              <button type="submit" className="h-[46px] rounded-xl bg-turquoise px-7 text-sm font-semibold text-navy shadow-lg shadow-turquoise/25 transition hover:brightness-110 sm:col-span-2 lg:col-span-1">
-                {ru ? "Показать яхты" : en ? "Show boats" : "Yatları göster"}
+              <button type="submit" className="hidden h-[46px] rounded-xl bg-turquoise px-7 text-sm font-semibold text-navy shadow-lg shadow-turquoise/25 transition hover:brightness-110 lg:block">
+                {ru ? "Показать яхты" : en ? "Show yachts" : "Yatları göster"} · <span data-live-count>{list.length}</span>
               </button>
             </div>
+
+            {/* Günlük fiyat: kaydırma çubuğu */}
+            {pHi > pLo && (
+              <div className="mt-5 lg:max-w-xl">
+                <PriceRange
+                  lo={pLo} hi={pHi} defaultMin={f.min} defaultMax={f.max} locale={L.locale}
+                  label={ru ? "Цена за день (EUR)" : en ? "Daily price (EUR)" : "Günlük fiyat (EUR)"} note={L.priceNote}
+                />
+              </div>
+            )}
 
             {/* Detaylı filtreler */}
             <details className="group mt-5 border-t border-navy/10 pt-4" open={moreCount > 0 || undefined}>
@@ -212,21 +243,6 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
               </summary>
 
               <div className="mt-5 grid gap-x-8 gap-y-6 lg:grid-cols-2">
-                <div>
-                  <p className={lab}>{ru ? "Цена за день (EUR)" : en ? "Daily price (EUR)" : "Günlük fiyat (EUR)"}</p>
-                  <div className="flex items-center gap-2">
-                    <div className="relative flex-1">
-                      <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-navy/40">€</span>
-                      <input aria-label={L.fMin} name="min" type="number" min={0} inputMode="numeric" placeholder={ru ? "Мин." : en ? "Min" : "En az"} defaultValue={f.min ?? ""} className={`${field} pl-8`} />
-                    </div>
-                    <span className="text-navy/30">—</span>
-                    <div className="relative flex-1">
-                      <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-navy/40">€</span>
-                      <input aria-label={L.fMax} name="max" type="number" min={0} inputMode="numeric" placeholder={ru ? "Макс." : en ? "Max" : "En çok"} defaultValue={f.max ?? ""} className={`${field} pl-8`} />
-                    </div>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-navy/45">{L.priceNote}</p>
-                </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className={lab} htmlFor="uzunluk">{L.fLength}</label>
@@ -245,13 +261,14 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
                   <p className={lab}>{L.fCrew}</p>
                   <Pills name="murettebat" value={f.murettebat} options={[["", L.fAny], ["var", L.fWithCrew], ["yok", L.fNoCrew]]} />
                 </div>
-                <div className="flex items-end gap-3">
+                <div className="hidden items-end gap-3 lg:flex">
                   <button type="submit" className="rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-soft">{L.filter}</button>
                   <Link href={base} className="rounded-full px-5 py-2.5 text-sm font-semibold text-navy/60 ring-1 ring-navy/15 transition hover:text-navy">{L.clear}</Link>
                 </div>
               </div>
             </details>
           </form>
+          </FilterShell>
         </div>
 
         <div className={`${wrap} pb-14 pt-8`}>
@@ -280,7 +297,19 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
 
           {list.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((b) => <BoatCard key={b.slug} b={b} lang={lang} />)}
+              {list.map((b, i) => {
+                // Her 6 yatta bir (telefonda 6 kart, bilgisayarda 2 satır) liste genişliğinde bir kutu: sırayla
+                // "Size uygun yatı biz bulalım" (WhatsApp) ve indirimli yatlar. En çok 4 kutu.
+                const slot = (i + 1) % 6 === 0 && i < list.length - 1 ? (i + 1) / 6 : 0;
+                const kinds: ("wa" | "offer")[] = offerCount > 0 && !f.indirim ? ["wa", "offer"] : ["wa"];
+                const kind = slot && slot <= 4 ? kinds[(slot - 1) % kinds.length] : null;
+                return (
+                  <Fragment key={b.slug}>
+                    <BoatCard b={b} lang={lang} />
+                    {kind && <ListPromo kind={kind} lang={lang} whatsapp={contact.whatsapp} offerCount={offerCount} offerHref={`${base}?indirim=1`} image={promos[kind]} />}
+                  </Fragment>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-8 rounded-3xl bg-mist p-10 text-center">
@@ -289,6 +318,8 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
               {all.length > 0 && <Link href={base} className="mt-5 inline-block rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white">{ru ? "Сбросить фильтры" : en ? "Clear filters" : "Filtreleri temizle"}</Link>}
             </div>
           )}
+
+          <QuickFaq lang={lang} className="mt-12" />
 
           <div className="mt-10 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>
             <div>

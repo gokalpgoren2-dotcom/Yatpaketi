@@ -4,11 +4,13 @@ import { useState, useTransition } from "react";
 import { submitReservation } from "@/app/tekneler/[slug]/talep";
 import { DateRangePicker } from "./DateRangePicker";
 import { t, type Lang } from "@/lib/i18n";
+import { MinStayNote } from "./MinStayNote";
+import type { MinStay } from "@/lib/minstay";
 
 const input = "w-full rounded-xl border border-navy/15 bg-white px-3 py-3 text-base text-navy outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/30";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-navy/60";
 
-export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr" }: { boatSlug: string; boatName: string; maxGuests: number; lang?: Lang }) {
+export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr", minStay }: { boatSlug: string; boatName: string; maxGuests: number; lang?: Lang; minStay?: MinStay }) {
   const L = t(lang);
   const [t0] = useState(() => Date.now());
   const [pending, begin] = useTransition();
@@ -57,6 +59,7 @@ export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr" }: 
         <input id="r-email" name="email" type="email" maxLength={200} autoComplete="email" className={input} /></div>
       <p className="text-xs text-navy/50">{L.contactNote}</p>
       <DateRangePicker lang={lang} start={start} end={end} onChange={(a, b) => { setStart(a); setEnd(b); }} />
+      <MinStayNote minStay={minStay} start={start} end={end} lang={lang} />
       <input type="hidden" name="start" value={start} />
       <input type="hidden" name="end" value={end} />
       <div><label className={lab} htmlFor="r-guests">{L.guestsReq}</label>

@@ -8,6 +8,7 @@ import { getOffers } from "./campaigns";
 import { getRatings } from "./reviews";
 import { t, type Lang } from "./i18n";
 import RU_BOATS from "./ru-boats.json";
+import { readMinStay } from "./minstay";
 import { yatla } from "./yat";
 
 // ---- Rusça (site /ru): veritabanındaki Türkçe/İngilizce adların karşılıkları ----
@@ -163,6 +164,8 @@ function mapBoat(r: Row, lang: Lang = "tr"): Boat {
     image: imgs[0] ?? null,
     images: imgs,
     featured: Boolean(r.is_featured),
+    cat: r.categories?.name_tr ?? "",
+    minNights: readMinStay(r.monthly_prices as Record<string, unknown> | null),
   };
 }
 
@@ -240,3 +243,21 @@ export const getDestinations = cached(getDestinationsRaw, "content:getDestinatio
 export const getBoats = cached(getBoatsRaw, "content:getBoats");
 export const getCategories = cached(getCategoriesRaw, "content:getCategories");
 export const getContact = cached(getContactRaw, "content:getContact");
+
+// Yat listesinin arasındaki kutular için yönetim panelinden yüklenen görseller (Site İçeriği > Liste arası kutular).
+// Görsel yoksa sitenin kendi tasarımı gösterilir.
+export type PromoImage = { desktop: string | null; mobile: string | null };
+export type ListPromos = { wa: PromoImage; offer: PromoImage };
+async function getListPromosRaw(): Promise<ListPromos> {
+  const empty: ListPromos = { wa: { desktop: null, mobile: null }, offer: { desktop: null, mobile: null } };
+  if (!supabaseConfigured()) return empty;
+  try {
+    const { data } = await db().from("site_settings").select("value").eq("key", "list_promos").maybeSingle();
+    const v = (data?.value ?? {}) as Record<string, { desktop?: string; mobile?: string } | undefined>;
+    const img = (x?: { desktop?: string; mobile?: string }): PromoImage => ({ desktop: publicImageUrl(x?.desktop) ?? null, mobile: publicImageUrl(x?.mobile) ?? null });
+    return { wa: img(v.wa), offer: img(v.offer) };
+  } catch {
+    return empty;
+  }
+}
+export const getListPromos = cached(getListPromosRaw, "content:getListPromos");

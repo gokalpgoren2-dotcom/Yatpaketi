@@ -10,6 +10,8 @@ export async function refreshSite() {
   revalidatePath("/en");
   revalidatePath("/limanlar");
   revalidatePath("/tekneler");
+  revalidatePath("/en/tekneler");
+  revalidatePath("/ru/tekneler");
   revalidatePath("/limanlar/[slug]", "page");
   revalidatePath("/tekneler/[slug]", "page");
   revalidatePath("/en/tekneler/[slug]", "page");

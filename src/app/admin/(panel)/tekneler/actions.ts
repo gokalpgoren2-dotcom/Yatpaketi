@@ -57,6 +57,14 @@ export async function saveBoat(formData: FormData) {
   // APA yüzdesi (yalnızca 20/30/40)
   const apa = Number(formData.get("apa"));
   if ([5, 15, 20, 30, 35, 40].includes(apa)) (monthly as Record<string, number>).apa = apa;
+  // En az kiralama süresi (gece): "minh" Temmuz–Ağustos, "minl" diğer aylar. Boş bırakılırsa sitede 3 gece görünür.
+  for (const [field, key] of [["min_high", "minh"], ["min_low", "minl"]] as const) {
+    const v = num(formData, field);
+    if (v !== null && !Number.isNaN(v)) {
+      if (v < 1 || v > 30 || !Number.isInteger(v)) fail(id, "En az gece sayısı 1 ile 30 arasında tam sayı olmalı.");
+      (monthly as Record<string, number>)[key] = v;
+    }
+  }
   const pd = mvals.length ? Math.min(...mvals) : null; // vitrin/eski kod için en düşük günlük fiyat
   const pw = null;
   const sort = num(formData, "sort_order") ?? 0;

@@ -1,6 +1,9 @@
 // GEÇİCİ ÖRNEK VERİ. Aşama 3'te Supabase'den okunacak. Yatlar, fiyatlar ve açıklamalar gerçek değildir.
 
 import { minDaily, money, off } from "./pricing";
+import { parseEquipment, parseToy } from "./boatOptions";
+import { hasMaket } from "./maket";
+import type { MinStay } from "./minstay";
 
 export type Offer = { kind: "early" | "discount"; percent: number; until: string };
 
@@ -42,6 +45,8 @@ export type Boat = {
   image?: string | null; // kapak fotoğrafı adresi (Supabase Storage); yoksa yer tutucu
   images?: string[]; // tüm fotoğraflar (kapak ilk sırada)
   featured?: boolean;
+  cat?: string; // kategorinin Türkçe adı (dil değişse de aynı kalır; filtre için)
+  minNights?: MinStay | null; // en az kiralama süresi (gece); yoksa 3
 };
 
 export type Destination = { slug: string; name: string; blurb: string; hue: number; intro: string; image?: string | null; seoTitle?: string; seoDescription?: string };
@@ -103,7 +108,28 @@ export type Filters = {
   destinasyon?: string; tip?: string; misafir?: number; kabin?: number; uzunluk?: number; yil?: number;
   min?: number; max?: number; kiralama?: "gunluk" | "haftalik"; kaptan?: "kaptanli" | "kaptansiz";
   murettebat?: "var" | "yok"; sirala?: string; indirim?: boolean;
+  ozellik?: FeatureKey[]; // tek dokunuşluk seçenekler (hepsi birden aranır)
 };
+
+// ---- Tek dokunuşluk seçenekler: yalnızca veritabanında karşılığı olanlar ----
+export const FEATURE_KEYS = ["luks", "tur360", "klima247", "jakuzi", "jetski", "wifi"] as const;
+export type FeatureKey = (typeof FEATURE_KEYS)[number];
+
+export function boatHas(b: Boat, k: FeatureKey): boolean {
+  switch (k) {
+    case "luks": return /l[üu]ks|luxury/i.test(b.cat || b.type);
+    case "tur360": return hasMaket(b.slug);
+    case "klima247": {
+      const raw = b.equipment.find((e) => /^klima|air.?cond/i.test(parseEquipment(e).name));
+      const d = raw ? parseEquipment(raw).detail.toLocaleLowerCase("tr") : "";
+      return /24\s*saat|7\s*\/\s*24|tam gün/.test(d);
+    }
+    case "jakuzi": return b.equipment.some((e) => parseEquipment(e).name === "Jakuzi");
+    case "wifi": return b.equipment.some((e) => parseEquipment(e).name === "Wi-Fi");
+    case "jetski": return b.waterSports.some((e) => parseToy(e).name === "Jet ski");
+    default: return false;
+  }
+}
 
 // Fiyat karşılaştırması: seçilen kiralama türüne göre; seçilmediyse haftalık fiyat (yoksa günlük x 7).
 // Fiyatı gizli ("Fiyat sorunuz") yatlar fiyat filtresi açıkken listeden çıkar.
@@ -125,6 +151,7 @@ export function filterBoats(all: Boat[], f: Filters): Boat[] {
     if (f.murettebat === "var" && b.crew === 0) return false;
     if (f.murettebat === "yok" && b.crew > 0) return false;
     if (f.indirim && !b.offer) return false; // yalnızca geçerli kampanyası olan yatlar
+    if (f.ozellik?.length && !f.ozellik.every((k) => boatHas(b, k))) return false;
     if (f.min !== undefined || f.max !== undefined) {
       const p = comparablePrice(b);
       if (p === null) return false;
@@ -141,4 +168,32 @@ export function filterBoats(all: Boat[], f: Filters): Boat[] {
     case "uzunluk": list = [...list].sort((a, b) => b.length - a.length); break;
   }
   return list;
+}
+
+// Adres satırındaki (ya da formdaki) değerleri filtrelere çevirir. Hem sunucuda hem tarayıcıda (canlı sonuç sayısı) kullanılır.
+export type SP = Record<string, string | string[] | undefined>;
+export const spOne = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
+const spNum = (v: string | string[] | undefined) => {
+  const s = spOne(v);
+  const n = s ? Number(s) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
+};
+export function filtersFrom(sp: SP): Filters {
+  const feats = (Array.isArray(sp.ozellik) ? sp.ozellik : sp.ozellik ? [sp.ozellik] : []).filter((x): x is FeatureKey => (FEATURE_KEYS as readonly string[]).includes(x));
+  return {
+    destinasyon: spOne(sp.destinasyon),
+    tip: spOne(sp.tip),
+    misafir: spNum(sp.misafir),
+    kabin: spNum(sp.kabin),
+    uzunluk: spNum(sp.uzunluk),
+    yil: spNum(sp.yil),
+    min: spNum(sp.min),
+    max: spNum(sp.max),
+    kiralama: (["gunluk", "haftalik"] as const).find((x) => x === spOne(sp.kiralama)),
+    kaptan: (["kaptanli", "kaptansiz"] as const).find((x) => x === spOne(sp.kaptan)),
+    murettebat: (["var", "yok"] as const).find((x) => x === spOne(sp.murettebat)),
+    sirala: spOne(sp.sirala),
+    indirim: spOne(sp.indirim) === "1" || undefined,
+    ozellik: feats.length ? [...new Set(feats)] : undefined,
+  };
 }

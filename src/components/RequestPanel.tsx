@@ -6,15 +6,17 @@ import { DateRangePicker } from "./DateRangePicker";
 import { recordWhatsapp } from "@/app/tekneler/[slug]/talep";
 import { href as pathFor, t, type Lang } from "@/lib/i18n";
 import { money, monthName, off, quote, type Monthly } from "@/lib/pricing";
+import { MinStayNote } from "./MinStayNote";
+import type { MinStay } from "@/lib/minstay";
 
 const input = "w-full rounded-xl border border-navy/15 bg-white px-3 py-3 text-base text-navy outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/30";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-navy/60";
 
 export type Pricing = { showPrice: boolean; priceDaily: number | null; monthly?: Monthly; weekly?: Monthly; currency: string; percent?: number; vatMode?: "none" | "included" | "excluded"; vatRate?: number; apa?: number };
-type Props = { boatSlug: string; boatName: string; maxGuests: number; whatsapp: string; lang?: Lang; pricing?: Pricing };
+type Props = { boatSlug: string; boatName: string; maxGuests: number; whatsapp: string; lang?: Lang; pricing?: Pricing; minStay?: MinStay };
 
 // Yat sayfasındaki talep alanı: ana yol WhatsApp (hazır mesajla), ikinci yol form.
-export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "tr", pricing }: Props) {
+export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "tr", pricing, minStay }: Props) {
   const L = t(lang);
   const fmt = (d: string) => new Date(d + "T00:00:00").toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" });
   const [start, setStart] = useState("");
@@ -62,7 +64,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
     )
   ) : null;
 
-  if (!whatsapp) return <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} />;
+  if (!whatsapp) return <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} />;
 
   function message() {
     const url = `${window.location.origin}${pathFor(lang, `/tekneler/${boatSlug}`)}`;
@@ -96,6 +98,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
   return (
     <div className="space-y-4">
       <DateRangePicker lang={lang} start={start} end={end} onChange={(a, b) => { setStart(a); setEnd(b); setError(""); }} />
+      <MinStayNote minStay={minStay} start={start} end={end} lang={lang} />
       {priceBox}
 
       <div className="flex items-center justify-between rounded-xl border border-navy/15 px-4 py-2.5">
@@ -125,7 +128,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
           <span aria-hidden className="text-navy/50 transition group-open:rotate-180">⌄</span>
         </summary>
         <div className="border-t border-navy/10 p-4">
-          <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} />
+          <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} />
         </div>
       </details>
     </div>
