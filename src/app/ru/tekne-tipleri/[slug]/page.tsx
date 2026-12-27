@@ -12,7 +12,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `Аренда: ${c.name}`,
     description: `${c.name}: варианты аренды и яхты в Турции.`,
     alternates: { canonical: `/ru/tekne-tipleri/${c.slug}`, languages: { tr: `/tekne-tipleri/${c.slug}`, en: `/en/tekne-tipleri/${c.slug}`, ru: `/ru/tekne-tipleri/${c.slug}` } },
-    robots: { index: false, follow: true },
   };
 }
 

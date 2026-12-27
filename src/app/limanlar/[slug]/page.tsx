@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DestinationView } from "@/views/DestinationView";
+import { JsonLd } from "@/components/JsonLd";
+import { portCrumbs } from "@/lib/seo";
 import { boatsFor } from "@/lib/data";
 import { getBoats, getDestinations } from "@/lib/content";
 
@@ -11,15 +13,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = destinations.find((x) => x.slug === slug);
   if (!d) return {};
   return {
-    title: d.seoTitle || `${d.name} Yat Kiralama`,
+    title: d.seoTitle || `${d.name} Yat Kiralama | Gulet, Motoryat, Katamaran`,
     description: d.seoDescription || `${d.name} çıkışlı gulet, motoryat, katamaran ve yelkenli kiralama seçenekleri. ${d.intro.slice(0, 120)}`,
     alternates: { canonical: `/limanlar/${d.slug}`, languages: { tr: `/limanlar/${d.slug}`, en: `/en/limanlar/${d.slug}`, ru: `/ru/limanlar/${d.slug}` } },
     // Gerçek yat yokken sayfa indekslenmez.
-    robots: boatsFor(boats, d.slug).length > 0 ? { index: false, follow: true } : { index: false, follow: false },
+    // Yatı olmayan liman sayfası boş kalacağı için Google'a kapalı; yatı olanlar açık.
+    ...(boatsFor(boats, d.slug).length > 0 ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <DestinationView lang="tr" slug={slug} />;
+  const d = (await getDestinations()).find((x) => x.slug === slug);
+  return (
+    <>
+      {d && <JsonLd data={portCrumbs("tr", d.name, d.slug)} />}
+      <DestinationView lang="tr" slug={slug} />
+    </>
+  );
 }

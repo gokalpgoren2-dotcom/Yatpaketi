@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: "yatpaketi | Yat Kiralama", template: "%s | yatpaketi" },
   description:
     "Türkiye'nin en özel koylarını gulet, motoryat, katamaran ve yelkenli seçenekleriyle keşfedin. Mavi yolculuk için rezervasyon talebi oluşturun.",
-  alternates: { canonical: "/" },
+  // Her sayfa kendi canonical adresini verir; burada genel bir adres verilmez (yoksa alt sayfalar ana sayfayı gösterirdi).
   openGraph: { type: "website", siteName: "yatpaketi", locale: "tr_TR" },
   // iPhone'da "Ana Ekrana Ekle" ile adres çubuğu olmadan, uygulama gibi açılır.
   appleWebApp: { capable: true, title: "Yatpaketi", statusBarStyle: "default" },
@@ -29,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr" className={`${sans.variable} ${headline.variable}`}>
       <body className="pb-16 lg:pb-0">
+        {/* İngilizce ve Rusça sayfalarda sayfa dilini doğru bildirir (arama motorları ve ekran okuyucular için). */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var m=location.pathname.match(/^\\/(en|ru)(\\/|$)/);if(m)document.documentElement.lang=m[1]})()" }} />
         {children}
         <MobileBar />
         <PhotoGuard />

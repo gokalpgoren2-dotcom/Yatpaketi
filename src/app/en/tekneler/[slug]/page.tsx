@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getBoatBySlug, getBoats } from "@/lib/content";
 import { BoatView } from "@/views/BoatView";
+import { JsonLd } from "@/components/JsonLd";
+import { boatLd, priceText } from "@/lib/seo";
 
 export const revalidate = 60;
 export const maxDuration = 30;
@@ -16,14 +18,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { boat: b } = await getBoatBySlug(slug, "en");
   if (!b) return {};
   return {
-    title: [b.name, b.type && `${b.type} Charter`, b.port].filter(Boolean).join(" | "),
-    description: `${b.name}: ${b.guests} guests${b.cabins ? `, ${b.cabins} cabins` : ""}${b.length ? `, ${b.length} m` : ""}.${b.port ? ` Departing from ${b.port}.` : ""} ${b.type ? b.type.toLowerCase() + " charter." : "Boat charter."}`,
+    title: b.port && b.type ? `${b.name} | ${b.type} Charter in ${b.port}` : [b.name, b.type && `${b.type} Charter`, b.port].filter(Boolean).join(" | "),
+    description: `${b.name}${b.type ? ` ${b.type.toLowerCase()}` : ""} charter${b.port ? ` from ${b.port}, Türkiye` : ""}: ${b.guests} guests${b.cabins ? `, ${b.cabins} cabins` : ""}${b.length ? `, ${b.length} m` : ""}${b.captained ? ", with crew" : ""}. ${priceText(b, "en")} Get a quick quote on WhatsApp.`.replace(/\s+/g, " ").trim(),
     alternates: { canonical: `/en/tekneler/${b.slug}`, languages: { tr: `/tekneler/${b.slug}`, en: `/en/tekneler/${b.slug}`, ru: `/ru/tekneler/${b.slug}` } },
-    robots: { index: false, follow: true },
   };
 }
 
 export default async function BoatPageEn({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <BoatView lang="en" slug={slug} />;
+  const { boat } = await getBoatBySlug(slug, "en");
+  return (
+    <>
+      {boat && <JsonLd data={boatLd(boat, "en")} />}
+      <BoatView lang="en" slug={slug} />
+    </>
+  );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getBoatBySlug, getBoats } from "@/lib/content";
 import { BoatView } from "@/views/BoatView";
+import { JsonLd } from "@/components/JsonLd";
+import { boatLd, priceText } from "@/lib/seo";
 
 export const revalidate = 60;
 export const maxDuration = 30;
@@ -16,14 +18,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { boat: b } = await getBoatBySlug(slug);
   if (!b) return {};
   return {
-    title: [b.name, b.type && `${b.type} Kiralama`, b.port].filter(Boolean).join(" | "),
-    description: `${b.name}: ${b.guests} misafir${b.cabins ? `, ${b.cabins} kabin` : ""}${b.length ? `, ${b.length} m` : ""}.${b.port ? ` ${b.port} çıkışlı` : ""} ${b.type ? b.type.toLowerCase() + " kiralama." : "yat kiralama."}`,
+    title: b.port && b.type ? `${b.name} | ${b.port} ${b.type} Kiralama` : [b.name, b.type && `${b.type} Kiralama`, b.port].filter(Boolean).join(" | "),
+    description: `${b.port ? `${b.port} çıkışlı ` : ""}${b.name}${b.type ? ` ${b.type.toLowerCase()}` : ""} kiralama: ${b.guests} misafir${b.cabins ? `, ${b.cabins} kabin` : ""}${b.length ? `, ${b.length} m` : ""}${b.captained ? ", mürettebatlı" : ""}. ${priceText(b, "tr")} WhatsApp ile hızlı teklif alın.`.replace(/\s+/g, " ").trim(),
     alternates: { canonical: `/tekneler/${b.slug}`, languages: { tr: `/tekneler/${b.slug}`, en: `/en/tekneler/${b.slug}`, ru: `/ru/tekneler/${b.slug}` } },
-    robots: { index: false, follow: true }, // rezervasyon talep formu hazır olana kadar kapalı
   };
 }
 
 export default async function BoatPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <BoatView lang="tr" slug={slug} />;
+  const { boat } = await getBoatBySlug(slug, "tr");
+  return (
+    <>
+      {boat && <JsonLd data={boatLd(boat, "tr")} />}
+      <BoatView lang="tr" slug={slug} />
+    </>
+  );
 }
