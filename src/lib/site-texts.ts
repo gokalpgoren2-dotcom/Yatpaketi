@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cached } from "./cache";
 import { supabaseConfigured } from "./supabase/config";
 import { FAQ_DEFAULT, type FaqItem } from "./faq";
+import { yatla } from "./yat";
 import { CULTURE } from "./culture";
 
 const read = cached(readRaw, "site-texts:read");
@@ -21,7 +22,9 @@ async function readRaw(key: string): Promise<any | null> {
 
 export async function getFaqItems(): Promise<FaqItem[]> {
   const d = await read("faq");
-  return Array.isArray(d?.items) ? (d.items as FaqItem[]) : FAQ_DEFAULT;
+  const items = Array.isArray(d?.items) ? (d.items as FaqItem[]) : FAQ_DEFAULT;
+  // Sitede gösterilirken Türkçe metinlerde "tekne" yerine "yat" yazılır; paneldeki kayıt değişmez.
+  return items.map((f) => ({ ...f, qTr: yatla(f.qTr ?? ""), aTr: yatla(f.aTr ?? "") }));
 }
 
 export type CultureData = typeof CULTURE;
