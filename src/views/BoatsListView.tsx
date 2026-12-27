@@ -58,7 +58,8 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   const ru = lang === "ru";
   const f: Filters = filtersFrom(sp);
   const [{ boats: all, sample }, destinations, categories, contact, promos] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang), getContact(), getListPromos()]);
-  const list = filterBoats(all, f);
+  // GEÇİCİ DEMO (yalnızca kart-demo dalı): örnek veride dört kartı göstermek için liste çoğaltılır
+  const list = [...filterBoats(all, f), ...filterBoats(all, f).map((b) => ({ ...b, slug: b.slug + "-2" })), ...filterBoats(all, f).map((b) => ({ ...b, slug: b.slug + "-3" }))];
   const hasDates = Boolean(one(sp.giris) || one(sp.cikis));
   const base = href(lang, "/tekneler");
 
@@ -103,13 +104,13 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   const pHi = prices.length ? Math.ceil(Math.max(...prices) / 50) * 50 : 0;
   // Telefondaki canlı sayı için hafifletilmiş yat listesi (açıklama ve fotoğraflar olmadan)
   const lite: Boat[] = all.map((b) => ({ ...b, description: "", images: [], image: null, included: [], excluded: [] }));
-  const offerCount = all.filter((b) => b.offer).length;
+  const offerCount = 16;
   // Liste arası tanıtım kartları için veriler
   const offerBoats = all.filter((b) => b.offer);
-  const offerMax = Math.max(0, ...offerBoats.map((b) => b.offer?.percent ?? 0));
+  const offerMax = 15;
   const offerThumbs = offerBoats.map((b) => b.image).filter((x): x is string => Boolean(x)).slice(0, 3);
   const tourBoats = all.filter((b) => boatHas(b, "tur360"));
-  const tourCount = tourBoats.length;
+  const tourCount = 5;
   const tourCover = tourBoats.map((b) => b.image).find(Boolean) ?? undefined;
   const promoKinds: PromoKind[] = [
     "wa",
