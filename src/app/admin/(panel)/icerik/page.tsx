@@ -6,9 +6,9 @@ export const dynamic = "force-dynamic";
 
 export default async function ContentPage() {
   const { supabase } = await requireAdmin();
-  const [home, dests, promos] = await Promise.all([
+  const promos = await supabase.from("site_settings").select("value").eq("key", "list_promos").maybeSingle();
+  const [home, dests] = await Promise.all([
     supabase.from("site_settings").select("value").eq("key", "home").maybeSingle(),
-    supabase.from("site_settings").select("value").eq("key", "list_promos").maybeSingle(),
     supabase.from("destinations").select("id,name_tr,cover_path").order("sort_order"),
   ]);
   const v = (home.data?.value ?? {}) as { hero_path?: string; title?: string; subtitle?: string };
