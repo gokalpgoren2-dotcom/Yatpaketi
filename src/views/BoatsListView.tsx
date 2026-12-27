@@ -145,7 +145,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
           </div>
         </section>
 
-        <div className={`${wrap} relative z-10 -mt-10 lg:-mt-32`}>
+        <div className={`${wrap} relative -mt-10 lg:z-10 lg:-mt-32`}>
           <FilterShell
             boats={lite} initialCount={list.length} activeCount={active.length} clearHref={base}
             labels={{

@@ -48,3 +48,6 @@ export function minStayWarning(r: { need: number; nights: number; high: boolean 
   if (lang !== "tr") return `${r.high ? "In high season (July–August) this yacht" : "On these dates this yacht"} is chartered for at least ${nightsWord(r.need, lang)}; you've picked ${nightsWord(r.nights, lang)}. You can still message us and we'll check whether a shorter stay is possible.`;
   return `${r.high ? "Bu yat yüksek sezonda (Temmuz–Ağustos)" : "Bu yat bu tarihlerde"} en az ${nightsWord(r.need, lang)} kiralanıyor; siz ${nightsWord(r.nights, lang)} seçtiniz. Yine de bize yazabilirsiniz, daha kısa bir süre mümkün mü birlikte bakalım.`;
 }
+
+// Günübirlik yatlarda (kategori adı "Günlük ...") en az gece kuralı gösterilmez.
+export const isDayBoat = (b: { cat?: string; type: string }) => /g[üu]nl[üu]k|daily|day boat/i.test(b.cat || b.type);

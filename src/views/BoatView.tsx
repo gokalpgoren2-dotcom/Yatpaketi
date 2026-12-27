@@ -13,7 +13,7 @@ import { FavButton } from "@/components/FavButton";
 import { RatingLine, ReviewSection } from "@/components/Reviews";
 import { getBoatBySlug, getContact, getDestinations } from "@/lib/content";
 import { RequestPanel } from "@/components/RequestPanel";
-import { minStayOf } from "@/lib/minstay";
+import { isDayBoat, minStayOf } from "@/lib/minstay";
 import { BoatGallery } from "@/components/BoatGallery";
 import { BoatExplore } from "@/components/BoatExplore";
 import { hasMaket } from "@/lib/maket";
@@ -276,7 +276,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
             )}
             <div className="mt-6 border-t border-navy/10 pt-6">
               <h2 className="mb-1 text-lg font-semibold text-navy">{L.requestTitle}</h2>
-              {(() => {
+              {!isDayBoat(b) && (() => {
                 const ms = minStayOf(b);
                 const n = (x: number) => (lang === "ru" ? `${x} ноч.` : lang !== "tr" ? `${x} night${x === 1 ? "" : "s"}` : `${x} gece`);
                 const txt = ms.high === ms.low
@@ -284,7 +284,8 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
                   : (lang === "ru" ? `Минимальный срок: высокий сезон (июль–август) ${n(ms.high)}, другие месяцы ${n(ms.low)}.` : lang !== "tr" ? `Minimum charter: high season (July–August) ${n(ms.high)}, other months ${n(ms.low)}.` : `En az kiralama: yüksek sezon (Temmuz–Ağustos) ${n(ms.high)}, diğer aylar ${n(ms.low)}.`);
                 return <p className="mb-4 text-sm text-navy/60">{txt}</p>;
               })()}
-              <RequestPanel boatSlug={b.slug} boatName={b.name} maxGuests={Math.max(b.guests, 1)} whatsapp={contact.whatsapp} lang={lang} pricing={{ showPrice: b.showPrice, priceDaily: b.priceDaily, monthly: b.monthly, weekly: b.weekly, currency: b.currency, percent: b.offer?.percent ?? 0, vatMode: b.vatMode, vatRate: b.vatRate, apa: b.apa ?? 0 }} minStay={minStayOf(b)} />
+              {isDayBoat(b) && <div className="mb-3" />}
+              <RequestPanel boatSlug={b.slug} boatName={b.name} maxGuests={Math.max(b.guests, 1)} whatsapp={contact.whatsapp} lang={lang} pricing={{ showPrice: b.showPrice, priceDaily: b.priceDaily, monthly: b.monthly, weekly: b.weekly, currency: b.currency, percent: b.offer?.percent ?? 0, vatMode: b.vatMode, vatRate: b.vatRate, apa: b.apa ?? 0 }} minStay={isDayBoat(b) ? undefined : minStayOf(b)} />
             </div>
           </aside>
         </div>

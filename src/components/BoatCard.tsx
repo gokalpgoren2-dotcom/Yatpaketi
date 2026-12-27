@@ -9,7 +9,7 @@ import { FavButton } from "./FavButton";
 import { parseEquipment } from "@/lib/boatOptions";
 import { minDaily, money, off } from "@/lib/pricing";
 import { hasMaket } from "@/lib/maket";
-import { minStayBadge, minStayOf } from "@/lib/minstay";
+import { isDayBoat, minStayBadge, minStayOf } from "@/lib/minstay";
 
 const svg = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 const IconGuests = () => <svg {...svg}><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.4" /><path d="M17 14.2c2.3.2 4 2 4 4.8" /></svg>;
@@ -97,10 +97,12 @@ export function BoatCard({ b, lang = "tr" }: { b: Boat; lang?: Lang }) {
     </Link>
     {/* Alt şerit: en az kiralama süresi ve doğrudan teklif isteme */}
     <div className="flex items-center justify-between gap-3 border-t border-navy/5 px-5 py-3">
-      <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-navy/60">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-turquoise-dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
-        <span className="truncate">{minStayBadge(minStayOf(b), lang)}</span>
-      </span>
+      {isDayBoat(b) ? <span /> : (
+        <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-navy/60">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-turquoise-dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+          <span className="truncate">{minStayBadge(minStayOf(b), lang)}</span>
+        </span>
+      )}
       <Link href={`${href(lang, `/tekneler/${b.slug}`)}#talep`} className="shrink-0 rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-turquoise-dark">
         {ru ? "Запросить цену" : en ? "Get a quote" : "Teklif al"}
       </Link>
