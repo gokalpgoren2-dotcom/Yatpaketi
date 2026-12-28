@@ -7,6 +7,8 @@ import { BoatIcon } from "@/components/BoatIcon";
 import { Photo } from "@/components/Photo";
 import { getBoats, getCategories } from "@/lib/content";
 import { href, t, type Lang } from "@/lib/i18n";
+import { SeoText } from "@/components/SeoText";
+import { CAT_SEO } from "@/lib/seo-content";
 
 const WAVE = (y: number) => `M0 ${y} q180 -60 360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 t360 0 V400 H0 z`;
 const wrap = "mx-auto max-w-7xl px-5 lg:px-8";
@@ -129,6 +131,8 @@ export async function CategoryView({ lang, slug }: { lang: Lang; slug: string })
           )}
 
           <Link href={filterHref} className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-turquoise px-5 py-3 text-sm font-semibold text-navy md:hidden">{refine}</Link>
+
+          {lang === "tr" && CAT_SEO[c.slug] && <SeoText block={CAT_SEO[c.slug]} className="mt-12" />}
 
           {/* Yardım çağrısı */}
           <div className="mt-10 flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between lg:p-10" style={{ background: "linear-gradient(135deg, #06264b 0%, #0b4a6e 60%, #0d6a86 100%)" }}>

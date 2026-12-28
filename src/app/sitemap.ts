@@ -45,6 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [enPosts, ruPosts] = await Promise.all([getPosts(MULTI, undefined, "en").catch(() => []), getPosts(MULTI, undefined, "ru").catch(() => [])]);
   const has = (l: { kind: string; slug: string }[], p: { kind: string; slug: string }) => l.some((x) => x.kind === p.kind && x.slug === p.slug);
   const list = PAGES.map((p) => entry(p, p === "/" ? 1 : 0.7));
+  // Yalnızca Türkçe olan tanıtım sayfaları
+  for (const p of ["/mavi-tur", "/yat-kiralama-fiyatlari"]) list.push(entry(p, 0.8, new Date(), []));
   if (!sample) {
     for (const b of boats) list.push(entry(`/tekneler/${b.slug}`, 0.8, b.addedAt ? new Date(b.addedAt) : new Date()));
     // Yalnızca yatı olan liman sayfaları (boş olanlar Google'a kapalı)

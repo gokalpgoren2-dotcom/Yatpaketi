@@ -13,6 +13,8 @@ import { getReviews } from "@/lib/reviews";
 import { ReviewSection } from "@/components/Reviews";
 import { href, t, type Lang } from "@/lib/i18n";
 import { QuickFaq } from "@/components/QuickFaq";
+import { SeoText } from "@/components/SeoText";
+import { PORT_SEO } from "@/lib/seo-content";
 import { dailyFor, minDaily, money, monthName, off, SEASONS } from "@/lib/pricing";
 
 export async function DestinationView({ lang, slug }: { lang: Lang; slug: string }) {
@@ -80,6 +82,7 @@ export async function DestinationView({ lang, slug }: { lang: Lang; slug: string
           ) : (
             <p className="mt-6 rounded-2xl bg-mist p-8 text-navy/70">{L.destNone}</p>
           )}
+          {lang === "tr" && list.length > 0 && PORT_SEO[d.slug] && <SeoText block={PORT_SEO[d.slug]} className="mt-14" />}
           {list.length > 0 && <QuickFaq lang={lang} className="mt-14" />}
           <ReviewSection reviews={reviews} lang={lang} showBoat title={lang === "ru" ? `Отзывы гостей: ${d.name}` : lang !== "tr" ? `Guest reviews from ${d.name}` : `${d.name} çıkışlı misafir yorumları`} />
         </div>
