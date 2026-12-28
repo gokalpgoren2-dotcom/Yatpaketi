@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "yatpaketi", locale: "tr_TR" },
   // iPhone'da "Ana Ekrana Ekle" ile adres çubuğu olmadan, uygulama gibi açılır.
   appleWebApp: { capable: true, title: "Yatpaketi", statusBarStyle: "default" },
+  // Google Search Console doğrulaması (yatpaketi.com sahipliği)
+  verification: { google: "k0sdAkoubnEjmbP4ufPesp8Q0T6J-x96EgvtsLUSob0" },
 };
 
 export const viewport: Viewport = { themeColor: "#06264b", width: "device-width", initialScale: 1 };
