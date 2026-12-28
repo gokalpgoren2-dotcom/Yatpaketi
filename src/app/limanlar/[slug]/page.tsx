@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = destinations.find((x) => x.slug === slug);
   if (!d) return {};
   return {
-    title: d.seoTitle || `${d.name} Yat Kiralama | Gulet, Motoryat, Katamaran`,
-    description: d.seoDescription || `${d.name} çıkışlı gulet, motoryat, katamaran ve yelkenli kiralama seçenekleri. ${d.intro.slice(0, 120)}`,
+    title: d.seoTitle || `${d.name} Yat ve Tekne Kiralama | Gulet, Motoryat, Katamaran`,
+    description: d.seoDescription || `${d.name} yat ve tekne kiralama: ${d.name} çıkışlı gulet, motoryat, katamaran ve yelkenli seçenekleri. ${d.intro.slice(0, 110)}`,
     alternates: { canonical: `/limanlar/${d.slug}`, languages: { tr: `/limanlar/${d.slug}`, en: `/en/limanlar/${d.slug}`, ru: `/ru/limanlar/${d.slug}` } },
     // Gerçek yat yokken sayfa indekslenmez.
     // Yatı olmayan liman sayfası boş kalacağı için Google'a kapalı; yatı olanlar açık.

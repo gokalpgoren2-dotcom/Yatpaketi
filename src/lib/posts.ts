@@ -56,8 +56,9 @@ function map(r: Record<string, any>, lang: Lang): Post {
     content: tr(en ? r.content_en : r.content_tr),
     cover: publicImageUrl(r.cover_path),
     publishedAt: r.published_at ?? null,
-    seoTitle: tr(en ? r.seo_title_en : r.seo_title),
-    seoDescription: tr(en ? r.seo_description_en : r.seo_description),
+    // Arama başlığı ve açıklaması yalnızca Google'da görünür: "tekne" kelimesi olduğu gibi kalır (insanlar "tekne kiralama" arıyor).
+    seoTitle: String((en ? r.seo_title_en : r.seo_title) ?? ""),
+    seoDescription: String((en ? r.seo_description_en : r.seo_description) ?? ""),
   };
 }
 

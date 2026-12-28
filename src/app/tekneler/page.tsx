@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BoatsListView, type SP } from "@/views/BoatsListView";
 
 export const metadata: Metadata = {
-  title: "Kiralık Yatlar",
-  description: "Gulet, motoryat, katamaran ve yelkenli seçeneklerini filtreleyin.",
+  title: "Kiralık Yat ve Tekneler | Gulet, Motoryat, Katamaran",
+  description: "Kiralık yat ve tekne seçenekleri: gulet, motoryat, katamaran ve yelkenli. Liman, tarih, kişi sayısı ve fiyata göre filtreleyin.",
   alternates: { canonical: "/tekneler", languages: { tr: "/tekneler", en: "/en/tekneler", ru: "/ru/tekneler" } },
 };
 

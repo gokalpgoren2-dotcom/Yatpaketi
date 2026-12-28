@@ -8,9 +8,9 @@ import { orgLd } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: { absolute: "Yat ve Gulet Kiralama | Göcek, Fethiye, Bodrum, Marmaris | Yatpaketi" },
+  title: { absolute: "Yat ve Tekne Kiralama | Gulet, Göcek, Fethiye, Bodrum, Marmaris | Yatpaketi" },
   description:
-    "Göcek, Fethiye, Bodrum, Marmaris ve Bozburun çıkışlı gulet, motoryat, katamaran ve yelkenli kiralama. Günlük fiyatlar, mürettebatlı yatlar, WhatsApp ile hızlı teklif.",
+    "Göcek, Fethiye, Bodrum, Marmaris ve Bozburun çıkışlı yat ve tekne kiralama: gulet, motoryat, katamaran ve yelkenli. Günlük fiyatlar, mürettebatlı yatlar, WhatsApp ile hızlı teklif.",
   alternates: { canonical: "/", languages: { tr: "/", en: "/en", ru: "/ru", "x-default": "/" } },
 };
 

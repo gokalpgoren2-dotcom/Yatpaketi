@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!b) return {};
   return {
     title: b.port && b.type ? `${b.name} | ${b.port} ${b.type} Kiralama` : [b.name, b.type && `${b.type} Kiralama`, b.port].filter(Boolean).join(" | "),
-    description: `${b.port ? `${b.port} çıkışlı ` : ""}${b.name}${b.type ? ` ${b.type.toLowerCase()}` : ""} kiralama: ${b.guests} misafir${b.cabins ? `, ${b.cabins} kabin` : ""}${b.length ? `, ${b.length} m` : ""}${b.captained ? ", mürettebatlı" : ""}. ${priceText(b, "tr")} WhatsApp ile hızlı teklif alın.`.replace(/\s+/g, " ").trim(),
+    description: `${b.port ? `${b.port} çıkışlı ` : ""}${b.name}${b.type ? ` ${b.type.toLowerCase()}` : ""} kiralama: ${b.guests} misafir${b.cabins ? `, ${b.cabins} kabin` : ""}${b.length ? `, ${b.length} m` : ""}${b.captained ? ", mürettebatlı" : ""}. ${priceText(b, "tr")}${b.port ? ` ${b.port} yat ve tekne kiralamada` : ""} WhatsApp ile hızlı teklif alın.`.replace(/\s+/g, " ").trim(),
     alternates: { canonical: `/tekneler/${b.slug}`, languages: { tr: `/tekneler/${b.slug}`, en: `/en/tekneler/${b.slug}`, ru: `/ru/tekneler/${b.slug}` } },
   };
 }
