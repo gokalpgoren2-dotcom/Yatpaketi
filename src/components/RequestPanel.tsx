@@ -8,15 +8,17 @@ import { href as pathFor, t, type Lang } from "@/lib/i18n";
 import { money, monthName, off, quote, type Monthly } from "@/lib/pricing";
 import { MinStayNote } from "./MinStayNote";
 import type { MinStay } from "@/lib/minstay";
+import { TalepNote, talepWords } from "./TalepNote";
 
 const input = "w-full rounded-xl border border-navy/15 bg-white px-3 py-3 text-base text-navy outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/30";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-navy/60";
 
 export type Pricing = { showPrice: boolean; priceDaily: number | null; monthly?: Monthly; weekly?: Monthly; currency: string; percent?: number; vatMode?: "none" | "included" | "excluded"; vatRate?: number; apa?: number };
-type Props = { boatSlug: string; boatName: string; maxGuests: number; whatsapp: string; lang?: Lang; pricing?: Pricing; minStay?: MinStay };
+type Props = { boatSlug: string; boatName: string; maxGuests: number; whatsapp: string; lang?: Lang; pricing?: Pricing; minStay?: MinStay; talep?: boolean };
 
 // Yat sayfasındaki talep alanı: ana yol WhatsApp (hazır mesajla), ikinci yol form.
-export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "tr", pricing, minStay }: Props) {
+export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "tr", pricing, minStay, talep = false }: Props) {
+  const W = talepWords(lang);
   const L = t(lang);
   const fmt = (d: string) => new Date(d + "T00:00:00").toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" });
   const [start, setStart] = useState("");
@@ -27,7 +29,8 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
 
   const en = lang !== "tr";
   const ru = lang === "ru";
-  const q = pricing && start && end ? quote(pricing, start, end) : null;
+  // Talep modunda fiyat hesabı yapılmaz (fiyatlar gizli).
+  const q = !talep && pricing && start && end ? quote(pricing, start, end) : null;
   const pct = pricing?.percent ?? 0;
   const disc = (v: number) => off(v, pct);
   const totalNow = q && q.ok ? (pct ? off(q.total, pct) : q.total) : 0;
@@ -64,12 +67,12 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
     )
   ) : null;
 
-  if (!whatsapp) return <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} />;
+  if (!whatsapp) return <>{talep && <TalepNote lang={lang} className="mb-4" />}<ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} talep={talep} /></>;
 
   function message() {
     const url = `${window.location.origin}${pathFor(lang, `/tekneler/${boatSlug}`)}`;
     const lines = [
-      L.waGreeting(boatName),
+      talep ? W.greeting(boatName) : L.waGreeting(boatName),
       "",
       `${L.waDate}: ${fmt(start)} – ${fmt(end)}`,
       `${L.waGuests}: ${guests}`,
@@ -100,6 +103,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
       <DateRangePicker lang={lang} start={start} end={end} onChange={(a, b) => { setStart(a); setEnd(b); setError(""); }} />
       <MinStayNote minStay={minStay} start={start} end={end} lang={lang} />
       {priceBox}
+      {talep && <TalepNote lang={lang} />}
 
       <div className="flex items-center justify-between rounded-xl border border-navy/15 px-4 py-2.5">
         <span className="text-sm font-medium text-navy">{L.guestCount}</span>
@@ -118,7 +122,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
       <a href={href} onClick={go} target="_blank" rel="noopener"
          className="flex items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 py-4 text-base font-semibold text-white shadow-lg shadow-[#25D366]/30 transition hover:brightness-95 active:scale-[0.99]">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.5z" /></svg>
-        {L.sendWa}
+        {talep ? W.wa : L.sendWa}
       </a>
       <p className="text-center text-xs leading-relaxed text-navy/55">{L.waHelp}</p>
 
@@ -128,7 +132,7 @@ export function RequestPanel({ boatSlug, boatName, maxGuests, whatsapp, lang = "
           <span aria-hidden className="text-navy/50 transition group-open:rotate-180">⌄</span>
         </summary>
         <div className="border-t border-navy/10 p-4">
-          <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} />
+          <ReservationForm boatSlug={boatSlug} boatName={boatName} maxGuests={maxGuests} lang={lang} minStay={minStay} talep={talep} />
         </div>
       </details>
     </div>

@@ -6,11 +6,12 @@ import { DateRangePicker } from "./DateRangePicker";
 import { t, type Lang } from "@/lib/i18n";
 import { MinStayNote } from "./MinStayNote";
 import type { MinStay } from "@/lib/minstay";
+import { talepWords } from "./TalepNote";
 
 const input = "w-full rounded-xl border border-navy/15 bg-white px-3 py-3 text-base text-navy outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/30";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-navy/60";
 
-export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr", minStay }: { boatSlug: string; boatName: string; maxGuests: number; lang?: Lang; minStay?: MinStay }) {
+export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr", minStay, talep = false }: { boatSlug: string; boatName: string; maxGuests: number; lang?: Lang; minStay?: MinStay; talep?: boolean }) {
   const L = t(lang);
   const [t0] = useState(() => Date.now());
   const [pending, begin] = useTransition();
@@ -72,7 +73,7 @@ export function ReservationForm({ boatSlug, boatName, maxGuests, lang = "tr", mi
       </label>
       {result && !result.ok && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">{result.message}</p>}
       <button type="submit" disabled={pending} className="w-full rounded-xl bg-turquoise px-6 py-4 text-base font-semibold text-white transition hover:bg-turquoise-dark disabled:opacity-60">
-        {pending ? L.sending : L.submit}
+        {pending ? L.sending : talep ? talepWords(lang).submit : L.submit}
       </button>
       <p className="text-xs leading-relaxed text-navy/50">{L.formNote}</p>
     </form>

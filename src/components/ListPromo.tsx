@@ -147,7 +147,7 @@ export function ListPromo({ kind, lang, whatsapp, image, offer, tour }: Props) {
       </div>
       <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-turquoise-dark">{t("Kararsız mı kaldınız?", "Can't decide?", "Не можете выбрать?")}</p>
       <p className="font-display mt-2 text-2xl font-semibold leading-tight">{label}</p>
-      <p className="mt-2 text-sm leading-relaxed text-navy/65">{t("Boy, kabin, fiyat ve donanımı tek bakışta görün.", "See length, cabins, price and equipment at a glance.", "Длина, каюты, цена и оснащение — на одном экране.")}</p>
+      <p className="mt-2 text-sm leading-relaxed text-navy/65">{t("Boy, kabin ve donanımı tek bakışta görün.", "See length, cabins and equipment at a glance.", "Длина, каюты и оснащение — на одном экране.")}</p>
       <span className="mt-auto flex items-center justify-center gap-2 rounded-2xl border-2 border-navy px-5 py-3 text-sm font-semibold text-navy transition group-hover:bg-navy group-hover:text-white">
         {t("Yatları karşılaştır", "Compare yachts", "Сравнить яхты")} <Arrow />
       </span>

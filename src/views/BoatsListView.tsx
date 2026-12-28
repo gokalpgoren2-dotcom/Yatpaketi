@@ -15,6 +15,7 @@ import { getContact, getListPromos } from "@/lib/content";
 import { minDaily } from "@/lib/pricing";
 import { getBoats, getCategories, getDestinations } from "@/lib/content";
 import { href, t, type Lang } from "@/lib/i18n";
+import { getSelling } from "@/lib/sales";
 
 export type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
@@ -57,7 +58,12 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
   const en = lang !== "tr";
   const ru = lang === "ru";
   const f: Filters = filtersFrom(sp);
-  const [{ boats: all, sample }, destinations, categories, contact, promos] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang), getContact(), getListPromos()]);
+  const [{ boats: all, sample }, destinations, categories, contact, promos, selling] = await Promise.all([getBoats(lang), getDestinations(lang), getCategories(lang), getContact(), getListPromos(), getSelling()]);
+  // Talep modunda fiyat ve indirim filtreleri, fiyata göre sıralama yok sayılır (fiyatlar gizli).
+  if (!selling) {
+    delete f.min; delete f.max; delete f.indirim;
+    if (f.sirala === "fiyat-artan" || f.sirala === "fiyat-azalan") delete f.sirala;
+  }
   const list = filterBoats(all, f);
   const hasDates = Boolean(one(sp.giris) || one(sp.cikis));
   const base = href(lang, "/tekneler");
@@ -141,7 +147,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-turquoise">{L.listEyebrow}</p>
             <h1 className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] lg:text-6xl">{L.listTitle}</h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 lg:text-lg">
-              {ru ? "Выберите порт, тип яхты и количество гостей; при желании уточните по цене, длине и экипажу." : en ? "Pick a port, boat type and group size; refine with price, length and crew whenever you like." : "Liman, yat tipi ve kişi sayınızı seçin; dilerseniz fiyat, uzunluk ve mürettebatla daraltın."}
+              {selling ? (ru ? "Выберите порт, тип яхты и количество гостей; при желании уточните по цене, длине и экипажу." : en ? "Pick a port, boat type and group size; refine with price, length and crew whenever you like." : "Liman, yat tipi ve kişi sayınızı seçin; dilerseniz fiyat, uzunluk ve mürettebatla daraltın.") : (ru ? "Выберите порт, тип яхты и количество гостей; при желании уточните по длине и экипажу." : en ? "Pick a port, boat type and group size; refine with length and crew whenever you like." : "Liman, yat tipi ve kişi sayınızı seçin; dilerseniz uzunluk ve mürettebatla daraltın.")}
             </p>
             </div>
             {all.length > 0 && (
@@ -303,7 +309,7 @@ export async function BoatsListView({ lang, sp }: { lang: Lang; sp: SP }) {
               <span>{L.fSort}</span>
               <FancySelect
                 compact autoSubmit form="boat-filter" name="sirala" title={L.fSort} defaultValue={f.sirala ?? ""}
-                options={[{ value: "", label: L.sRec }, { value: "fiyat-artan", label: L.sPriceAsc }, { value: "fiyat-azalan", label: L.sPriceDesc }, { value: "yeni", label: L.sNew }, { value: "uzunluk", label: L.sLength }]}
+                options={[{ value: "", label: L.sRec }, ...(selling ? [{ value: "fiyat-artan", label: L.sPriceAsc }, { value: "fiyat-azalan", label: L.sPriceDesc }] : []), { value: "yeni", label: L.sNew }, { value: "uzunluk", label: L.sLength }]}
               />
             </div>
           </div>

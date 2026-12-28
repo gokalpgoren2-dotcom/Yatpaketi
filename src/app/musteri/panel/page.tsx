@@ -80,6 +80,7 @@ export default async function PortalHome() {
     const { data } = await db.from("site_settings").select("value").eq("key", "contact").maybeSingle();
     whatsapp = normalizePhone(String((data?.value as { whatsapp?: string } | null)?.whatsapp ?? ""));
     contactEmail = String((data?.value as { email?: string } | null)?.email ?? "").trim();
+    if (!contactEmail || /gokalpgoren/i.test(contactEmail)) contactEmail = "info@yatpaketi.com";
   } catch { /* numara yoksa düğme gösterilmez */ }
 
   const today = istanbulToday();

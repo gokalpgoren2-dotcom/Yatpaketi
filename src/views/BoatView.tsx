@@ -8,6 +8,8 @@ import { Photo } from "@/components/Photo";
 import { priceLabel } from "@/lib/data";
 import { SEASON_MONTHS, apaText, dailyFor, minDaily, money, monthName, off, vatNote, weeklyFor } from "@/lib/pricing";
 import { offerLabel, offerUntil } from "@/lib/campaigns";
+import { getSelling } from "@/lib/sales";
+import { talepWords } from "@/components/TalepNote";
 import { getReviews } from "@/lib/reviews";
 import { FavButton } from "@/components/FavButton";
 import { RatingLine, ReviewSection } from "@/components/Reviews";
@@ -32,7 +34,9 @@ function Spec({ k, v }: { k: string; v: string }) {
 
 export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
   const L = t(lang);
-  const [{ boat: b, all: boats, sample }, destinations, contact] = await Promise.all([getBoatBySlug(slug, lang), getDestinations(lang), getContact()]);
+  const [{ boat: b, all: boats, sample }, destinations, contact, selling] = await Promise.all([getBoatBySlug(slug, lang), getDestinations(lang), getContact(), getSelling()]);
+  const talep = !selling;
+  const W = talepWords(lang);
   if (!b) notFound();
   const price = priceLabel(b, lang);
   const regions = destinations.filter((d) => b.destinations.includes(d.slug));
@@ -114,7 +118,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
             {/* Telefonda kısa fiyat özeti: ayrıntılar ve tarih seçimi aşağıdaki kutuda */}
             <a href="#talep" className={`mb-8 flex items-center justify-between gap-3 rounded-2xl p-4 ring-1 lg:hidden ${b.offer && minDaily(b) != null ? "bg-[#fff1ee] ring-[#e8453c]/20" : "bg-white ring-navy/10 shadow-sm"}`}>
               <span>
-                <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-navy/45">{lang === "ru" ? "В день, от" : lang !== "tr" ? "Daily from" : "Günlük, başlayan"}</span>
+                <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-navy/45">{talep ? L.price : lang === "ru" ? "В день, от" : lang !== "tr" ? "Daily from" : "Günlük, başlayan"}</span>
                 {minDaily(b) != null ? (
                   <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
                     <span className={`font-display text-2xl font-semibold ${b.offer ? "text-[#c0332b]" : "text-navy"}`}>{money(off(minDaily(b)!, b.offer?.percent), b.currency, lang)}</span>
@@ -123,10 +127,10 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
                     {(b.apa ?? 0) > 0 && <span className="text-xs font-semibold text-amber-800">+%{b.apa} APA</span>}
                   </span>
                 ) : (
-                  <span className="mt-0.5 block text-lg font-semibold text-turquoise-dark">{L.askPrice}</span>
+                  <span className="mt-0.5 block text-lg font-semibold text-turquoise-dark">{talep ? W.price : L.askPrice}</span>
                 )}
               </span>
-              <span className="shrink-0 rounded-full bg-turquoise px-4 py-2.5 text-sm font-semibold text-white">{lang === "ru" ? "Рассчитать цену ↓" : lang !== "tr" ? "Get price ↓" : "Fiyat hesapla ↓"}</span>
+              <span className="shrink-0 rounded-full bg-turquoise px-4 py-2.5 text-sm font-semibold text-white">{talep ? W.jump : lang === "ru" ? "Рассчитать цену ↓" : lang !== "tr" ? "Get price ↓" : "Fiyat hesapla ↓"}</span>
             </a>
 
             <h2 className="font-display text-2xl text-navy">{L.specs}</h2>
@@ -204,7 +208,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
               if (from == null) return (
                 <div>
                   <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-navy/45">{L.price}</p>
-                  <p className="mt-1 text-2xl font-semibold text-turquoise-dark">{L.askPrice}</p>
+                  <p className="mt-1 text-2xl font-semibold text-turquoise-dark">{talep ? W.price : L.askPrice}</p>
                 </div>
               );
               return pct ? (
@@ -236,7 +240,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
                 <p className="mt-0.5 text-[11px] leading-snug text-amber-900/70">{apaText(b.apa!, lang)}</p>
               </div>
             )}
-            {vatNote(b, lang) && <p className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${b.vatMode === "excluded" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>{vatNote(b, lang)}</p>}
+            {!talep && vatNote(b, lang) && <p className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold ${b.vatMode === "excluded" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>{vatNote(b, lang)}</p>}
             {/* Aylara göre günlük fiyatlar */}
             {price && (() => {
               const pct = b.offer?.percent ?? 0;
@@ -275,7 +279,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
               </a>
             )}
             <div className="mt-6 border-t border-navy/10 pt-6">
-              <h2 className="mb-1 text-lg font-semibold text-navy">{L.requestTitle}</h2>
+              <h2 className="mb-1 text-lg font-semibold text-navy">{talep ? W.title : L.requestTitle}</h2>
               {!isDayBoat(b) && (() => {
                 const ms = minStayOf(b);
                 const n = (x: number) => (lang === "ru" ? `${x} ноч.` : lang !== "tr" ? `${x} night${x === 1 ? "" : "s"}` : `${x} gece`);
@@ -285,7 +289,7 @@ export async function BoatView({ lang, slug }: { lang: Lang; slug: string }) {
                 return <p className="mb-4 text-sm text-navy/60">{txt}</p>;
               })()}
               {isDayBoat(b) && <div className="mb-3" />}
-              <RequestPanel boatSlug={b.slug} boatName={b.name} maxGuests={Math.max(b.guests, 1)} whatsapp={contact.whatsapp} lang={lang} pricing={{ showPrice: b.showPrice, priceDaily: b.priceDaily, monthly: b.monthly, weekly: b.weekly, currency: b.currency, percent: b.offer?.percent ?? 0, vatMode: b.vatMode, vatRate: b.vatRate, apa: b.apa ?? 0 }} minStay={isDayBoat(b) ? undefined : minStayOf(b)} />
+              <RequestPanel boatSlug={b.slug} boatName={b.name} maxGuests={Math.max(b.guests, 1)} whatsapp={contact.whatsapp} lang={lang} pricing={{ showPrice: b.showPrice, priceDaily: b.priceDaily, monthly: b.monthly, weekly: b.weekly, currency: b.currency, percent: b.offer?.percent ?? 0, vatMode: b.vatMode, vatRate: b.vatRate, apa: b.apa ?? 0 }} minStay={isDayBoat(b) ? undefined : minStayOf(b)} talep={talep} />
             </div>
           </aside>
         </div>

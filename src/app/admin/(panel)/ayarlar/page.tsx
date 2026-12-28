@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/admin";
 import { Notice, SubmitButton } from "@/components/admin/FormBits";
 import { formatPhone, normalizePhone } from "@/lib/phone";
-import { removeInstagram, saveContact, saveGate, saveInstagram, testNotifyMail, testRequestMail } from "./actions";
+import { removeInstagram, saveContact, saveGate, saveInstagram, saveSales, testNotifyMail, testRequestMail } from "./actions";
 import { igStatus } from "@/lib/instagram";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,8 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const closed = !!(g.data?.value as { closed?: boolean } | null)?.closed;
   const gp = await supabase.from("private_settings").select("value").eq("key", "gate").maybeSingle();
   const hasPw = !!(gp.data?.value as { password?: string } | null)?.password;
+  const sm = await supabase.from("site_settings").select("value").eq("key", "sales").maybeSingle();
+  const selling = (sm.data?.value as { selling?: boolean } | null)?.selling === true;
   const pt = await supabase.from("private_settings").select("key").limit(1);
   const igTable = !pt.error;
   return (
@@ -42,6 +44,19 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         </div>
         <SubmitButton>Kaydet</SubmitButton>
       </form>
+      <form action={saveSales} className={`mt-6 space-y-4 rounded-2xl p-5 shadow-sm ${selling ? "bg-white" : "bg-sky-50 ring-1 ring-sky-200"}`}>
+        <h2 className="font-semibold">Fiyat ve rezervasyon <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold text-white ${selling ? "bg-emerald-600" : "bg-sky-600"}`}>{selling ? "Satış modu açık" : "Talep modu açık"}</span></h2>
+        <p className="-mt-2 text-sm text-navy/60">Talep modunda sitede fiyat, indirim ve kampanya görünmez; ziyaretçiler yalnızca teklif ister (WhatsApp ya da form). Girdiğiniz fiyatlar silinmez, satış moduna geçince hepsi geri gelir. Sayfalar ve Google kayıtları iki modda da aynı kalır.</p>
+        <label className="flex items-start gap-3 text-base">
+          <input type="radio" name="mode" value="talep" defaultChecked={!selling} className="mt-1 h-5 w-5 accent-turquoise" />
+          <span><b>Talep modu</b><span className="block text-sm text-navy/60">Fiyatlar gizli, &quot;Teklif iste&quot; görünür. &quot;Rezervasyonlar yakında açılacaktır&quot; notu çıkar.</span></span>
+        </label>
+        <label className="flex items-start gap-3 text-base">
+          <input type="radio" name="mode" value="satis" defaultChecked={selling} className="mt-1 h-5 w-5 accent-turquoise" />
+          <span><b>Satış modu</b><span className="block text-sm text-navy/60">Fiyatlar, fiyat tablosu, indirimler ve kampanyalar görünür.</span></span>
+        </label>
+        <SubmitButton>Kaydet</SubmitButton>
+      </form>
       <form action={saveContact} className="mt-6 space-y-4 rounded-2xl bg-white p-5 shadow-sm">
         <h2 className="font-semibold">İletişim bilgileri</h2>
         <div>
@@ -55,7 +70,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         </div>
         <div>
           <label htmlFor="email" className={lab}>E-posta</label>
-          <input id="email" name="email" type="email" defaultValue={v.email ?? ""} className={input} />
+          <input id="email" name="email" type="email" defaultValue={!v.email || /gokalpgoren/i.test(v.email) ? "info@yatpaketi.com" : v.email} placeholder="info@yatpaketi.com" className={input} />
         </div>
         <h2 className="pt-3 font-semibold">Sosyal medya</h2>
         <p className="-mt-2 text-xs text-navy/50">Kullanıcı adını (ör. yatpaketi) ya da sayfanın tam adresini yazabilirsiniz. Boş bırakılan sitede görünmez. Sitenin alt kısmında ve İletişim sayfasında çıkar.</p>

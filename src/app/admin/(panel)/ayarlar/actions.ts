@@ -4,7 +4,7 @@ import { sendMail, adminMail, wrap } from "@/lib/mailer";
 import { notifyAdmin } from "@/lib/notify";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { normalizePhone } from "@/lib/phone";
 import { igCheck } from "@/lib/instagram";
@@ -98,6 +98,19 @@ export async function saveGate(formData: FormData) {
     const r = await supabase.from("private_settings").upsert({ key: "gate", value: { password }, updated_at: now });
     if (r.error) back("error", "Mod kaydedildi ama şifre kaydedilemedi: " + r.error.message);
   }
+  revalidatePath("/", "layout");
+  back("saved");
+}
+
+// ---- Satış modu / Talep modu ----
+// Talep modu: sitede fiyat, indirim ve kampanya görünmez; ziyaretçi teklif ister. Satış modu: fiyatlar eskisi gibi görünür.
+// Veritabanındaki fiyatlar hiç değişmez, yalnızca gösterim değişir.
+export async function saveSales(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const selling = formData.get("mode") === "satis";
+  const { error } = await supabase.from("site_settings").upsert({ key: "sales", value: { selling }, updated_at: new Date().toISOString() });
+  if (error) back("error", "Kaydedilemedi: " + error.message);
+  revalidateTag("icerik");
   revalidatePath("/", "layout");
   back("saved");
 }

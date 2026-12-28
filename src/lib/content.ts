@@ -10,6 +10,7 @@ import { t, type Lang } from "./i18n";
 import RU_BOATS from "./ru-boats.json";
 import { readMinStay } from "./minstay";
 import { yatla } from "./yat";
+import { hidePrices, readSellingNow } from "./sales";
 
 // ---- Rusça (site /ru): veritabanındaki Türkçe/İngilizce adların karşılıkları ----
 const CAT_RU: Record<string, string> = {
@@ -174,12 +175,15 @@ const BOAT_SELECT =
 
 // Yayındaki yatlar. Supabase tanımlı değilse örnek yatlar (sample: true) döner.
 async function getBoatsRaw(lang: Lang = "tr"): Promise<{ boats: Boat[]; sample: boolean }> {
-  if (!supabaseConfigured()) return { boats: sampleBoats, sample: true };
+  // Talep modunda (Ayarlar'dan satış modu açılana kadar) fiyat ve kampanyalar burada silinir; hiçbir sayfaya gitmez.
+  const selling = await readSellingNow();
+  if (!supabaseConfigured()) return { boats: selling ? sampleBoats : sampleBoats.map(hidePrices), sample: true };
   try {
     const { data, error } = await db().from("boats").select(BOAT_SELECT).eq("is_published", true).order("sort_order").order("created_at", { ascending: false });
     if (error) throw error;
     const [offers, ratings] = await Promise.all([getOffers(), getRatings()]);
-    return { boats: (data ?? []).map((r) => { const b = mapBoat(r, lang); return { ...b, offer: offers[b.slug] ?? null, rating: ratings[b.slug] ?? null }; }), sample: false };
+    const list = (data ?? []).map((r) => { const b = mapBoat(r, lang); return { ...b, offer: offers[b.slug] ?? null, rating: ratings[b.slug] ?? null }; });
+    return { boats: selling ? list : list.map(hidePrices), sample: false };
   } catch {
     return { boats: [], sample: false };
   }
@@ -218,17 +222,20 @@ export async function getCategoryNames(lang: Lang = "tr"): Promise<string[]> {
 }
 
 // ---- İletişim ayarları (Panel > Ayarlar) ----
+// Sitede görünen e-posta. Ayarlar'da boşsa ya da eski kişisel adres duruyorsa markanın adresi gösterilir (kullanıcı isteği, 28 Ara 2026).
+export const SITE_EMAIL = "info@yatpaketi.com";
+const siteEmail = (v?: string | null) => { const e = (v ?? "").trim(); return !e || /gokalpgoren/i.test(e) ? SITE_EMAIL : e; };
 export type Contact = { phone: string; whatsapp: string; email: string; instagram: string; tiktok: string; linkedin: string };
 
 async function getContactRaw(): Promise<Contact> {
   // TikTok ve LinkedIn henüz açılmadı: Ayarlar'dan girilene kadar örnek adresler görünür.
-  const empty = { phone: "", whatsapp: "", email: "", instagram: "https://www.instagram.com/yatpaketi/", tiktok: "https://www.tiktok.com/@yatpaketi", linkedin: "https://www.linkedin.com/company/yatpaketi/" };
+  const empty = { phone: "", whatsapp: "", email: SITE_EMAIL, instagram: "https://www.instagram.com/yatpaketi/", tiktok: "https://www.tiktok.com/@yatpaketi", linkedin: "https://www.linkedin.com/company/yatpaketi/" };
   if (!supabaseConfigured()) return empty;
   try {
     const { data } = await db().from("site_settings").select("value").eq("key", "contact").maybeSingle();
     const v = (data?.value ?? {}) as Partial<Contact>;
     return {
-      phone: normalizePhone(v.phone ?? ""), whatsapp: normalizePhone(v.whatsapp ?? ""), email: v.email ?? "",
+      phone: normalizePhone(v.phone ?? ""), whatsapp: normalizePhone(v.whatsapp ?? ""), email: siteEmail(v.email),
       // Instagram adresi girilmediyse markanın hesabı gösterilir
       instagram: v.instagram || empty.instagram, tiktok: v.tiktok ?? empty.tiktok, linkedin: v.linkedin ?? empty.linkedin,
     };
