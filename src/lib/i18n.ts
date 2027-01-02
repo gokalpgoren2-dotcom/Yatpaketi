@@ -1,3 +1,4 @@
+import { LANDING_PATHS } from "./landing-slugs";
 export type Lang = "tr" | "en" | "ru";
 export const LANGS: Lang[] = ["tr", "en", "ru"];
 
@@ -28,7 +29,7 @@ export function switchPath(path: string, to: Lang): string {
   const bare = cur === "tr" ? path : path === `/${cur}` ? "/" : path.slice(cur.length + 1);
   if (to === "tr") return bare;
   // Karşılığı olmayan sayfalardan (blog vb.) o dilin ana sayfasına gidilir.
-  const ok = bare === "/" || EN_PAGES.some((p) => bare === p || bare.startsWith(p + "/"));
+  const ok = bare === "/" || LANDING_PATHS.includes(bare) || EN_PAGES.some((p) => bare === p || bare.startsWith(p + "/"));
   return ok ? href(to, bare) : `/${to}`;
 }
 

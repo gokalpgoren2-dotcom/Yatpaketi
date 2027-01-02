@@ -65,7 +65,7 @@ export async function postMetadata(kind: PostKind, slug: string, lang: Lang = "t
         ? `${n}-дневный маршрут ${R.loop ? `из ${R.from} и обратно` : `${R.from} – ${R.to}`}${via ? `: ${via}` : ""}. Программа по дням, бухты и подходящие яхты.`
         : lang === "en"
           ? `${n}-day blue cruise ${R.loop ? `from and back to ${R.from}` : `from ${R.from} to ${R.to}`}${via ? ` via ${via}` : ""}. Day-by-day plan, coves and yachts for this route.`
-          : `${R.loop ? `${R.from} çıkışlı ve dönüşlü` : `${R.from}'dan ${R.to}'a`} ${n} günlük mavi tur${via ? `: ${via}` : ""}. Gün gün program, koylar ve bu rotaya uygun gulet ve yatlar.`;
+          : `${R.loop ? `${R.from} çıkışlı ve dönüşlü` : `${R.from} – ${R.to} arası`} ${n} günlük mavi tur${via ? `: ${via}` : ""}. Gün gün program, koylar ve bu rotaya uygun gulet ve yatlar.`;
     }
   }
   return {
