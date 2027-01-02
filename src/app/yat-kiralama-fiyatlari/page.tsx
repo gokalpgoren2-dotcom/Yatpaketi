@@ -15,9 +15,9 @@ export const revalidate = 300;
 // "tekne kiralama fiyatları", "gulet kiralama fiyatları", "yat kiralama fiyatları" aramaları için.
 // Tablodaki tüm sayılar yayındaki yatların aylık fiyatlarından otomatik hesaplanır (Euro fiyatlı yatlar).
 export const metadata: Metadata = {
-  title: { absolute: "Yat ve Tekne Kiralama Fiyatları | Gulet, Motoryat, Katamaran | Yatpaketi" },
+  title: { absolute: "Yat ve Tekne Kiralama Fiyatları 2027 | Gulet, Mavi Tur Fiyatları | Yatpaketi" },
   description:
-    "Gulet, motoryat, yelkenli ve lüks yat kiralama fiyatları: yat tipine, limana ve sezona göre günlük başlayan fiyatlar. Göcek, Fethiye, Bodrum, Marmaris ve Bozburun tekne kiralama fiyatlarını karşılaştırın.",
+    "2027 yat ve tekne kiralama fiyatları: gulet kiralama, mavi tur, motoryat, yelkenli ve lüks yat fiyatları yat tipine, limana ve sezona göre. Göcek, Fethiye, Bodrum, Marmaris ve Bozburun için teklif alın.",
   alternates: { canonical: "/yat-kiralama-fiyatlari" },
 };
 
@@ -43,12 +43,12 @@ export default async function PricesPage() {
   const [{ boats }, cats, ports, selling] = await Promise.all([getBoats("tr"), getCategories("tr"), getDestinations("tr"), getSelling()]);
   const FAQ = faq(selling);
   // Talep modu: fiyat yok; yat tipi ve liman listesi yat sayılarıyla, "teklif isteyin" ile gösterilir.
-  const typeList = cats.map((c) => ({ c, n: boats.filter((b) => b.type === c.name).length })).filter((x) => x.n > 0);
+  // Yayında yatı olmayan tipler de (ör. yelkenli) listede kalır: "talep üzerine" yazar, iletişime gider.
+  const typeList = cats.map((c) => ({ c, n: boats.filter((b) => b.type === c.name).length }));
   const portList = ports.map((d) => ({ d, n: boatsFor(boats, d.slug).length })).filter((x) => x.n > 0);
   const priced = boats.filter((b) => eur(b) && minDaily(b) != null);
   const byType = cats
     .map((c) => ({ c, list: priced.filter((b) => b.type === c.name) }))
-    .filter((x) => x.list.length > 0)
     .map(({ c, list }) => ({ c, n: list.length, seasons: SEASONS.map((s) => seasonFrom(list, s.months)) }));
   const byPort = ports
     .map((d) => ({ d, list: boatsFor(priced, d.slug) }))
@@ -81,16 +81,16 @@ export default async function PricesPage() {
           {!selling && (
             <>
               <TalepNote lang="tr" />
-              {typeList.length > 0 && (
+              {typeList.some((x) => x.n > 0) && (
                 <section className="mt-10">
                   <h2 className="font-display text-2xl text-navy">Yat tipine ve sezona göre fiyatlar</h2>
                   <p className="mt-2 text-sm text-navy/60">Fiyat için teklif isteyin. Teklif; tarihinize, gece ve misafir sayınıza göre hazırlanır.</p>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {typeList.map(({ c, n }) => (
                       <li key={c.slug}>
-                        <Link href={`/tekne-tipleri/${c.slug}`} className="block rounded-2xl bg-mist px-5 py-4 ring-1 ring-navy/5 hover:ring-turquoise/60">
+                        <Link href={n > 0 ? `/tekne-tipleri/${c.slug}` : "/iletisim"} className="block rounded-2xl bg-mist px-5 py-4 ring-1 ring-navy/5 hover:ring-turquoise/60">
                           <span className="font-display text-lg text-navy">{c.name} kiralama</span>
-                          <span className="mt-1 block text-sm text-navy/65">{n} yat · fiyat için teklif isteyin</span>
+                          <span className="mt-1 block text-sm text-navy/65">{n > 0 ? `${n} yat · fiyat için teklif isteyin` : "Talep üzerine · size uygun yatı bulalım"}</span>
                         </Link>
                       </li>
                     ))}
@@ -115,7 +115,7 @@ export default async function PricesPage() {
               )}
             </>
           )}
-          {selling && byType.length > 0 && (
+          {selling && byType.some((x) => x.n > 0) && (
             <section>
               <h2 className="font-display text-2xl text-navy">Yat tipine ve sezona göre fiyatlar</h2>
               <p className="mt-2 text-sm text-navy/60">Günlük, başlayan fiyatlar. KDV ve fiyata dahil olanlar yata göre değişir.</p>
@@ -130,8 +130,8 @@ export default async function PricesPage() {
                   <tbody>
                     {byType.map(({ c, n, seasons }) => (
                       <tr key={c.slug} className="border-t border-navy/10">
-                        <td className="px-4 py-3"><Link href={`/tekne-tipleri/${c.slug}`} className="font-medium text-navy hover:text-turquoise-dark">{c.name} kiralama</Link><span className="block text-xs text-navy/50">{n} yat</span></td>
-                        {seasons.map((v, i) => <td key={i} className="px-4 py-3 text-navy/80">{m(v)}</td>)}
+                        <td className="px-4 py-3"><Link href={n > 0 ? `/tekne-tipleri/${c.slug}` : "/iletisim"} className="font-medium text-navy hover:text-turquoise-dark">{c.name} kiralama</Link><span className="block text-xs text-navy/50">{n > 0 ? `${n} yat` : "talep üzerine"}</span></td>
+                        {n > 0 ? seasons.map((v, i) => <td key={i} className="px-4 py-3 text-navy/80">{m(v)}</td>) : <td colSpan={SEASONS.length} className="px-4 py-3 text-navy/60">Fiyat için teklif isteyin</td>}
                       </tr>
                     ))}
                   </tbody>

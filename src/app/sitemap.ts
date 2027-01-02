@@ -3,6 +3,7 @@ import { getBoats, getCategories, getDestinations } from "@/lib/content";
 import { boatsFor } from "@/lib/data";
 import { getPosts, type PostKind } from "@/lib/posts";
 import { postHref } from "@/components/PostCard";
+import { LANDING_SLUGS, landingLangs } from "@/lib/landings";
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.yatpaketi.com").replace(/\/$/, "");
 
@@ -47,6 +48,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const list = PAGES.map((p) => entry(p, p === "/" ? 1 : 0.7));
   // Yalnızca Türkçe olan tanıtım sayfaları
   for (const p of ["/mavi-tur", "/yat-kiralama-fiyatlari"]) list.push(entry(p, 0.8, new Date(), []));
+  // Arama kelimesi sayfaları (src/lib/landings.ts), İngilizce/Rusça sürümleriyle
+  for (const s of LANDING_SLUGS) list.push(entry(`/${s}`, 0.8, new Date(), [...landingLangs(s)]));
   if (!sample) {
     for (const b of boats) list.push(entry(`/tekneler/${b.slug}`, 0.8, b.addedAt ? new Date(b.addedAt) : new Date()));
     // Yalnızca yatı olan liman sayfaları (boş olanlar Google'a kapalı)

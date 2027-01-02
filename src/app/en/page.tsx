@@ -7,7 +7,7 @@ import { orgLd } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: { absolute: "Yacht & Gulet Charter in Türkiye | Göcek, Fethiye, Bodrum | Yatpaketi" },
+  title: { absolute: "Yacht Charter Turkey | Gulet Charter in Göcek, Fethiye, Bodrum | Yatpaketi" },
   description: "Discover Türkiye's most beautiful bays on a gulet, motor yacht, catamaran or sailing yacht. Send your blue voyage reservation request.",
   alternates: { canonical: "/en", languages: { tr: "/", en: "/en", ru: "/ru" } },
   openGraph: { type: "website", siteName: "yatpaketi", locale: "en_GB" },

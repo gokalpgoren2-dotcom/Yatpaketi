@@ -43,6 +43,8 @@ export function Hero({ home, destinations, categories = [], lang = "tr", whatsap
       <div className={`pointer-events-none mx-auto w-full px-5 pt-6 sm:pt-10 lg:pt-12 ${home.heroImage ? "max-w-4xl pb-6 sm:pb-10 lg:pb-14" : "max-w-4xl pb-6 sm:pb-[17rem] lg:max-w-7xl lg:px-10 lg:pb-12"}`}>
        <div className={home.heroImage ? "" : "lg:max-w-[34rem] lg:text-left"}>
         <h1 className="fade-up font-[family-name:var(--font-urbanist),var(--font-inter),sans-serif] text-[2.05rem] font-bold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(6,38,75,0.45)] sm:text-5xl lg:text-[3.3rem]" style={delay(0)}>
+          {/* Arama için ana başlığın başında anahtar kelime; panelde yazılan büyük başlık aynen altında kalır */}
+          <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.22em] text-turquoise [text-shadow:none] sm:mb-3 sm:text-xs">{ru ? "Аренда яхт и гулетов" : en ? "Yacht & gulet charter" : "Yat kiralama ve mavi tur"}</span>
           {home.title}
         </h1>
         <p className={`fade-up mt-2.5 max-w-xl text-sm leading-relaxed sm:mt-5 sm:text-base text-white/90 [text-shadow:0_1px_12px_rgba(6,38,75,0.5)] lg:text-lg ${home.heroImage ? "mx-auto" : "mx-auto lg:mx-0"}`} style={delay(0.12)}>

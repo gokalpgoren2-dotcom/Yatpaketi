@@ -17,6 +17,7 @@ import { regionText } from "@/lib/regions";
 import { RegionPage, RegionsIndex } from "./RegionPage";
 import { RoutePage, RoutesIndex } from "./RoutePage";
 import { GuideArticle } from "./GuideArticle";
+import { routeInfo } from "@/lib/routes";
 
 export async function ListPage({ kind, eyebrow, title, intro, empty, lang = "tr" }: { kind: PostKind; eyebrow: string; title: string; intro: string; empty: string; lang?: Lang }) {
   const posts = await getPosts(kind, undefined, lang);
@@ -43,12 +44,35 @@ export async function ListPage({ kind, eyebrow, title, intro, empty, lang = "tr"
 export async function postMetadata(kind: PostKind, slug: string, lang: Lang = "tr"): Promise<Metadata> {
   const p = await getPost(kind, slug, lang);
   if (!p) return {};
-  const desc = p.seoDescription || p.excerpt || undefined;
+  let title = p.seoTitle || p.title;
+  let desc = p.seoDescription || p.excerpt || undefined;
+  // Rota sayfaları: başlık yalnızca "Bodrum - Göcek" olunca Google gün listesinden "1. Bodrum" gibi bir başlık uyduruyordu.
+  // Panelde SEO başlığı girilmemişse başlık ve açıklama rotanın kendi bilgisinden yazılır.
+  if (kind === "route") {
+    const R = routeInfo(p, lang);
+    const n = R.days.length || 7;
+    const stops = R.chart.filter((s) => s !== R.from && s !== R.to).slice(0, 4);
+    if (!p.seoTitle) {
+      title = lang === "ru"
+        ? `Маршрут ${p.title}: голубой круиз на яхте, ${n} дней`
+        : lang === "en"
+          ? `${p.title} Blue Cruise Route: ${n}-Day Yacht & Gulet Itinerary`
+          : `${p.title} Mavi Tur Rotası: ${n} Günlük Yat ve Tekne Programı`;
+    }
+    if (!p.seoDescription) {
+      const via = stops.join(", ");
+      desc = lang === "ru"
+        ? `${n}-дневный маршрут ${R.loop ? `из ${R.from} и обратно` : `${R.from} – ${R.to}`}${via ? `: ${via}` : ""}. Программа по дням, бухты и подходящие яхты.`
+        : lang === "en"
+          ? `${n}-day blue cruise ${R.loop ? `from and back to ${R.from}` : `from ${R.from} to ${R.to}`}${via ? ` via ${via}` : ""}. Day-by-day plan, coves and yachts for this route.`
+          : `${R.loop ? `${R.from} çıkışlı ve dönüşlü` : `${R.from}'dan ${R.to}'a`} ${n} günlük mavi tur${via ? `: ${via}` : ""}. Gün gün program, koylar ve bu rotaya uygun gulet ve yatlar.`;
+    }
+  }
   return {
-    title: p.seoTitle || p.title,
+    title,
     description: desc,
     alternates: { canonical: postHref(p, lang) },
-    openGraph: { title: p.seoTitle || p.title, description: desc, images: p.cover ? [p.cover] : undefined, type: "article" },
+    openGraph: { title, description: desc, images: p.cover ? [p.cover] : undefined, type: "article" },
   };
 }
 

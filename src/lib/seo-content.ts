@@ -9,7 +9,7 @@ export const PORT_SEO: Record<string, SeoBlock> = {
       "Göcek, Fethiye Körfezi'nin korunaklı koylarıyla mavi turun en sevilen çıkış noktalarından biridir. 12 Adalar, Yassıca Adaları, Bedri Rahmi Koyu, Tersane Adası ve Boynuzbükü gibi duraklar kısa seyir mesafesindedir; bu yüzden hem birkaç günlük kısa tatiller hem de haftalık mavi yolculuk için uygundur.",
       "Göcek çıkışlı yat kiralama seçeneklerinde gulet, motoryat, yelkenli, katamaran ve lüks yatlar bulunur. Yatların çoğu kaptan ve mürettebatla kiralanır. Fiyatlar günlük olarak verilir; Nisan, Mayıs, Ekim ve Kasım düşük sezon, Temmuz ve Ağustos yüksek sezondur. Dalaman Havalimanı'na yakınlığı da Göcek'i ulaşım açısından kolay bir başlangıç noktası yapar.",
     ],
-    links: [["Göcek Körfezi ve 12 Adalar rotası", "/rotalar/gocek-korfezi-12-adalar"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Mavi tur", "/mavi-tur"]],
+    links: [["Göcek Körfezi ve 12 Adalar rotası", "/rotalar/gocek-korfezi-12-adalar"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Mavi tur", "/mavi-tur"], ["Göcek gulet kiralama", "/gocek-gulet-kiralama"], ["Göcek koyları", "/gocek-koylari"]],
   },
   fethiye: {
     title: "Fethiye'de yat kiralama",
@@ -17,7 +17,7 @@ export const PORT_SEO: Record<string, SeoBlock> = {
       "Fethiye çıkışlı yat kiralamada rota çoğu zaman Ölüdeniz, Kelebekler Vadisi, Gemiler Adası ve Göcek koylarına uzanır. Daha uzun bir mavi yolculukta Kaş ve Kekova'ya, batıda ise Ekincik ve Bozburun'a kadar gidilebilir.",
       "Fethiye'de gulet kiralama ve motoryat kiralama en çok tercih edilen seçeneklerdir. Kabinli yatlarda konaklamalı bir yat tatili yapılır; kaptan, mürettebat ve yemek düzeni yata göre değişir ve her yatın sayfasında yazar. Fiyatlar sezona göre günlük olarak hesaplanır.",
     ],
-    links: [["Fethiye – Kekova rotası", "/rotalar/fethiye-kekova"], ["Motoryat kiralama", "/tekne-tipleri/motoryat"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Mavi tur", "/mavi-tur"]],
+    links: [["Fethiye – Kekova rotası", "/rotalar/fethiye-kekova"], ["Motoryat kiralama", "/tekne-tipleri/motoryat"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Mavi tur", "/mavi-tur"], ["Fethiye gulet kiralama", "/fethiye-gulet-kiralama"], ["Fethiye motoryat kiralama", "/fethiye-motoryat-kiralama"], ["Fethiye koyları", "/fethiye-koylari"]],
   },
   bodrum: {
     title: "Bodrum'da yat kiralama",
@@ -25,7 +25,7 @@ export const PORT_SEO: Record<string, SeoBlock> = {
       "Bodrum, Gökova Körfezi'nin sakin koylarına, Datça Yarımadası'na ve Yunan adalarına açılan bir mavi tur limanıdır. Orak Adası, Karaada ve Gökova'nın koyları kısa rotalarda; Knidos, Datça ve Kos uzun rotalarda sık uğranan duraklardır.",
       "Bodrum yat kiralama seçenekleri arasında geleneksel guletler, hızlı motoryatlar ve lüks yatlar bulunur. Bodrum gulet kiralama özellikle kalabalık aile ve arkadaş grupları için tercih edilir. Milas-Bodrum Havalimanı'na yakınlığı ulaşımı kolaylaştırır.",
     ],
-    links: [["Bodrum – Gökova rotası", "/rotalar/bodrum-gokova-korfezi-rotasi"], ["Bodrum – Yunan adaları rotası", "/rotalar/bodrum-yunan-adalari"], ["Lüks yat kiralama", "/tekne-tipleri/luks-yat"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"]],
+    links: [["Bodrum – Gökova rotası", "/rotalar/bodrum-gokova-korfezi-rotasi"], ["Bodrum – Yunan adaları rotası", "/rotalar/bodrum-yunan-adalari"], ["Lüks yat kiralama", "/tekne-tipleri/luks-yat"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Bodrum gulet kiralama", "/bodrum-gulet-kiralama"], ["Bodrum koyları", "/bodrum-koylari"]],
   },
   marmaris: {
     title: "Marmaris'te yat kiralama",
@@ -33,7 +33,7 @@ export const PORT_SEO: Record<string, SeoBlock> = {
       "Marmaris, Hisarönü ve Orhaniye koylarına, Datça Yarımadası'na ve Ekincik üzerinden Dalyan'a uzanan rotaların çıkış noktasıdır. Kumlubük, Turunç, Selimiye ve Bozburun gibi duraklar Marmaris'ten başlayan mavi turun klasikleridir.",
       "Marmaris yat kiralama seçeneklerinde gulet, motoryat ve yelkenli yatlar bulunur. Konaklamalı mavi yolculuk için kabinli yatlar, daha hızlı ve kısa bir deniz tatili için motoryatlar tercih edilir. Fiyatlar her yatın sayfasında aylara göre görünür.",
     ],
-    links: [["Marmaris – Hisarönü rotası", "/rotalar/marmaris-hisaronu-korfezi"], ["Marmaris – Ekincik – Fethiye rotası", "/rotalar/marmaris-ekincik-fethiye"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Mavi tur", "/mavi-tur"]],
+    links: [["Marmaris – Hisarönü rotası", "/rotalar/marmaris-hisaronu-korfezi"], ["Marmaris – Ekincik – Fethiye rotası", "/rotalar/marmaris-ekincik-fethiye"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Mavi tur", "/mavi-tur"], ["Marmaris gulet kiralama", "/marmaris-gulet-kiralama"], ["Selimiye ve Orhaniye", "/selimiye-orhaniye-yat-kiralama"]],
   },
   bozburun: {
     title: "Bozburun'da yat kiralama ve yat tatili",
@@ -41,7 +41,7 @@ export const PORT_SEO: Record<string, SeoBlock> = {
       "Bozburun, gulet ustalarının köyü olarak bilinir ve sakin limanıyla huzurlu bir yat tatili için iyi bir başlangıç noktasıdır. Söğüt, Selimiye, Bozukkale ve Sömbeki Koyu çevredeki en sevilen duraklardır.",
       "Bozburun gulet kiralama ve Bozburun yat tatili, kalabalıktan uzak koylarda yüzmek ve yavaş bir tempoda seyretmek isteyenler için uygundur. Rotalar Hisarönü Körfezi'ne, Datça'ya ve Bodrum'a kadar uzatılabilir.",
     ],
-    links: [["Bozburun – Hisarönü rotası", "/rotalar/bozburun-hisaronu-korfezi"], ["Bozburun – Bodrum rotası", "/rotalar/bozburun-bodrum"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"]],
+    links: [["Bozburun – Hisarönü rotası", "/rotalar/bozburun-hisaronu-korfezi"], ["Bozburun – Bodrum rotası", "/rotalar/bozburun-bodrum"], ["Gulet kiralama", "/tekne-tipleri/gulet"], ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"], ["Bozburun gulet kiralama", "/bozburun-gulet-kiralama"], ["Bozburun koyları", "/bozburun-koylari"]],
   },
   "kas-kekova": {
     title: "Kaş ve Kekova'da yat kiralama",

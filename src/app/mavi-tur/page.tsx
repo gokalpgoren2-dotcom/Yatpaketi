@@ -13,9 +13,9 @@ export const revalidate = 300;
 // "mavi tur", "tekne tatili", "deniz tatili", "mavi yolculuk" aramaları için tanıtım sayfası.
 // Görünen metinde "yat" yazılır; "tekne" yalnızca Google başlık ve açıklamasında geçer.
 export const metadata: Metadata = {
-  title: { absolute: "Mavi Tur ve Tekne Tatili | Gulet ile Mavi Yolculuk | Yatpaketi" },
+  title: { absolute: "Mavi Tur (Mavitur) ve Mavi Yolculuk | Tekne, Yat ve Gulet Tatili | Yatpaketi" },
   description:
-    "Mavi tur nedir, nereden başlar, ne kadar sürer? Göcek, Fethiye, Bodrum, Marmaris ve Bozburun çıkışlı gulet ve yatlarla tekne tatili ve deniz tatili seçenekleri, rotalar ve fiyatlar.",
+    "Mavi tur nedir, nereden başlar, ne kadar sürer? Göcek, Fethiye, Bodrum, Marmaris ve Bozburun çıkışlı gulet ve yatlarla mavi yolculuk, tekne tatili, yat tatili ve deniz tatili: rotalar ve teklif.",
   alternates: { canonical: "/mavi-tur" },
 };
 
@@ -26,7 +26,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
     h: "Mavi tur nedir?",
     p: [
       "Mavi tur ya da mavi yolculuk, Ege ve Akdeniz kıyılarında bir yatla koy koy dolaşarak yapılan tatildir. Gün içinde berrak koylarda yüzer, öğle ve akşam yemeklerini güvertede yer, geceyi sakin bir koyda ya da küçük bir limanda geçirirsiniz. Yat, her gün başka bir manzaraya uyandığınız yüzen bir otel gibidir.",
-      "Klasik mavi tur, kabinli guletlerle yapılır. Motoryat, yelkenli ve katamaranlarla da aynı rotalarda yat tatili yapmak mümkündür.",
+      "Klasik mavi tur, kabinli guletlerle yapılır; bu yüzden gulet tatili olarak da bilinir. Motoryat, yelkenli ve katamaranlarla da aynı rotalarda yat tatili yapmak mümkündür. Aramalarda bazen bitişik olarak \"mavitur\" diye de yazılır.",
     ],
   },
   {
@@ -66,6 +66,11 @@ const LINKS: [string, string][] = [
   ["Motoryat kiralama", "/tekne-tipleri/motoryat"],
   ["Klasik mavi tur rotaları", "/rotalar"],
   ["Yat kiralama fiyatları", "/yat-kiralama-fiyatlari"],
+  ["Haftalık yat kiralama", "/haftalik-tekne-kiralama"],
+  ["Göcek koyları", "/gocek-koylari"],
+  ["Aileyle yat tatili", "/aile-ile-yat-tatili"],
+  ["Uygun fiyatlı yat tatili", "/ucuz-tekne-tatili"],
+  ["Muğla yat kiralama", "/mugla-tekne-kiralama"],
 ];
 
 export default async function MaviTurPage() {

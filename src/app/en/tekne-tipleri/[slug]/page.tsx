@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = (await getCategories("en")).find((x) => x.slug === slug);
   if (!c) return {};
   return {
-    title: `${c.name} Charter in Türkiye | Göcek, Fethiye, Bodrum`,
+    title: ({ gulet: "Gulet Charter Turkey | Göcek, Fethiye, Bodrum, Marmaris", "luks-yat": "Luxury Yacht Charter Turkey | Göcek, Bodrum, Fethiye", yelkenli: "Sailing Yacht & Catamaran Charter Turkey | Göcek, Marmaris", motoryat: "Motor Yacht Charter Turkey | Göcek, Fethiye, Bodrum" } as Record<string, string>)[c.slug] ?? `${c.name} Charter in Turkey | Göcek, Fethiye, Bodrum`,
     description: `${c.name} charter options and boats in Türkiye.`,
     alternates: { canonical: `/en/tekne-tipleri/${c.slug}`, languages: { tr: `/tekne-tipleri/${c.slug}`, en: `/en/tekne-tipleri/${c.slug}`, ru: `/ru/tekne-tipleri/${c.slug}` } },
   };

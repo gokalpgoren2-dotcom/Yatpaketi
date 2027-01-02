@@ -1,11 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RouteChart } from "./RouteChart";
 import { ROUTE_UI } from "@/lib/route-ui";
 import type { CardData } from "@/lib/routes";
 import type { Lang } from "@/lib/i18n";
+
+// Kart haritası ekrana yaklaşınca çizilir. Her harita büyük bir SVG olduğu için hepsi sayfanın içine gömülünce
+// rota sayfaları 1 MB'ı geçiyor, telefonda yavaş açılıyordu. Çizilene kadar aynı renkte sade bir deniz zemini görünür.
+function LazyChart({ r, label }: { r: CardData; label: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setShow(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setShow(true); io.disconnect(); } }, { rootMargin: "400px 200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  if (show) return <RouteChart id={`c-${r.slug}`} stops={r.chart} loop={r.loop} compact label={label} />;
+  return (
+    <div ref={ref} role="img" aria-label={`${label}: ${r.chart.join(" → ")}`} className="h-full w-full"
+      style={{ background: "linear-gradient(160deg, #1d9fba 0%, #127fa6 50%, #0b5683 100%)" }} />
+  );
+}
 
 export function RouteCard({ r, lang }: { r: CardData; lang: Lang }) {
   const U = ROUTE_UI[lang];
@@ -13,7 +33,7 @@ export function RouteCard({ r, lang }: { r: CardData; lang: Lang }) {
     <Link href={r.href} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-navy/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-navy/15">
       <div className="relative aspect-[600/340] overflow-hidden">
         <div className="h-full w-full transition duration-700 group-hover:scale-[1.04]">
-          <RouteChart id={`c-${r.slug}`} stops={r.chart} loop={r.loop} compact label={U.chartLabel} />
+          <LazyChart r={r} label={U.chartLabel} />
         </div>
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {r.days > 0 && <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-navy shadow">{U.days(r.days)}</span>}
